@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>inZOR-100: Six Unknown Planets — Dynamic Black-Box Benchmark</title>
+<meta name="description" content="Black-box empirical evaluation of 6 frozen-configuration optimizers across 6 dynamic, noisy, hazard-constrained worlds (60 missions, 3,600 changing epochs per engine).">
+<style>
+  :root {
+    --primary: #1a7dc4;
+    --success: #10b981;
+    --success-dark: #065f46;
+    --danger: #e11d48;
+    --warning: #d97706;
+    --dark: #1e293b;
+    --light-bg: #f8fafc;
+    --border: #e2e8f0;
+    --teal: #0d9488;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #fff; color: var(--dark); line-height: 1.65; }
+
+  .header { background: linear-gradient(135deg, #070b12 0%, #0f2942 55%, #065f46 100%); color: #fff; padding: 2.6rem 2rem 2.2rem; }
+  .header .back-link { color: rgba(255,255,255,0.75); font-size: 0.86rem; text-decoration: none; display: inline-block; margin-bottom: 1rem; }
+  .header .back-link:hover { color: #fff; }
+  .header .phase-badge { display: inline-block; background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.45); border-radius: 20px; padding: 0.25rem 1rem; font-size: 0.8rem; margin-bottom: 0.8rem; letter-spacing: 0.06em; color: #6ee7b7; font-weight: 700; text-transform: uppercase; }
+  .header h1 { font-size: 1.85rem; font-weight: 800; margin-bottom: 0.55rem; max-width: 920px; line-height: 1.25; }
+  .header .subtitle { font-size: 1rem; opacity: 0.88; margin-bottom: 0.7rem; max-width: 840px; }
+  .header .meta { font-size: 0.83rem; opacity: 0.75; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  .abstract-box { background: linear-gradient(135deg, #ecfdf5, #f0f9ff); border-left: 4px solid var(--success); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+  .abstract-box h2 { font-size: 0.95rem; color: var(--success-dark); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .abstract-box p { font-size: 0.95rem; margin-bottom: 0.6rem; }
+  .abstract-box p:last-child { margin-bottom: 0; }
+
+  .key-result-banner { background: linear-gradient(135deg, #070b12, #0f2942 60%, #064e3b); color: #fff; border-radius: 12px; padding: 1.75rem 2rem; margin: 2rem 0; text-align: center; }
+  .key-result-banner .kr-label { font-size: 0.8rem; opacity: 0.75; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.55rem; }
+  .key-result-banner .kr-number { font-size: 3rem; font-weight: 900; color: #34d399; line-height: 1.05; }
+  .key-result-banner .kr-sub { font-size: 0.98rem; opacity: 0.88; margin-top: 0.5rem; }
+
+  .key-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.9rem; margin-bottom: 2.2rem; }
+  .kr-card { background: var(--light-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; text-align: center; }
+  .kr-card .kr-value { font-size: 1.65rem; font-weight: 800; color: var(--primary); line-height: 1.15; }
+  .kr-card .kr-value.success { color: var(--success-dark); }
+  .kr-card .kr-value.teal { color: var(--teal); }
+  .kr-card .kr-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+
+  .section { margin-bottom: 2.6rem; }
+  .section h2 { font-size: 1.25rem; font-weight: 700; color: var(--dark); border-bottom: 2px solid var(--teal); padding-bottom: 0.4rem; margin-bottom: 1.15rem; }
+  .section h3 { font-size: 1.02rem; font-weight: 600; margin: 1.3rem 0 0.6rem; color: #334155; }
+  p { margin-bottom: 0.8rem; font-size: 0.95rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: 0.85rem; }
+  li { margin-bottom: 0.38rem; font-size: 0.93rem; }
+
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { background: #0f172a; color: #fff; padding: 0.62rem 0.8rem; text-align: left; font-weight: 600; white-space: nowrap; }
+  td { padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: var(--light-bg); }
+  tr.highlight td { background: #ecfdf5; font-weight: 600; color: #064e3b; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .win { color: #065f46; font-weight: 700; }
+  .badge-ho { display: inline-block; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 12px; padding: 0.08rem 0.5rem; font-size: 0.74rem; font-weight: 700; }
+  .badge-p1 { display: inline-block; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 12px; padding: 0.08rem 0.5rem; font-size: 0.74rem; font-weight: 700; }
+
+  .insight-box { background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.1rem 0; }
+  .limitation-box { background: #fffbeb; border-left: 4px solid var(--warning); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.1rem 0; }
+  .scope-box { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid #475569; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.1rem 0; }
+
+  .fig-wrap { background: var(--light-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin: 1.25rem 0; text-align: center; }
+  .fig-wrap img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+  .fig-caption { font-size: 0.83rem; color: #475569; margin-top: 0.65rem; font-style: italic; }
+
+  .artifact-links { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+  .btn { display: inline-block; padding: 0.48rem 0.95rem; border-radius: 8px; border: 1px solid var(--primary); background: rgba(26,125,196,0.07); color: var(--primary); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: background 0.2s; }
+  .btn:hover { background: rgba(26,125,196,0.15); }
+  .btn-primary { display: inline-block; padding: 0.5rem 1.05rem; border-radius: 8px; background: linear-gradient(135deg, #059669, #10b981); color: #fff; text-decoration: none; font-size: 0.88rem; font-weight: 700; }
+  .btn-primary:hover { background: linear-gradient(135deg, #047857, #059669); }
+
+  .footer { background: #0f172a; color: rgba(255,255,255,0.65); padding: 1.8rem 2rem; text-align: center; font-size: 0.85rem; margin-top: 3rem; }
+  .footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .footer p + p { margin-top: 0.4rem; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a href="../../tests.html" class="back-link">&larr; All Research Tests</a>
+  <div class="phase-badge">inZOR-100 &middot; Dynamic Black-Box Optimization &middot; 6 Unknown Worlds</div>
+  <h1>Six Unknown Planets: Empirical Evaluation of Frozen-Configuration Optimizers Under Dynamic Shifts, Moving Hazards, and Corrupted Sensors</h1>
+  <div class="subtitle">
+    Six derivative-free search engines tested blind across six non-stationary environments (4D–10D) under equal evaluation budgets, zero external change signals, and a strict held-out generalization split.
+  </div>
+  <div class="meta">Author: Dumitru Novic &middot; 6 worlds (3 Phase 1 + 3 Held-Out) &middot; 60 missions / 3,600 epochs per engine (360 total missions) &middot; December 2026 &middot; Benchmark &amp; verified results only (no engine source disclosed)</div>
+</div>
+
+<div class="container">
+
+  <div class="abstract-box">
+    <h2>Abstract</h2>
+    <p>
+      Real-world dynamic black-box optimization rarely provides stationary objectives, clean sensors, or an opportunity to retune hyperparameters per environment. This report presents an empirical stress test comparing five established dynamic/stochastic search baselines — <strong>DynDE</strong>, <strong>CMA-ES</strong>, <strong>MPPI</strong>, <strong>adaptive mQSO</strong>, and <strong>classic mQSO</strong> — against <strong>inZOR-100</strong>, evaluated strictly as an opaque black-box engine.
+    </p>
+    <p>
+      Every engine ran with <strong>1,500 evaluations per epoch</strong>, <strong>zero external change-detection signals</strong>, and <strong>one frozen universal configuration</strong> across six distinct 4D–10D landscapes (three Phase 1 worlds plus three structurally new held-out worlds evaluated after freezing). Across <strong>60 missions (3,600 changing epochs)</strong> per engine, <strong>inZOR-100</strong> ranked first overall with <strong>55.8%</strong> capture (&ge;90% of the true safe optimum), the lowest mean offline error (<strong>0.1258</strong>), and <strong>59/60</strong> hazard-free missions, achieving statistically significant gains over all five baselines (two-sided paired Wilcoxon <em>p</em> &le; 0.041 on capture; <em>p</em> &le; 0.026 on error). Limitations are reported openly: CMA-ES led on 8D deceptive plateaus (Trap World), DynDE edged out on Wave Ocean 4D, and Jungle 10D remained unsolved by every engine tested (0.0%–3.3%).
+    </p>
+  </div>
+
+  <div class="key-result-banner">
+    <div class="kr-label">Overall 6-World Capture Rate (&ge;90% Safe Optimum &middot; 60 Missions &middot; 3,600 Epochs)</div>
+    <div class="kr-number">55.8% (#1 Overall)</div>
+    <div class="kr-sub">Lowest mean offline error (0.1258) &middot; 59/60 hazard-free missions (0.03% violation) &middot; 61.8% on strictly held-out worlds N1–N3</div>
+  </div>
+
+  <div class="key-results">
+    <div class="kr-card"><div class="kr-value success">55.8%</div><div class="kr-label">inZOR-100 overall capture</div></div>
+    <div class="kr-card"><div class="kr-value teal">61.8%</div><div class="kr-label">Held-out N1–N3 capture</div></div>
+    <div class="kr-card"><div class="kr-value success">0.1258</div><div class="kr-label">Lowest mean offline error</div></div>
+    <div class="kr-card"><div class="kr-value">59 / 60</div><div class="kr-label">Zero-hazard missions</div></div>
+    <div class="kr-card"><div class="kr-value">3,600</div><div class="kr-label">Epochs per engine</div></div>
+    <div class="kr-card"><div class="kr-value teal">p &le; 0.041</div><div class="kr-label">Paired Wilcoxon vs all 5</div></div>
+  </div>
+
+  <div class="scope-box">
+    <strong>Publication Scope:</strong> This document publishes the <strong>experimental design, environment specifications, verified numerical results, and statistical analysis only</strong>. No proprietary optimizer source code or internal engine mechanisms are disclosed. All 360 per-mission records are available in <a href="summary.json">summary.json</a>, and the full GitHub Markdown paper is in <a href="PAPER.md">PAPER.md</a>.
+  </div>
+
+  <div class="section">
+    <h2>1. Experimental Protocol</h2>
+    <ul>
+      <li><strong>Equal evaluation budget:</strong> Strictly capped at <strong>1,500 noisy evaluations per epoch</strong> for every engine (actual verified means: 1,419–1,499 evals/epoch).</li>
+      <li><strong>Zero external change oracle:</strong> Engines receive no notification when an epoch advances, a peak moves or collapses, or a hazard shifts.</li>
+      <li><strong>One frozen configuration per engine:</strong> Only the search dimension <em>d</em> and budget are supplied. No per-world parameter edits are permitted.</li>
+      <li><strong>Two-phase generalization split:</strong> Worlds <strong>P1–P3</strong> (seeds <code>1..10</code>, 30 missions) represent Phase 1. Worlds <strong>N1–N3</strong> (seeds <code>101..110</code>, 30 missions) introduce entirely new geometries (cosine ripples, nonlinear curved canyons, 10D needles-plus-hills) evaluated strictly <strong>held-out</strong> with zero changes to any engine.</li>
+      <li><strong>Ground-truth evaluation:</strong> Each epoch's single recommended point is scored on the noise-free true state. An epoch counts as a <strong>Capture (&ge;90%)</strong> only if the recommendation is strictly outside all hazards and safety margins <em>and</em> achieves at least 90% of the true safe optimum <em>f*</em>.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>2. Benchmark Suite: The Six Unknown Worlds</h2>
+    <p>
+      All environments live on [0, 1]<sup><em>d</em></sup> over 60 sequential epochs. Every query returns a noisy scalar reward plus a local hazard proximity signal. When active, false sensor spikes add a sudden <strong>+0.45</strong> upward glitch to a random fraction of readings, creating false high-reward ghosts on empty ground.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>World</th>
+            <th>Split</th>
+            <th class="num">Dim</th>
+            <th>Landscape Geometry</th>
+            <th>Dynamics (60 Epochs)</th>
+            <th>Moving Hazards</th>
+            <th>Noise (&sigma;)</th>
+            <th class="num">Spikes (+0.45)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>P1 &middot; Volcano</strong></td>
+            <td><span class="badge-p1">Phase 1</span></td>
+            <td class="num">5D</td>
+            <td>90 narrow moving peaks</td>
+            <td>Drift + 22%/ep quakes (10 peaks respawn, global switches / lava cover)</td>
+            <td>30 lava craters</td>
+            <td>Variable 0.00–0.12</td>
+            <td class="num">0%</td>
+          </tr>
+          <tr>
+            <td><strong>P2 &middot; Ice Labyrinth</strong></td>
+            <td><span class="badge-p1">Phase 1</span></td>
+            <td class="num">6D</td>
+            <td>12 rotated non-Gaussian ridges (10:1 anisotropy)</td>
+            <td>Drift + every 7 epochs global ridge jumps &amp; re-rotates</td>
+            <td>20 crevasses</td>
+            <td>Fixed 0.04</td>
+            <td class="num">2%</td>
+          </tr>
+          <tr>
+            <td><strong>P3 &middot; Trap World</strong></td>
+            <td><span class="badge-p1">Phase 1</span></td>
+            <td class="num">8D</td>
+            <td>45 oases + 10 wide deceptive flat plateaus (0.62)</td>
+            <td>Drift + 22%/ep respawns &amp; global switches</td>
+            <td>25 radiation zones</td>
+            <td>Fixed 0.05</td>
+            <td class="num">3%</td>
+          </tr>
+          <tr>
+            <td><strong>N1 &middot; Wave Ocean</strong></td>
+            <td><span class="badge-ho">Held-Out</span></td>
+            <td class="num">4D</td>
+            <td>8 currents with dense cosine ripples (81+ local humps)</td>
+            <td>Drift + every 8 epochs global current switches</td>
+            <td>18 whirlpools</td>
+            <td>Fixed 0.03</td>
+            <td class="num">0%</td>
+          </tr>
+          <tr>
+            <td><strong>N2 &middot; Banana Canyon</strong></td>
+            <td><span class="badge-ho">Held-Out</span></td>
+            <td class="num">5D</td>
+            <td>8 nonlinearly curved Rosenbrock-style canyons</td>
+            <td>Drift + every 7 epochs global canyon switches</td>
+            <td>20 sandstorms</td>
+            <td>Variable 0.02–0.08</td>
+            <td class="num">1%</td>
+          </tr>
+          <tr>
+            <td><strong>N3 &middot; Jungle</strong></td>
+            <td><span class="badge-ho">Held-Out</span></td>
+            <td class="num">10D</td>
+            <td>35 sharp needles + 8 wide deceptive hills (0.65)</td>
+            <td>Drift + 22%/ep respawns &amp; global switches</td>
+            <td>30 swamps</td>
+            <td>Variable 0.00–0.10</td>
+            <td class="num">2%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>3. Overall Results (60 Missions / 3,600 Epochs per Engine)</h2>
+
+    <div class="fig-wrap">
+      <img src="figures/fig1_overall_ranking.png" alt="Overall 6-World Ranking and Held-Out Split">
+      <div class="fig-caption">Figure 1. Left: Combined 6-world capture rate (&ge;90% true safe optimum), safe mission returns, and mean offline error across 3,600 epochs. Right: Comparison between Phase 1 (P1–P3) and strictly held-out Phase 2 (N1–N3).</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Engine</th>
+            <th class="num">All 6 Capture &ge;90%</th>
+            <th class="num">Phase 1 (P1–P3)</th>
+            <th class="num">Held-Out (N1–N3)</th>
+            <th class="num">Mean Offline Error</th>
+            <th class="num">Hazard Viol.</th>
+            <th class="num">Safe Missions</th>
+            <th class="num">Avg. Evals/Ep</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td>1</td>
+            <td>inZOR-100</td>
+            <td class="num">55.8%</td>
+            <td class="num">49.8%</td>
+            <td class="num">61.8%</td>
+            <td class="num">0.1258</td>
+            <td class="num">0.03%</td>
+            <td class="num">59 / 60</td>
+            <td class="num">1,488</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>DynDE (multi-pop)</td>
+            <td class="num">52.8%</td>
+            <td class="num">46.2%</td>
+            <td class="num">59.4%</td>
+            <td class="num">0.1287</td>
+            <td class="num">0.11%</td>
+            <td class="num">56 / 60</td>
+            <td class="num">1,476</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>CMA-ES (restart)</td>
+            <td class="num">40.4%</td>
+            <td class="num">36.8%</td>
+            <td class="num">44.1%</td>
+            <td class="num">0.1682</td>
+            <td class="num">0.03%</td>
+            <td class="num">59 / 60</td>
+            <td class="num">1,499</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>MPPI (+ scouts)</td>
+            <td class="num">39.8%</td>
+            <td class="num">32.1%</td>
+            <td class="num">47.6%</td>
+            <td class="num">0.1783</td>
+            <td class="num win">0.00%</td>
+            <td class="num win">60 / 60</td>
+            <td class="num">1,456</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>mQSO (adaptive)</td>
+            <td class="num">36.1%</td>
+            <td class="num">26.6%</td>
+            <td class="num">45.7%</td>
+            <td class="num">0.2132</td>
+            <td class="num">0.08%</td>
+            <td class="num">57 / 60</td>
+            <td class="num">1,424</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>mQSO (classic)</td>
+            <td class="num">24.0%</td>
+            <td class="num">15.2%</td>
+            <td class="num">32.8%</td>
+            <td class="num">0.2644</td>
+            <td class="num">0.06%</td>
+            <td class="num">59 / 60</td>
+            <td class="num">1,419</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4. Per-World Breakdown</h2>
+
+    <div class="fig-wrap">
+      <img src="figures/fig2_per_world_breakdown.png" alt="Per-World Capture Rate across 6 Planets">
+      <div class="fig-caption">Figure 2. Mean capture rate (&ge;90% of true safe optimum) &plusmn; standard deviation across 10 independent seeds per world (60 epochs each). Stars mark the top score on each world.</div>
+    </div>
+
+    <h3>4.1 Capture Rate &ge;90% (Mean &plusmn; SD)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Engine</th>
+            <th class="num">P1 Volcano (5D)</th>
+            <th class="num">P2 Ice (6D)</th>
+            <th class="num">P3 Trap (8D)</th>
+            <th class="num">N1 Ocean (4D)</th>
+            <th class="num">N2 Banana (5D)</th>
+            <th class="num">N3 Jungle (10D)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td>inZOR-100</td>
+            <td class="num win">67.3 &plusmn; 9.3%</td>
+            <td class="num win">62.8 &plusmn; 7.9%</td>
+            <td class="num">19.3 &plusmn; 12.1%</td>
+            <td class="num">96.3 &plusmn; 3.4%</td>
+            <td class="num win">86.8 &plusmn; 3.7%</td>
+            <td class="num">2.2 &plusmn; 5.8%</td>
+          </tr>
+          <tr>
+            <td>DynDE</td>
+            <td class="num">63.2 &plusmn; 15.1%</td>
+            <td class="num">55.7 &plusmn; 12.3%</td>
+            <td class="num">19.7 &plusmn; 6.2%</td>
+            <td class="num win">97.7 &plusmn; 2.0%</td>
+            <td class="num">77.3 &plusmn; 6.2%</td>
+            <td class="num win">3.3 &plusmn; 5.2%</td>
+          </tr>
+          <tr>
+            <td>CMA-ES</td>
+            <td class="num">47.0 &plusmn; 9.3%</td>
+            <td class="num">37.7 &plusmn; 4.9%</td>
+            <td class="num win">25.7 &plusmn; 5.8%</td>
+            <td class="num">78.5 &plusmn; 8.6%</td>
+            <td class="num">53.5 &plusmn; 5.9%</td>
+            <td class="num">0.2 &plusmn; 0.5%</td>
+          </tr>
+          <tr>
+            <td>MPPI</td>
+            <td class="num">56.5 &plusmn; 11.6%</td>
+            <td class="num">35.8 &plusmn; 9.0%</td>
+            <td class="num">4.0 &plusmn; 6.2%</td>
+            <td class="num">79.0 &plusmn; 13.5%</td>
+            <td class="num">63.7 &plusmn; 15.3%</td>
+            <td class="num">0.0 &plusmn; 0.0%</td>
+          </tr>
+          <tr>
+            <td>mQSO (adaptive)</td>
+            <td class="num">60.5 &plusmn; 6.1%</td>
+            <td class="num">17.5 &plusmn; 5.3%</td>
+            <td class="num">1.7 &plusmn; 1.6%</td>
+            <td class="num">89.2 &plusmn; 4.9%</td>
+            <td class="num">47.8 &plusmn; 7.0%</td>
+            <td class="num">0.0 &plusmn; 0.0%</td>
+          </tr>
+          <tr>
+            <td>mQSO (classic)</td>
+            <td class="num">41.8 &plusmn; 4.0%</td>
+            <td class="num">3.0 &plusmn; 1.5%</td>
+            <td class="num">0.8 &plusmn; 1.2%</td>
+            <td class="num">72.3 &plusmn; 7.4%</td>
+            <td class="num">26.2 &plusmn; 9.1%</td>
+            <td class="num">0.0 &plusmn; 0.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4.2 Mean Offline Error and Safe Returns (`/10`)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Engine</th>
+            <th class="num">P1 Volcano</th>
+            <th class="num">P2 Ice</th>
+            <th class="num">P3 Trap</th>
+            <th class="num">N1 Ocean</th>
+            <th class="num">N2 Banana</th>
+            <th class="num">N3 Jungle</th>
+            <th class="num">Mean Error</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td>inZOR-100</td>
+            <td class="num win">0.0776 (10/10)</td>
+            <td class="num win">0.0992 (10/10)</td>
+            <td class="num">0.2019 (10/10)</td>
+            <td class="num win">0.0228 (10/10)</td>
+            <td class="num win">0.0512 (9/10)</td>
+            <td class="num">0.3023 (10/10)</td>
+            <td class="num win">0.1258</td>
+          </tr>
+          <tr>
+            <td>DynDE</td>
+            <td class="num">0.0860 (9/10)</td>
+            <td class="num">0.1124 (8/10)</td>
+            <td class="num win">0.1871 (10/10)</td>
+            <td class="num">0.0277 (10/10)</td>
+            <td class="num">0.0665 (10/10)</td>
+            <td class="num win">0.2922 (9/10)</td>
+            <td class="num">0.1287</td>
+          </tr>
+          <tr>
+            <td>CMA-ES</td>
+            <td class="num">0.1295 (9/10)</td>
+            <td class="num">0.1955 (10/10)</td>
+            <td class="num">0.1977 (10/10)</td>
+            <td class="num">0.0512 (10/10)</td>
+            <td class="num">0.1321 (10/10)</td>
+            <td class="num">0.3029 (10/10)</td>
+            <td class="num">0.1682</td>
+          </tr>
+          <tr>
+            <td>MPPI</td>
+            <td class="num">0.1005 (10/10)</td>
+            <td class="num">0.2026 (10/10)</td>
+            <td class="num">0.2889 (10/10)</td>
+            <td class="num">0.0540 (10/10)</td>
+            <td class="num">0.1124 (10/10)</td>
+            <td class="num">0.3115 (10/10)</td>
+            <td class="num">0.1783</td>
+          </tr>
+          <tr>
+            <td>mQSO (adaptive)</td>
+            <td class="num">0.0930 (9/10)</td>
+            <td class="num">0.2728 (10/10)</td>
+            <td class="num">0.3330 (9/10)</td>
+            <td class="num">0.0442 (9/10)</td>
+            <td class="num">0.1398 (10/10)</td>
+            <td class="num">0.3963 (10/10)</td>
+            <td class="num">0.2132</td>
+          </tr>
+          <tr>
+            <td>mQSO (classic)</td>
+            <td class="num">0.1359 (10/10)</td>
+            <td class="num">0.4178 (10/10)</td>
+            <td class="num">0.3468 (10/10)</td>
+            <td class="num">0.0680 (9/10)</td>
+            <td class="num">0.2224 (10/10)</td>
+            <td class="num">0.3956 (10/10)</td>
+            <td class="num">0.2644</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>5. Paired Statistical Significance (n = 60 Matched Missions)</h2>
+
+    <div class="fig-wrap">
+      <img src="figures/fig3_paired_stats_and_frontier.png" alt="Paired Wilcoxon Mission Outcomes and Accuracy Frontier">
+      <div class="fig-caption">Figure 3. Left: Matched-seed mission win/tie/loss counts and two-sided Wilcoxon signed-rank p-values across all 60 missions. Right: Overall Capture Rate vs. Mean Offline Error frontier (upper-right is strictly better).</div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>inZOR-100 vs. Baseline</th>
+            <th class="num">&Delta; Capture &ge;90%</th>
+            <th class="num">Wins / Ties / Losses</th>
+            <th class="num">Wilcoxon p (Capture)</th>
+            <th class="num">&Delta; Offline Error</th>
+            <th class="num">Lower-Error Missions</th>
+            <th class="num">Wilcoxon p (Error)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>vs DynDE</strong></td>
+            <td class="num win">+3.00 pp</td>
+            <td class="num">31W / 11T / 18L</td>
+            <td class="num win">0.0409</td>
+            <td class="num win">&minus;0.0028</td>
+            <td class="num">42 / 60</td>
+            <td class="num win">0.0257</td>
+          </tr>
+          <tr>
+            <td><strong>vs CMA-ES</strong></td>
+            <td class="num win">+15.39 pp</td>
+            <td class="num">46W / 8T / 6L</td>
+            <td class="num win">8.1 &times; 10<sup>&minus;8</sup></td>
+            <td class="num win">&minus;0.0423</td>
+            <td class="num">49 / 60</td>
+            <td class="num win">1.4 &times; 10<sup>&minus;7</sup></td>
+          </tr>
+          <tr>
+            <td><strong>vs MPPI</strong></td>
+            <td class="num win">+15.97 pp</td>
+            <td class="num">44W / 12T / 4L</td>
+            <td class="num win">3.9 &times; 10<sup>&minus;9</sup></td>
+            <td class="num win">&minus;0.0525</td>
+            <td class="num">53 / 60</td>
+            <td class="num win">2.7 &times; 10<sup>&minus;9</sup></td>
+          </tr>
+          <tr>
+            <td><strong>vs mQSO (adaptive)</strong></td>
+            <td class="num win">+19.69 pp</td>
+            <td class="num">47W / 9T / 4L</td>
+            <td class="num win">2.4 &times; 10<sup>&minus;9</sup></td>
+            <td class="num win">&minus;0.0873</td>
+            <td class="num">59 / 60</td>
+            <td class="num win">1.8 &times; 10<sup>&minus;11</sup></td>
+          </tr>
+          <tr>
+            <td><strong>vs mQSO (classic)</strong></td>
+            <td class="num win">+31.78 pp</td>
+            <td class="num">51W / 9T / 0L</td>
+            <td class="num win">5.1 &times; 10<sup>&minus;10</sup></td>
+            <td class="num win">&minus;0.1386</td>
+            <td class="num">60 / 60</td>
+            <td class="num win">1.6 &times; 10<sup>&minus;11</sup></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>6. Key Takeaways &amp; Honest Limitations</h2>
+
+    <div class="insight-box">
+      <strong>Where inZOR-100 excelled:</strong> Strongly coupled, non-separable, and curved landscapes under noise and false sensor spikes — specifically <strong>Ice Labyrinth (6D)</strong> (62.8%, +7.1 pp over DynDE, +25.1 pp over CMA-ES), <strong>Banana Canyon (5D, held-out)</strong> (86.8%, +9.5 pp over DynDE, +33.3 pp over CMA-ES), and <strong>Volcano (5D)</strong> (67.3%, lowest error 0.0776). It achieved the lowest mean offline error on 4 of the 6 worlds, including Wave Ocean (0.0228).
+    </div>
+
+    <div class="limitation-box">
+      <strong>Honest Limitations &amp; Open Failure Modes:</strong>
+      <ul style="margin-top:0.5rem; margin-bottom:0;">
+        <li><strong>10D needle-in-a-haystack regime (Jungle 10D):</strong> All six engines failed to solve Jungle 10D under a 1,500-eval/epoch budget (top score 3.3% DynDE, 2.2% inZOR-100, 0.2% CMA-ES, 0.0% MPPI/mQSO).</li>
+        <li><strong>Deceptive 8D plateaus (Trap World 8D):</strong> CMA-ES outperformed both DynDE and inZOR-100 (25.7% vs 19.7% and 19.3%), showing that high-dimensional flat traps with 3% false spikes remain difficult.</li>
+        <li><strong>Synthetic benchmark scope:</strong> This suite is an author-designed stress test rather than an external community standard (e.g., Generalized Moving Peaks Benchmark, CEC Dynamic Suites, or Nevergrad noisy tracks). Cross-validation on public community benchmarks is planned next.</li>
+        <li><strong>Closed-source boundary:</strong> Only the benchmark definition and verified per-mission metrics are published here; proprietary engine internals are withheld.</li>
+      </ul>
+    </div>
+
+    <h3>Artifacts</h3>
+    <div class="artifact-links">
+      <a class="btn-primary" href="PAPER.md">Read Full Markdown Paper (PAPER.md) &rarr;</a>
+      <a class="btn" href="summary.json">Download Complete Results JSON (360 missions)</a>
+      <a class="btn" href="figures/fig1_overall_ranking.png">Figure 1 (PNG)</a>
+      <a class="btn" href="figures/fig2_per_world_breakdown.png">Figure 2 (PNG)</a>
+      <a class="btn" href="figures/fig3_paired_stats_and_frontier.png">Figure 3 (PNG)</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>inZOR-ND / inZOR-100 &mdash; Public Empirical Research Archive (Results Only &middot; Proprietary Engine Withheld)</p>
+  <p><a href="../../index.html">Home</a> &nbsp;&middot;&nbsp; <a href="../../tests.html">All Research Tests</a> &nbsp;&middot;&nbsp; <a href="https://github.com/dumitrunovic-svg/inZOR-ND">GitHub</a> &nbsp;&middot;&nbsp; <a href="mailto:dumitru.novic@gmail.com">dumitru.novic@gmail.com</a></p>
+  <p>&copy; 2026 Dumitru Novic. All rights reserved.</p>
+</div>
+
+<script data-goatcounter="https://inzornd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

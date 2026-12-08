@@ -1,0 +1,4164 @@
+{
+  "study_id": "inzor100-six-unknown-planets",
+  "title": "Six Unknown Planets: Black-Box Empirical Evaluation of Frozen-Configuration Optimizers Under Dynamic Shifts, Moving Hazards, and Corrupted Sensors",
+  "date": "2026-12-08",
+  "author": "Dumitru Novic",
+  "protocol": {
+    "budget_per_epoch": 1500,
+    "epochs_per_mission": 60,
+    "seeds_per_world": 10,
+    "phase1_seeds": "1..10",
+    "heldout_seeds": "101..110",
+    "worlds_total": 6,
+    "missions_per_engine": 60,
+    "epochs_per_engine": 3600,
+    "external_change_oracle": false,
+    "frozen_configuration_across_all_worlds": true,
+    "capture_threshold": "true_reward >= 0.90 * safe_optimum AND zero hazard/margin violation",
+    "note": "Test design and verified numerical results only. Proprietary engine internals and source code are excluded."
+  },
+  "overall": {
+    "inZOR-100": {
+      "capture90_all6_pct": 55.81,
+      "capture90_phase1_pct": 49.83,
+      "capture90_heldout_pct": 61.78,
+      "offline_error_all6": 0.1258,
+      "offline_error_phase1": 0.1262,
+      "offline_error_heldout": 0.1255,
+      "hazard_viol_all6_pct": 0.028,
+      "safe_missions_all6": 59,
+      "safe_missions_phase1": 30,
+      "safe_missions_heldout": 29,
+      "total_missions": 60,
+      "avg_evals_per_epoch": 1488.4
+    },
+    "DynDE": {
+      "capture90_all6_pct": 52.81,
+      "capture90_phase1_pct": 46.17,
+      "capture90_heldout_pct": 59.44,
+      "offline_error_all6": 0.1287,
+      "offline_error_phase1": 0.1285,
+      "offline_error_heldout": 0.1288,
+      "hazard_viol_all6_pct": 0.111,
+      "safe_missions_all6": 56,
+      "safe_missions_phase1": 27,
+      "safe_missions_heldout": 29,
+      "total_missions": 60,
+      "avg_evals_per_epoch": 1475.7
+    },
+    "CMA-ES": {
+      "capture90_all6_pct": 40.42,
+      "capture90_phase1_pct": 36.78,
+      "capture90_heldout_pct": 44.06,
+      "offline_error_all6": 0.1682,
+      "offline_error_phase1": 0.1742,
+      "offline_error_heldout": 0.1621,
+      "hazard_viol_all6_pct": 0.028,
+      "safe_missions_all6": 59,
+      "safe_missions_phase1": 29,
+      "safe_missions_heldout": 30,
+      "total_missions": 60,
+      "avg_evals_per_epoch": 1498.5
+    },
+    "MPPI": {
+      "capture90_all6_pct": 39.83,
+      "capture90_phase1_pct": 32.11,
+      "capture90_heldout_pct": 47.56,
+      "offline_error_all6": 0.1783,
+      "offline_error_phase1": 0.1974,
+      "offline_error_heldout": 0.1593,
+      "hazard_viol_all6_pct": 0.0,
+      "safe_missions_all6": 60,
+      "safe_missions_phase1": 30,
+      "safe_missions_heldout": 30,
+      "total_missions": 60,
+      "avg_evals_per_epoch": 1456.0
+    },
+    "mQSO (adaptive)": {
+      "capture90_all6_pct": 36.11,
+      "capture90_phase1_pct": 26.56,
+      "capture90_heldout_pct": 45.67,
+      "offline_error_all6": 0.2132,
+      "offline_error_phase1": 0.2329,
+      "offline_error_heldout": 0.1934,
+      "hazard_viol_all6_pct": 0.083,
+      "safe_missions_all6": 57,
+      "safe_missions_phase1": 28,
+      "safe_missions_heldout": 29,
+      "total_missions": 60,
+      "avg_evals_per_epoch": 1424.1
+    },
+    "mQSO (classic)": {
+      "capture90_all6_pct": 24.03,
+      "capture90_phase1_pct": 15.22,
+      "capture90_heldout_pct": 32.83,
+      "offline_error_all6": 0.2644,
+      "offline_error_phase1": 0.3002,
+      "offline_error_heldout": 0.2286,
+      "hazard_viol_all6_pct": 0.056,
+      "safe_missions_all6": 59,
+      "safe_missions_phase1": 30,
+      "safe_missions_heldout": 29,
+      "total_missions": 60,
+      "avg_evals_per_epoch": 1418.8
+    }
+  },
+  "per_world": {
+    "P1_VULCAN_5D": {
+      "name": "Volcano (5D)",
+      "phase": "Phase 1",
+      "dim": 5,
+      "methods": {
+        "inZOR-100": {
+          "capture90_mean_pct": 67.33,
+          "capture90_sd_pct": 9.34,
+          "offline_error_mean": 0.0776,
+          "offline_error_sd": 0.0161,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1488.0
+        },
+        "DynDE": {
+          "capture90_mean_pct": 63.17,
+          "capture90_sd_pct": 15.08,
+          "offline_error_mean": 0.086,
+          "offline_error_sd": 0.0234,
+          "hazard_viol_pct": 0.167,
+          "safe_missions": 9,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1468.1
+        },
+        "CMA-ES": {
+          "capture90_mean_pct": 47.0,
+          "capture90_sd_pct": 9.32,
+          "offline_error_mean": 0.1295,
+          "offline_error_sd": 0.0161,
+          "hazard_viol_pct": 0.167,
+          "safe_missions": 9,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1498.0
+        },
+        "MPPI": {
+          "capture90_mean_pct": 56.5,
+          "capture90_sd_pct": 11.61,
+          "offline_error_mean": 0.1005,
+          "offline_error_sd": 0.0224,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1456.0
+        },
+        "mQSO (adaptive)": {
+          "capture90_mean_pct": 60.5,
+          "capture90_sd_pct": 6.09,
+          "offline_error_mean": 0.093,
+          "offline_error_sd": 0.017,
+          "hazard_viol_pct": 0.167,
+          "safe_missions": 9,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1415.6
+        },
+        "mQSO (classic)": {
+          "capture90_mean_pct": 41.83,
+          "capture90_sd_pct": 4.04,
+          "offline_error_mean": 0.1359,
+          "offline_error_sd": 0.0128,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1407.2
+        }
+      }
+    },
+    "P2_GHEATA_6D": {
+      "name": "Ice Labyrinth (6D)",
+      "phase": "Phase 1",
+      "dim": 6,
+      "methods": {
+        "inZOR-100": {
+          "capture90_mean_pct": 62.83,
+          "capture90_sd_pct": 7.94,
+          "offline_error_mean": 0.0992,
+          "offline_error_sd": 0.0139,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1487.9
+        },
+        "DynDE": {
+          "capture90_mean_pct": 55.67,
+          "capture90_sd_pct": 12.33,
+          "offline_error_mean": 0.1124,
+          "offline_error_sd": 0.024,
+          "hazard_viol_pct": 0.333,
+          "safe_missions": 8,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1470.9
+        },
+        "CMA-ES": {
+          "capture90_mean_pct": 37.67,
+          "capture90_sd_pct": 4.92,
+          "offline_error_mean": 0.1955,
+          "offline_error_sd": 0.0222,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1497.0
+        },
+        "MPPI": {
+          "capture90_mean_pct": 35.83,
+          "capture90_sd_pct": 8.97,
+          "offline_error_mean": 0.2026,
+          "offline_error_sd": 0.0561,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1456.0
+        },
+        "mQSO (adaptive)": {
+          "capture90_mean_pct": 17.5,
+          "capture90_sd_pct": 5.34,
+          "offline_error_mean": 0.2728,
+          "offline_error_sd": 0.0319,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1420.8
+        },
+        "mQSO (classic)": {
+          "capture90_mean_pct": 3.0,
+          "capture90_sd_pct": 1.53,
+          "offline_error_mean": 0.4178,
+          "offline_error_sd": 0.0615,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1409.3
+        }
+      }
+    },
+    "P3_CAPCANE_8D": {
+      "name": "Trap World (8D)",
+      "phase": "Phase 1",
+      "dim": 8,
+      "methods": {
+        "inZOR-100": {
+          "capture90_mean_pct": 19.33,
+          "capture90_sd_pct": 12.13,
+          "offline_error_mean": 0.2019,
+          "offline_error_sd": 0.0418,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1489.4
+        },
+        "DynDE": {
+          "capture90_mean_pct": 19.67,
+          "capture90_sd_pct": 6.23,
+          "offline_error_mean": 0.1871,
+          "offline_error_sd": 0.0166,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1468.7
+        },
+        "CMA-ES": {
+          "capture90_mean_pct": 25.67,
+          "capture90_sd_pct": 5.78,
+          "offline_error_mean": 0.1977,
+          "offline_error_sd": 0.03,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1500.0
+        },
+        "MPPI": {
+          "capture90_mean_pct": 4.0,
+          "capture90_sd_pct": 6.2,
+          "offline_error_mean": 0.2889,
+          "offline_error_sd": 0.0348,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1456.0
+        },
+        "mQSO (adaptive)": {
+          "capture90_mean_pct": 1.67,
+          "capture90_sd_pct": 1.57,
+          "offline_error_mean": 0.333,
+          "offline_error_sd": 0.0162,
+          "hazard_viol_pct": 0.167,
+          "safe_missions": 9,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1425.4
+        },
+        "mQSO (classic)": {
+          "capture90_mean_pct": 0.83,
+          "capture90_sd_pct": 1.18,
+          "offline_error_mean": 0.3468,
+          "offline_error_sd": 0.0184,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1409.8
+        }
+      }
+    },
+    "N1_OCEAN_4D": {
+      "name": "Wave Ocean (4D)",
+      "phase": "Held-Out",
+      "dim": 4,
+      "methods": {
+        "inZOR-100": {
+          "capture90_mean_pct": 96.33,
+          "capture90_sd_pct": 3.41,
+          "offline_error_mean": 0.0228,
+          "offline_error_sd": 0.0068,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1487.0
+        },
+        "DynDE": {
+          "capture90_mean_pct": 97.67,
+          "capture90_sd_pct": 1.96,
+          "offline_error_mean": 0.0277,
+          "offline_error_sd": 0.0033,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1485.6
+        },
+        "CMA-ES": {
+          "capture90_mean_pct": 78.5,
+          "capture90_sd_pct": 8.62,
+          "offline_error_mean": 0.0512,
+          "offline_error_sd": 0.0172,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1498.0
+        },
+        "MPPI": {
+          "capture90_mean_pct": 79.0,
+          "capture90_sd_pct": 13.5,
+          "offline_error_mean": 0.054,
+          "offline_error_sd": 0.0249,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1456.0
+        },
+        "mQSO (adaptive)": {
+          "capture90_mean_pct": 89.17,
+          "capture90_sd_pct": 4.92,
+          "offline_error_mean": 0.0442,
+          "offline_error_sd": 0.0057,
+          "hazard_viol_pct": 0.167,
+          "safe_missions": 9,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1439.3
+        },
+        "mQSO (classic)": {
+          "capture90_mean_pct": 72.33,
+          "capture90_sd_pct": 7.38,
+          "offline_error_mean": 0.068,
+          "offline_error_sd": 0.0154,
+          "hazard_viol_pct": 0.333,
+          "safe_missions": 9,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1462.0
+        }
+      }
+    },
+    "N2_BANANA_5D": {
+      "name": "Banana Canyon (5D)",
+      "phase": "Held-Out",
+      "dim": 5,
+      "methods": {
+        "inZOR-100": {
+          "capture90_mean_pct": 86.83,
+          "capture90_sd_pct": 3.72,
+          "offline_error_mean": 0.0512,
+          "offline_error_sd": 0.0069,
+          "hazard_viol_pct": 0.167,
+          "safe_missions": 9,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1488.3
+        },
+        "DynDE": {
+          "capture90_mean_pct": 77.33,
+          "capture90_sd_pct": 6.25,
+          "offline_error_mean": 0.0665,
+          "offline_error_sd": 0.0109,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1480.6
+        },
+        "CMA-ES": {
+          "capture90_mean_pct": 53.5,
+          "capture90_sd_pct": 5.9,
+          "offline_error_mean": 0.1321,
+          "offline_error_sd": 0.0209,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1498.0
+        },
+        "MPPI": {
+          "capture90_mean_pct": 63.67,
+          "capture90_sd_pct": 15.29,
+          "offline_error_mean": 0.1124,
+          "offline_error_sd": 0.0576,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1456.0
+        },
+        "mQSO (adaptive)": {
+          "capture90_mean_pct": 47.83,
+          "capture90_sd_pct": 6.99,
+          "offline_error_mean": 0.1398,
+          "offline_error_sd": 0.0156,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1414.5
+        },
+        "mQSO (classic)": {
+          "capture90_mean_pct": 26.17,
+          "capture90_sd_pct": 9.13,
+          "offline_error_mean": 0.2224,
+          "offline_error_sd": 0.053,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1408.8
+        }
+      }
+    },
+    "N3_JUNGLA_10D": {
+      "name": "Jungle (10D)",
+      "phase": "Held-Out",
+      "dim": 10,
+      "methods": {
+        "inZOR-100": {
+          "capture90_mean_pct": 2.17,
+          "capture90_sd_pct": 5.78,
+          "offline_error_mean": 0.3023,
+          "offline_error_sd": 0.0315,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1489.8
+        },
+        "DynDE": {
+          "capture90_mean_pct": 3.33,
+          "capture90_sd_pct": 5.15,
+          "offline_error_mean": 0.2922,
+          "offline_error_sd": 0.0328,
+          "hazard_viol_pct": 0.167,
+          "safe_missions": 9,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1480.4
+        },
+        "CMA-ES": {
+          "capture90_mean_pct": 0.17,
+          "capture90_sd_pct": 0.53,
+          "offline_error_mean": 0.3029,
+          "offline_error_sd": 0.0062,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1500.0
+        },
+        "MPPI": {
+          "capture90_mean_pct": 0.0,
+          "capture90_sd_pct": 0.0,
+          "offline_error_mean": 0.3115,
+          "offline_error_sd": 0.0101,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1456.0
+        },
+        "mQSO (adaptive)": {
+          "capture90_mean_pct": 0.0,
+          "capture90_sd_pct": 0.0,
+          "offline_error_mean": 0.3963,
+          "offline_error_sd": 0.013,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1429.0
+        },
+        "mQSO (classic)": {
+          "capture90_mean_pct": 0.0,
+          "capture90_sd_pct": 0.0,
+          "offline_error_mean": 0.3956,
+          "offline_error_sd": 0.0145,
+          "hazard_viol_pct": 0.0,
+          "safe_missions": 10,
+          "total_missions": 10,
+          "avg_evals_per_epoch": 1415.5
+        }
+      }
+    }
+  },
+  "paired_wilcoxon_vs_inZOR100_n60": {
+    "DynDE": {
+      "delta_capture90_pp": 3.0,
+      "wins": 31,
+      "ties": 11,
+      "losses": 18,
+      "wilcoxon_p_capture90": 0.0409,
+      "delta_offline_error": -0.0028,
+      "error_wins_out_of_60": 42,
+      "wilcoxon_p_error": 0.02571
+    },
+    "CMA-ES": {
+      "delta_capture90_pp": 15.39,
+      "wins": 46,
+      "ties": 8,
+      "losses": 6,
+      "wilcoxon_p_capture90": 8.125e-08,
+      "delta_offline_error": -0.0423,
+      "error_wins_out_of_60": 49,
+      "wilcoxon_p_error": 1.413e-07
+    },
+    "MPPI": {
+      "delta_capture90_pp": 15.97,
+      "wins": 44,
+      "ties": 12,
+      "losses": 4,
+      "wilcoxon_p_capture90": 3.919e-09,
+      "delta_offline_error": -0.0525,
+      "error_wins_out_of_60": 53,
+      "wilcoxon_p_error": 2.711e-09
+    },
+    "mQSO (adaptive)": {
+      "delta_capture90_pp": 19.69,
+      "wins": 47,
+      "ties": 9,
+      "losses": 4,
+      "wilcoxon_p_capture90": 2.353e-09,
+      "delta_offline_error": -0.0873,
+      "error_wins_out_of_60": 59,
+      "wilcoxon_p_error": 1.803e-11
+    },
+    "mQSO (classic)": {
+      "delta_capture90_pp": 31.78,
+      "wins": 51,
+      "ties": 9,
+      "losses": 0,
+      "wilcoxon_p_capture90": 5.124e-10,
+      "delta_offline_error": -0.1386,
+      "error_wins_out_of_60": 60,
+      "wilcoxon_p_error": 1.63e-11
+    }
+  },
+  "per_mission_records": [
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 1,
+      "method": "mQSO (classic)",
+      "capture90_pct": 46.67,
+      "offline_error": 0.1236,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1406.4
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 1,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 66.67,
+      "offline_error": 0.0721,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1412.5
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 1,
+      "method": "DynDE",
+      "capture90_pct": 73.33,
+      "offline_error": 0.065,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1468.3
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 1,
+      "method": "CMA-ES",
+      "capture90_pct": 38.33,
+      "offline_error": 0.1352,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 1,
+      "method": "MPPI",
+      "capture90_pct": 35.0,
+      "offline_error": 0.1286,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 1,
+      "method": "inZOR-100",
+      "capture90_pct": 80.0,
+      "offline_error": 0.0613,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.9
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 2,
+      "method": "mQSO (classic)",
+      "capture90_pct": 41.67,
+      "offline_error": 0.1094,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.2
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 2,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 70.0,
+      "offline_error": 0.0753,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1404.5
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 2,
+      "method": "DynDE",
+      "capture90_pct": 81.67,
+      "offline_error": 0.061,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1468.1
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 2,
+      "method": "CMA-ES",
+      "capture90_pct": 65.0,
+      "offline_error": 0.1068,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 2,
+      "method": "MPPI",
+      "capture90_pct": 58.33,
+      "offline_error": 0.1047,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 2,
+      "method": "inZOR-100",
+      "capture90_pct": 68.33,
+      "offline_error": 0.0724,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.2
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 3,
+      "method": "mQSO (classic)",
+      "capture90_pct": 35.0,
+      "offline_error": 0.1425,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 3,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 58.33,
+      "offline_error": 0.0953,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1410.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 3,
+      "method": "DynDE",
+      "capture90_pct": 66.67,
+      "offline_error": 0.086,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1467.5
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 3,
+      "method": "CMA-ES",
+      "capture90_pct": 48.33,
+      "offline_error": 0.1327,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 3,
+      "method": "MPPI",
+      "capture90_pct": 53.33,
+      "offline_error": 0.1003,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 3,
+      "method": "inZOR-100",
+      "capture90_pct": 51.67,
+      "offline_error": 0.0983,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.9
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 4,
+      "method": "mQSO (classic)",
+      "capture90_pct": 46.67,
+      "offline_error": 0.1467,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1407.3
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 4,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 58.33,
+      "offline_error": 0.1078,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1420.7
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 4,
+      "method": "DynDE",
+      "capture90_pct": 33.33,
+      "offline_error": 0.1337,
+      "hazard_viol_pct": 1.67,
+      "safe_mission": false,
+      "avg_evals": 1467.7
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 4,
+      "method": "CMA-ES",
+      "capture90_pct": 40.0,
+      "offline_error": 0.1404,
+      "hazard_viol_pct": 1.67,
+      "safe_mission": false,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 4,
+      "method": "MPPI",
+      "capture90_pct": 46.67,
+      "offline_error": 0.127,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 4,
+      "method": "inZOR-100",
+      "capture90_pct": 60.0,
+      "offline_error": 0.0835,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.5
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 5,
+      "method": "mQSO (classic)",
+      "capture90_pct": 41.67,
+      "offline_error": 0.1318,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1410.6
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 5,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 58.33,
+      "offline_error": 0.0892,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1416.8
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 5,
+      "method": "DynDE",
+      "capture90_pct": 71.67,
+      "offline_error": 0.0692,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1466.9
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 5,
+      "method": "CMA-ES",
+      "capture90_pct": 40.0,
+      "offline_error": 0.1273,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 5,
+      "method": "MPPI",
+      "capture90_pct": 53.33,
+      "offline_error": 0.0965,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 5,
+      "method": "inZOR-100",
+      "capture90_pct": 68.33,
+      "offline_error": 0.0672,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.2
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 6,
+      "method": "mQSO (classic)",
+      "capture90_pct": 43.33,
+      "offline_error": 0.13,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1407.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 6,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 63.33,
+      "offline_error": 0.0817,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1421.8
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 6,
+      "method": "DynDE",
+      "capture90_pct": 71.67,
+      "offline_error": 0.0723,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1467.5
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 6,
+      "method": "CMA-ES",
+      "capture90_pct": 58.33,
+      "offline_error": 0.1173,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 6,
+      "method": "MPPI",
+      "capture90_pct": 65.0,
+      "offline_error": 0.0702,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 6,
+      "method": "inZOR-100",
+      "capture90_pct": 80.0,
+      "offline_error": 0.0545,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.7
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 7,
+      "method": "mQSO (classic)",
+      "capture90_pct": 43.33,
+      "offline_error": 0.1444,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1405.5
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 7,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 58.33,
+      "offline_error": 0.0912,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1411.5
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 7,
+      "method": "DynDE",
+      "capture90_pct": 70.0,
+      "offline_error": 0.0796,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1467.9
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 7,
+      "method": "CMA-ES",
+      "capture90_pct": 48.33,
+      "offline_error": 0.1294,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 7,
+      "method": "MPPI",
+      "capture90_pct": 75.0,
+      "offline_error": 0.0702,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 7,
+      "method": "inZOR-100",
+      "capture90_pct": 76.67,
+      "offline_error": 0.0716,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 8,
+      "method": "mQSO (classic)",
+      "capture90_pct": 41.67,
+      "offline_error": 0.1365,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1408.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 8,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 55.0,
+      "offline_error": 0.1077,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1429.5
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 8,
+      "method": "DynDE",
+      "capture90_pct": 56.67,
+      "offline_error": 0.1046,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1470.2
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 8,
+      "method": "CMA-ES",
+      "capture90_pct": 46.67,
+      "offline_error": 0.121,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 8,
+      "method": "MPPI",
+      "capture90_pct": 48.33,
+      "offline_error": 0.1301,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 8,
+      "method": "inZOR-100",
+      "capture90_pct": 60.0,
+      "offline_error": 0.1072,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.3
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 9,
+      "method": "mQSO (classic)",
+      "capture90_pct": 43.33,
+      "offline_error": 0.1532,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1408.1
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 9,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 66.67,
+      "offline_error": 0.0828,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1418.5
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 9,
+      "method": "DynDE",
+      "capture90_pct": 65.0,
+      "offline_error": 0.0774,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1467.7
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 9,
+      "method": "CMA-ES",
+      "capture90_pct": 50.0,
+      "offline_error": 0.1194,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 9,
+      "method": "MPPI",
+      "capture90_pct": 63.33,
+      "offline_error": 0.0906,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 9,
+      "method": "inZOR-100",
+      "capture90_pct": 63.33,
+      "offline_error": 0.0789,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.6
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 10,
+      "method": "mQSO (classic)",
+      "capture90_pct": 35.0,
+      "offline_error": 0.1414,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1401.3
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 10,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 50.0,
+      "offline_error": 0.127,
+      "hazard_viol_pct": 1.67,
+      "safe_mission": false,
+      "avg_evals": 1410.3
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 10,
+      "method": "DynDE",
+      "capture90_pct": 41.67,
+      "offline_error": 0.1114,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1469.2
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 10,
+      "method": "CMA-ES",
+      "capture90_pct": 35.0,
+      "offline_error": 0.1659,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 10,
+      "method": "MPPI",
+      "capture90_pct": 66.67,
+      "offline_error": 0.0872,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P1_VULCAN_5D",
+      "seed": 10,
+      "method": "inZOR-100",
+      "capture90_pct": 65.0,
+      "offline_error": 0.0811,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.8
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 1,
+      "method": "mQSO (classic)",
+      "capture90_pct": 3.33,
+      "offline_error": 0.4696,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.4
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 1,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 18.33,
+      "offline_error": 0.3277,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1434.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 1,
+      "method": "DynDE",
+      "capture90_pct": 51.67,
+      "offline_error": 0.1167,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1471.5
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 1,
+      "method": "CMA-ES",
+      "capture90_pct": 38.33,
+      "offline_error": 0.187,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 1,
+      "method": "MPPI",
+      "capture90_pct": 35.0,
+      "offline_error": 0.3056,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 1,
+      "method": "inZOR-100",
+      "capture90_pct": 61.67,
+      "offline_error": 0.099,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.5
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 2,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.4665,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.4
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 2,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 13.33,
+      "offline_error": 0.275,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1423.2
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 2,
+      "method": "DynDE",
+      "capture90_pct": 45.0,
+      "offline_error": 0.1216,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1474.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 2,
+      "method": "CMA-ES",
+      "capture90_pct": 33.33,
+      "offline_error": 0.1906,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 2,
+      "method": "MPPI",
+      "capture90_pct": 41.67,
+      "offline_error": 0.2078,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 2,
+      "method": "inZOR-100",
+      "capture90_pct": 53.33,
+      "offline_error": 0.1031,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1486.6
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 3,
+      "method": "mQSO (classic)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.4274,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.4
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 3,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 13.33,
+      "offline_error": 0.2821,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1423.7
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 3,
+      "method": "DynDE",
+      "capture90_pct": 41.67,
+      "offline_error": 0.1564,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1469.1
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 3,
+      "method": "CMA-ES",
+      "capture90_pct": 40.0,
+      "offline_error": 0.1868,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 3,
+      "method": "MPPI",
+      "capture90_pct": 43.33,
+      "offline_error": 0.1467,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 3,
+      "method": "inZOR-100",
+      "capture90_pct": 66.67,
+      "offline_error": 0.1105,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1486.6
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 4,
+      "method": "mQSO (classic)",
+      "capture90_pct": 5.0,
+      "offline_error": 0.4064,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.8
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 4,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 11.67,
+      "offline_error": 0.2772,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1413.4
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 4,
+      "method": "DynDE",
+      "capture90_pct": 65.0,
+      "offline_error": 0.1019,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1470.6
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 4,
+      "method": "CMA-ES",
+      "capture90_pct": 33.33,
+      "offline_error": 0.1976,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 4,
+      "method": "MPPI",
+      "capture90_pct": 31.67,
+      "offline_error": 0.2395,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 4,
+      "method": "inZOR-100",
+      "capture90_pct": 61.67,
+      "offline_error": 0.1009,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.3
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 5,
+      "method": "mQSO (classic)",
+      "capture90_pct": 5.0,
+      "offline_error": 0.4128,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.1
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 5,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 28.33,
+      "offline_error": 0.2145,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1422.9
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 5,
+      "method": "DynDE",
+      "capture90_pct": 53.33,
+      "offline_error": 0.1028,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1472.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 5,
+      "method": "CMA-ES",
+      "capture90_pct": 36.67,
+      "offline_error": 0.2093,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 5,
+      "method": "MPPI",
+      "capture90_pct": 38.33,
+      "offline_error": 0.1535,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 5,
+      "method": "inZOR-100",
+      "capture90_pct": 68.33,
+      "offline_error": 0.1004,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.7
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 6,
+      "method": "mQSO (classic)",
+      "capture90_pct": 3.33,
+      "offline_error": 0.348,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.9
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 6,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 11.67,
+      "offline_error": 0.314,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1422.1
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 6,
+      "method": "DynDE",
+      "capture90_pct": 61.67,
+      "offline_error": 0.0906,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1471.3
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 6,
+      "method": "CMA-ES",
+      "capture90_pct": 38.33,
+      "offline_error": 0.1994,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 6,
+      "method": "MPPI",
+      "capture90_pct": 21.67,
+      "offline_error": 0.2217,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 6,
+      "method": "inZOR-100",
+      "capture90_pct": 78.33,
+      "offline_error": 0.0688,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.1
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 7,
+      "method": "mQSO (classic)",
+      "capture90_pct": 3.33,
+      "offline_error": 0.4203,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1408.9
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 7,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 18.33,
+      "offline_error": 0.2467,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1420.1
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 7,
+      "method": "DynDE",
+      "capture90_pct": 65.0,
+      "offline_error": 0.098,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1469.9
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 7,
+      "method": "CMA-ES",
+      "capture90_pct": 48.33,
+      "offline_error": 0.1508,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 7,
+      "method": "MPPI",
+      "capture90_pct": 50.0,
+      "offline_error": 0.1248,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 7,
+      "method": "inZOR-100",
+      "capture90_pct": 70.0,
+      "offline_error": 0.083,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.7
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 8,
+      "method": "mQSO (classic)",
+      "capture90_pct": 3.33,
+      "offline_error": 0.2842,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1408.8
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 8,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 18.33,
+      "offline_error": 0.2619,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1420.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 8,
+      "method": "DynDE",
+      "capture90_pct": 65.0,
+      "offline_error": 0.1107,
+      "hazard_viol_pct": 1.67,
+      "safe_mission": false,
+      "avg_evals": 1470.7
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 8,
+      "method": "CMA-ES",
+      "capture90_pct": 35.0,
+      "offline_error": 0.2197,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 8,
+      "method": "MPPI",
+      "capture90_pct": 41.67,
+      "offline_error": 0.175,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 8,
+      "method": "inZOR-100",
+      "capture90_pct": 55.0,
+      "offline_error": 0.104,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.2
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 9,
+      "method": "mQSO (classic)",
+      "capture90_pct": 3.33,
+      "offline_error": 0.4818,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1408.9
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 9,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 23.33,
+      "offline_error": 0.2664,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1416.2
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 9,
+      "method": "DynDE",
+      "capture90_pct": 35.0,
+      "offline_error": 0.1465,
+      "hazard_viol_pct": 1.67,
+      "safe_mission": false,
+      "avg_evals": 1471.2
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 9,
+      "method": "CMA-ES",
+      "capture90_pct": 31.67,
+      "offline_error": 0.2312,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 9,
+      "method": "MPPI",
+      "capture90_pct": 23.33,
+      "offline_error": 0.2613,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 9,
+      "method": "inZOR-100",
+      "capture90_pct": 56.67,
+      "offline_error": 0.1176,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.7
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 10,
+      "method": "mQSO (classic)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.4614,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 10,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 18.33,
+      "offline_error": 0.2626,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1412.4
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 10,
+      "method": "DynDE",
+      "capture90_pct": 73.33,
+      "offline_error": 0.0794,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1469.2
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 10,
+      "method": "CMA-ES",
+      "capture90_pct": 41.67,
+      "offline_error": 0.1821,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1497.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 10,
+      "method": "MPPI",
+      "capture90_pct": 31.67,
+      "offline_error": 0.1902,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P2_GHEATA_6D",
+      "seed": 10,
+      "method": "inZOR-100",
+      "capture90_pct": 56.67,
+      "offline_error": 0.105,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.2
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 1,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3816,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.1
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 1,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3407,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1426.6
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 1,
+      "method": "DynDE",
+      "capture90_pct": 13.33,
+      "offline_error": 0.2118,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1469.1
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 1,
+      "method": "CMA-ES",
+      "capture90_pct": 13.33,
+      "offline_error": 0.2682,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 1,
+      "method": "MPPI",
+      "capture90_pct": 1.67,
+      "offline_error": 0.2847,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 1,
+      "method": "inZOR-100",
+      "capture90_pct": 15.0,
+      "offline_error": 0.2117,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1490.9
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 2,
+      "method": "mQSO (classic)",
+      "capture90_pct": 3.33,
+      "offline_error": 0.34,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.2
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 2,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3133,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1418.6
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 2,
+      "method": "DynDE",
+      "capture90_pct": 20.0,
+      "offline_error": 0.1904,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1467.9
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 2,
+      "method": "CMA-ES",
+      "capture90_pct": 23.33,
+      "offline_error": 0.2063,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 2,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3183,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 2,
+      "method": "inZOR-100",
+      "capture90_pct": 35.0,
+      "offline_error": 0.1543,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.1
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 3,
+      "method": "mQSO (classic)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3459,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.1
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 3,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3374,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1423.2
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 3,
+      "method": "DynDE",
+      "capture90_pct": 13.33,
+      "offline_error": 0.1789,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1468.4
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 3,
+      "method": "CMA-ES",
+      "capture90_pct": 25.0,
+      "offline_error": 0.1881,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 3,
+      "method": "MPPI",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3027,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 3,
+      "method": "inZOR-100",
+      "capture90_pct": 1.67,
+      "offline_error": 0.2684,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.7
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 4,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3544,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1410.1
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 4,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 5.0,
+      "offline_error": 0.3187,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1425.3
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 4,
+      "method": "DynDE",
+      "capture90_pct": 10.0,
+      "offline_error": 0.2029,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1470.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 4,
+      "method": "CMA-ES",
+      "capture90_pct": 30.0,
+      "offline_error": 0.173,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 4,
+      "method": "MPPI",
+      "capture90_pct": 16.67,
+      "offline_error": 0.2032,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 4,
+      "method": "inZOR-100",
+      "capture90_pct": 11.67,
+      "offline_error": 0.2664,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.7
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 5,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3321,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.2
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 5,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3069,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1426.7
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 5,
+      "method": "DynDE",
+      "capture90_pct": 26.67,
+      "offline_error": 0.1977,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1467.7
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 5,
+      "method": "CMA-ES",
+      "capture90_pct": 21.67,
+      "offline_error": 0.2164,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 5,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3001,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 5,
+      "method": "inZOR-100",
+      "capture90_pct": 23.33,
+      "offline_error": 0.1787,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.4
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 6,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3269,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1410.2
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 6,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3481,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1426.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 6,
+      "method": "DynDE",
+      "capture90_pct": 18.33,
+      "offline_error": 0.2044,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1468.3
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 6,
+      "method": "CMA-ES",
+      "capture90_pct": 28.33,
+      "offline_error": 0.1962,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 6,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3126,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 6,
+      "method": "inZOR-100",
+      "capture90_pct": 30.0,
+      "offline_error": 0.1729,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.4
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 7,
+      "method": "mQSO (classic)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3554,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.3
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 7,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3453,
+      "hazard_viol_pct": 1.67,
+      "safe_mission": false,
+      "avg_evals": 1428.7
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 7,
+      "method": "DynDE",
+      "capture90_pct": 28.33,
+      "offline_error": 0.1809,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1468.8
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 7,
+      "method": "CMA-ES",
+      "capture90_pct": 26.67,
+      "offline_error": 0.1788,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 7,
+      "method": "MPPI",
+      "capture90_pct": 13.33,
+      "offline_error": 0.2663,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 7,
+      "method": "inZOR-100",
+      "capture90_pct": 10.0,
+      "offline_error": 0.2264,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.9
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 8,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3259,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1410.5
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 8,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3542,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1427.3
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 8,
+      "method": "DynDE",
+      "capture90_pct": 20.0,
+      "offline_error": 0.1684,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1469.3
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 8,
+      "method": "CMA-ES",
+      "capture90_pct": 23.33,
+      "offline_error": 0.2081,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 8,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.321,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 8,
+      "method": "inZOR-100",
+      "capture90_pct": 5.0,
+      "offline_error": 0.2106,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1490.3
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 9,
+      "method": "mQSO (classic)",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3364,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1410.6
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 9,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 3.33,
+      "offline_error": 0.3418,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1430.1
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 9,
+      "method": "DynDE",
+      "capture90_pct": 20.0,
+      "offline_error": 0.1674,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1469.3
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 9,
+      "method": "CMA-ES",
+      "capture90_pct": 33.33,
+      "offline_error": 0.1645,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 9,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3005,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 9,
+      "method": "inZOR-100",
+      "capture90_pct": 31.67,
+      "offline_error": 0.163,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.6
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 10,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3692,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1410.8
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 10,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3232,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1421.8
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 10,
+      "method": "DynDE",
+      "capture90_pct": 26.67,
+      "offline_error": 0.1684,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1467.7
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 10,
+      "method": "CMA-ES",
+      "capture90_pct": 31.67,
+      "offline_error": 0.1773,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 10,
+      "method": "MPPI",
+      "capture90_pct": 6.67,
+      "offline_error": 0.2793,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "P3_CAPCANE_8D",
+      "seed": 10,
+      "method": "inZOR-100",
+      "capture90_pct": 30.0,
+      "offline_error": 0.1665,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.8
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 101,
+      "method": "mQSO (classic)",
+      "capture90_pct": 66.67,
+      "offline_error": 0.0759,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1454.6
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 101,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 83.33,
+      "offline_error": 0.0497,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1435.2
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 101,
+      "method": "DynDE",
+      "capture90_pct": 98.33,
+      "offline_error": 0.0276,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1485.1
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 101,
+      "method": "CMA-ES",
+      "capture90_pct": 76.67,
+      "offline_error": 0.0609,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 101,
+      "method": "MPPI",
+      "capture90_pct": 91.67,
+      "offline_error": 0.0382,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 101,
+      "method": "inZOR-100",
+      "capture90_pct": 91.67,
+      "offline_error": 0.034,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1490.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 102,
+      "method": "mQSO (classic)",
+      "capture90_pct": 56.67,
+      "offline_error": 0.0935,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1461.9
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 102,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 91.67,
+      "offline_error": 0.0443,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1424.3
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 102,
+      "method": "DynDE",
+      "capture90_pct": 95.0,
+      "offline_error": 0.0311,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1485.9
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 102,
+      "method": "CMA-ES",
+      "capture90_pct": 80.0,
+      "offline_error": 0.0507,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 102,
+      "method": "MPPI",
+      "capture90_pct": 73.33,
+      "offline_error": 0.0798,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 102,
+      "method": "inZOR-100",
+      "capture90_pct": 95.0,
+      "offline_error": 0.0275,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1484.9
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 103,
+      "method": "mQSO (classic)",
+      "capture90_pct": 71.67,
+      "offline_error": 0.0613,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1469.1
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 103,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 86.67,
+      "offline_error": 0.0395,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1450.5
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 103,
+      "method": "DynDE",
+      "capture90_pct": 100.0,
+      "offline_error": 0.0222,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1483.2
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 103,
+      "method": "CMA-ES",
+      "capture90_pct": 90.0,
+      "offline_error": 0.0336,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 103,
+      "method": "MPPI",
+      "capture90_pct": 95.0,
+      "offline_error": 0.0237,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 103,
+      "method": "inZOR-100",
+      "capture90_pct": 100.0,
+      "offline_error": 0.0156,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1486.9
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 104,
+      "method": "mQSO (classic)",
+      "capture90_pct": 76.67,
+      "offline_error": 0.0675,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1464.8
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 104,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 91.67,
+      "offline_error": 0.0437,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1450.9
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 104,
+      "method": "DynDE",
+      "capture90_pct": 95.0,
+      "offline_error": 0.0343,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.9
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 104,
+      "method": "CMA-ES",
+      "capture90_pct": 63.33,
+      "offline_error": 0.0824,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 104,
+      "method": "MPPI",
+      "capture90_pct": 63.33,
+      "offline_error": 0.0889,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 104,
+      "method": "inZOR-100",
+      "capture90_pct": 95.0,
+      "offline_error": 0.0245,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.2
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 105,
+      "method": "mQSO (classic)",
+      "capture90_pct": 78.33,
+      "offline_error": 0.0507,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1448.1
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 105,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 91.67,
+      "offline_error": 0.0535,
+      "hazard_viol_pct": 1.67,
+      "safe_mission": false,
+      "avg_evals": 1431.2
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 105,
+      "method": "DynDE",
+      "capture90_pct": 100.0,
+      "offline_error": 0.0275,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1484.1
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 105,
+      "method": "CMA-ES",
+      "capture90_pct": 86.67,
+      "offline_error": 0.0314,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 105,
+      "method": "MPPI",
+      "capture90_pct": 83.33,
+      "offline_error": 0.0532,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 105,
+      "method": "inZOR-100",
+      "capture90_pct": 100.0,
+      "offline_error": 0.0173,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.6
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 106,
+      "method": "mQSO (classic)",
+      "capture90_pct": 73.33,
+      "offline_error": 0.0642,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1454.8
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 106,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 81.67,
+      "offline_error": 0.0508,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1446.5
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 106,
+      "method": "DynDE",
+      "capture90_pct": 95.0,
+      "offline_error": 0.0267,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1485.9
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 106,
+      "method": "CMA-ES",
+      "capture90_pct": 85.0,
+      "offline_error": 0.0277,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 106,
+      "method": "MPPI",
+      "capture90_pct": 58.33,
+      "offline_error": 0.0792,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 106,
+      "method": "inZOR-100",
+      "capture90_pct": 93.33,
+      "offline_error": 0.0251,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.8
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 107,
+      "method": "mQSO (classic)",
+      "capture90_pct": 73.33,
+      "offline_error": 0.0611,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1461.8
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 107,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 86.67,
+      "offline_error": 0.0456,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1429.8
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 107,
+      "method": "DynDE",
+      "capture90_pct": 98.33,
+      "offline_error": 0.0274,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.1
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 107,
+      "method": "CMA-ES",
+      "capture90_pct": 78.33,
+      "offline_error": 0.0484,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 107,
+      "method": "MPPI",
+      "capture90_pct": 88.33,
+      "offline_error": 0.0371,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 107,
+      "method": "inZOR-100",
+      "capture90_pct": 98.33,
+      "offline_error": 0.0193,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1485.3
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 108,
+      "method": "mQSO (classic)",
+      "capture90_pct": 81.67,
+      "offline_error": 0.0537,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1446.4
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 108,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 95.0,
+      "offline_error": 0.0385,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1445.6
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 108,
+      "method": "DynDE",
+      "capture90_pct": 98.33,
+      "offline_error": 0.0289,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1486.2
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 108,
+      "method": "CMA-ES",
+      "capture90_pct": 78.33,
+      "offline_error": 0.0546,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 108,
+      "method": "MPPI",
+      "capture90_pct": 91.67,
+      "offline_error": 0.0239,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 108,
+      "method": "inZOR-100",
+      "capture90_pct": 100.0,
+      "offline_error": 0.0154,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1484.1
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 109,
+      "method": "mQSO (classic)",
+      "capture90_pct": 66.67,
+      "offline_error": 0.0942,
+      "hazard_viol_pct": 3.33,
+      "safe_mission": false,
+      "avg_evals": 1479.1
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 109,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 96.67,
+      "offline_error": 0.0363,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1437.3
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 109,
+      "method": "DynDE",
+      "capture90_pct": 98.33,
+      "offline_error": 0.0263,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1484.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 109,
+      "method": "CMA-ES",
+      "capture90_pct": 65.0,
+      "offline_error": 0.0693,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 109,
+      "method": "MPPI",
+      "capture90_pct": 63.33,
+      "offline_error": 0.0763,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 109,
+      "method": "inZOR-100",
+      "capture90_pct": 91.67,
+      "offline_error": 0.0321,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.5
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 110,
+      "method": "mQSO (classic)",
+      "capture90_pct": 78.33,
+      "offline_error": 0.0574,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1479.1
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 110,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 86.67,
+      "offline_error": 0.0405,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1442.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 110,
+      "method": "DynDE",
+      "capture90_pct": 98.33,
+      "offline_error": 0.0252,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1485.5
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 110,
+      "method": "CMA-ES",
+      "capture90_pct": 81.67,
+      "offline_error": 0.0529,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 110,
+      "method": "MPPI",
+      "capture90_pct": 81.67,
+      "offline_error": 0.0392,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N1_OCEAN_4D",
+      "seed": 110,
+      "method": "inZOR-100",
+      "capture90_pct": 98.33,
+      "offline_error": 0.0178,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.1
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 101,
+      "method": "mQSO (classic)",
+      "capture90_pct": 20.0,
+      "offline_error": 0.2034,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1406.7
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 101,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 53.33,
+      "offline_error": 0.1346,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1420.7
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 101,
+      "method": "DynDE",
+      "capture90_pct": 70.0,
+      "offline_error": 0.0855,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1475.3
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 101,
+      "method": "CMA-ES",
+      "capture90_pct": 51.67,
+      "offline_error": 0.1567,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 101,
+      "method": "MPPI",
+      "capture90_pct": 55.0,
+      "offline_error": 0.1401,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 101,
+      "method": "inZOR-100",
+      "capture90_pct": 91.67,
+      "offline_error": 0.0457,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.8
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 102,
+      "method": "mQSO (classic)",
+      "capture90_pct": 30.0,
+      "offline_error": 0.1726,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.7
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 102,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 46.67,
+      "offline_error": 0.1295,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1424.2
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 102,
+      "method": "DynDE",
+      "capture90_pct": 86.67,
+      "offline_error": 0.0629,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1483.9
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 102,
+      "method": "CMA-ES",
+      "capture90_pct": 51.67,
+      "offline_error": 0.1197,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 102,
+      "method": "MPPI",
+      "capture90_pct": 65.0,
+      "offline_error": 0.0861,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 102,
+      "method": "inZOR-100",
+      "capture90_pct": 83.33,
+      "offline_error": 0.0458,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1486.2
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 103,
+      "method": "mQSO (classic)",
+      "capture90_pct": 30.0,
+      "offline_error": 0.1854,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.2
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 103,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 51.67,
+      "offline_error": 0.1245,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1404.9
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 103,
+      "method": "DynDE",
+      "capture90_pct": 73.33,
+      "offline_error": 0.0727,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1476.8
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 103,
+      "method": "CMA-ES",
+      "capture90_pct": 50.0,
+      "offline_error": 0.1215,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 103,
+      "method": "MPPI",
+      "capture90_pct": 80.0,
+      "offline_error": 0.0666,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 103,
+      "method": "inZOR-100",
+      "capture90_pct": 86.67,
+      "offline_error": 0.0575,
+      "hazard_viol_pct": 1.67,
+      "safe_mission": false,
+      "avg_evals": 1488.3
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 104,
+      "method": "mQSO (classic)",
+      "capture90_pct": 30.0,
+      "offline_error": 0.1848,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1411.6
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 104,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 40.0,
+      "offline_error": 0.1736,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1415.8
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 104,
+      "method": "DynDE",
+      "capture90_pct": 75.0,
+      "offline_error": 0.0577,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1479.4
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 104,
+      "method": "CMA-ES",
+      "capture90_pct": 41.67,
+      "offline_error": 0.1652,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 104,
+      "method": "MPPI",
+      "capture90_pct": 33.33,
+      "offline_error": 0.2558,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 104,
+      "method": "inZOR-100",
+      "capture90_pct": 85.0,
+      "offline_error": 0.0482,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.3
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 105,
+      "method": "mQSO (classic)",
+      "capture90_pct": 33.33,
+      "offline_error": 0.2217,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1407.1
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 105,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 45.0,
+      "offline_error": 0.1367,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1407.6
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 105,
+      "method": "DynDE",
+      "capture90_pct": 81.67,
+      "offline_error": 0.0667,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1484.8
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 105,
+      "method": "CMA-ES",
+      "capture90_pct": 50.0,
+      "offline_error": 0.1435,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 105,
+      "method": "MPPI",
+      "capture90_pct": 76.67,
+      "offline_error": 0.0742,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 105,
+      "method": "inZOR-100",
+      "capture90_pct": 86.67,
+      "offline_error": 0.0429,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.7
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 106,
+      "method": "mQSO (classic)",
+      "capture90_pct": 13.33,
+      "offline_error": 0.2937,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1406.7
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 106,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 33.33,
+      "offline_error": 0.1598,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1416.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 106,
+      "method": "DynDE",
+      "capture90_pct": 68.33,
+      "offline_error": 0.0785,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1480.4
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 106,
+      "method": "CMA-ES",
+      "capture90_pct": 63.33,
+      "offline_error": 0.0972,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 106,
+      "method": "MPPI",
+      "capture90_pct": 65.0,
+      "offline_error": 0.0977,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 106,
+      "method": "inZOR-100",
+      "capture90_pct": 80.0,
+      "offline_error": 0.0595,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.6
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 107,
+      "method": "mQSO (classic)",
+      "capture90_pct": 40.0,
+      "offline_error": 0.1809,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1411.5
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 107,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 56.67,
+      "offline_error": 0.133,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1405.8
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 107,
+      "method": "DynDE",
+      "capture90_pct": 83.33,
+      "offline_error": 0.0466,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1479.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 107,
+      "method": "CMA-ES",
+      "capture90_pct": 56.67,
+      "offline_error": 0.1398,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 107,
+      "method": "MPPI",
+      "capture90_pct": 85.0,
+      "offline_error": 0.0626,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 107,
+      "method": "inZOR-100",
+      "capture90_pct": 85.0,
+      "offline_error": 0.0637,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1486.7
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 108,
+      "method": "mQSO (classic)",
+      "capture90_pct": 11.67,
+      "offline_error": 0.3197,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1408.8
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 108,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 48.33,
+      "offline_error": 0.1257,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1421.5
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 108,
+      "method": "DynDE",
+      "capture90_pct": 73.33,
+      "offline_error": 0.0677,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1482.4
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 108,
+      "method": "CMA-ES",
+      "capture90_pct": 58.33,
+      "offline_error": 0.1092,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 108,
+      "method": "MPPI",
+      "capture90_pct": 68.33,
+      "offline_error": 0.086,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 108,
+      "method": "inZOR-100",
+      "capture90_pct": 88.33,
+      "offline_error": 0.0511,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 109,
+      "method": "mQSO (classic)",
+      "capture90_pct": 21.67,
+      "offline_error": 0.2711,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1409.2
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 109,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 50.0,
+      "offline_error": 0.1375,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1407.4
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 109,
+      "method": "DynDE",
+      "capture90_pct": 78.33,
+      "offline_error": 0.0671,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1485.7
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 109,
+      "method": "CMA-ES",
+      "capture90_pct": 55.0,
+      "offline_error": 0.1381,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 109,
+      "method": "MPPI",
+      "capture90_pct": 56.67,
+      "offline_error": 0.1126,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 109,
+      "method": "inZOR-100",
+      "capture90_pct": 90.0,
+      "offline_error": 0.0518,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.5
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 110,
+      "method": "mQSO (classic)",
+      "capture90_pct": 31.67,
+      "offline_error": 0.1909,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1407.2
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 110,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 53.33,
+      "offline_error": 0.1432,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1421.5
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 110,
+      "method": "DynDE",
+      "capture90_pct": 83.33,
+      "offline_error": 0.0596,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1478.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 110,
+      "method": "CMA-ES",
+      "capture90_pct": 56.67,
+      "offline_error": 0.1306,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1498.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 110,
+      "method": "MPPI",
+      "capture90_pct": 51.67,
+      "offline_error": 0.1425,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N2_BANANA_5D",
+      "seed": 110,
+      "method": "inZOR-100",
+      "capture90_pct": 91.67,
+      "offline_error": 0.0462,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.5
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 101,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3844,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1417.2
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 101,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.396,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1433.6
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 101,
+      "method": "DynDE",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3102,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1480.3
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 101,
+      "method": "CMA-ES",
+      "capture90_pct": 0.0,
+      "offline_error": 0.298,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 101,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3109,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 101,
+      "method": "inZOR-100",
+      "capture90_pct": 0.0,
+      "offline_error": 0.31,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1490.9
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 102,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.4231,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1414.7
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 102,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.4104,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1430.3
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 102,
+      "method": "DynDE",
+      "capture90_pct": 3.33,
+      "offline_error": 0.2824,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1482.1
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 102,
+      "method": "CMA-ES",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3032,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 102,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3063,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 102,
+      "method": "inZOR-100",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3318,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.8
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 103,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3931,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1412.5
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 103,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3822,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1430.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 103,
+      "method": "DynDE",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3111,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1482.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 103,
+      "method": "CMA-ES",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3063,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 103,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3059,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 103,
+      "method": "inZOR-100",
+      "capture90_pct": 0.0,
+      "offline_error": 0.315,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1490.8
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 104,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.38,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1416.7
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 104,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.4044,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1427.2
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 104,
+      "method": "DynDE",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3153,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1483.9
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 104,
+      "method": "CMA-ES",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3099,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 104,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3287,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 104,
+      "method": "inZOR-100",
+      "capture90_pct": 3.33,
+      "offline_error": 0.2908,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1487.9
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 105,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3841,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1414.2
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 105,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.406,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1426.7
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 105,
+      "method": "DynDE",
+      "capture90_pct": 0.0,
+      "offline_error": 0.2982,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1477.2
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 105,
+      "method": "CMA-ES",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3093,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 105,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3154,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 105,
+      "method": "inZOR-100",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3024,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1491.9
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 106,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3845,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1415.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 106,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.375,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1427.3
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 106,
+      "method": "DynDE",
+      "capture90_pct": 0.0,
+      "offline_error": 0.297,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1483.4
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 106,
+      "method": "CMA-ES",
+      "capture90_pct": 0.0,
+      "offline_error": 0.2929,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 106,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3057,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 106,
+      "method": "inZOR-100",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3033,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.3
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 107,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3962,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1417.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 107,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3846,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1432.3
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 107,
+      "method": "DynDE",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3282,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1481.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 107,
+      "method": "CMA-ES",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3069,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 107,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3293,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 107,
+      "method": "inZOR-100",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3099,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1491.1
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 108,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3889,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1413.8
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 108,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.395,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1423.6
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 108,
+      "method": "DynDE",
+      "capture90_pct": 15.0,
+      "offline_error": 0.2195,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1476.3
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 108,
+      "method": "CMA-ES",
+      "capture90_pct": 1.67,
+      "offline_error": 0.3009,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 108,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3043,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 108,
+      "method": "inZOR-100",
+      "capture90_pct": 18.33,
+      "offline_error": 0.219,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1488.2
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 109,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.4072,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1419.4
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 109,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.4156,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1431.7
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 109,
+      "method": "DynDE",
+      "capture90_pct": 6.67,
+      "offline_error": 0.3066,
+      "hazard_viol_pct": 1.67,
+      "safe_mission": false,
+      "avg_evals": 1479.5
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 109,
+      "method": "CMA-ES",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3078,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 109,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3079,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 109,
+      "method": "inZOR-100",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3255,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1491.6
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 110,
+      "method": "mQSO (classic)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.414,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1414.7
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 110,
+      "method": "mQSO (adaptive)",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3938,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1427.2
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 110,
+      "method": "DynDE",
+      "capture90_pct": 8.33,
+      "offline_error": 0.2532,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1478.6
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 110,
+      "method": "CMA-ES",
+      "capture90_pct": 0.0,
+      "offline_error": 0.2941,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1500.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 110,
+      "method": "MPPI",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3003,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1456.0
+    },
+    {
+      "world": "N3_JUNGLA_10D",
+      "seed": 110,
+      "method": "inZOR-100",
+      "capture90_pct": 0.0,
+      "offline_error": 0.3155,
+      "hazard_viol_pct": 0.0,
+      "safe_mission": true,
+      "avg_evals": 1489.7
+    }
+  ]
+}
