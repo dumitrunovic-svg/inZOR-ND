@@ -1,7 +1,65 @@
 {
   "version": "1",
-  "updated_at": "2026-07-22",
+  "updated_at": "2026-12-08",
   "tests": [
+    {
+      "id": "inzor100-six-unknown-planets",
+      "name": "inZOR-100: Six Unknown Planets — Dynamic Black-Box Benchmark (60 Missions, 3,600 Epochs)",
+      "category": "Dynamic Optimization",
+      "domain": "Dynamic Black-Box Optimization",
+      "status": "finished",
+      "published": true,
+      "created_at": "2026-12-08",
+      "updated_at": "2026-12-08",
+      "short_description": "Six derivative-free black-box optimizers tested blind across 6 non-stationary worlds (4D–10D) with moving hazards, variable sensor noise, and false spikes — equal budget (1,500 evals/epoch), one frozen configuration, and a 3-world held-out split.",
+      "description": "Empirical comparison of six black-box optimizers — DynDE, CMA-ES, MPPI, adaptive mQSO, classic mQSO, and inZOR-100 (evaluated strictly as an opaque black-box system) — across six synthetic non-stationary environments (Volcano 5D, Ice Labyrinth 6D, Trap World 8D, plus strictly held-out Wave Ocean 4D, Banana Canyon 5D, and Jungle 10D). All engines ran under identical constraints: 1,500 evaluations/epoch, zero external change-detection oracle, and one frozen configuration across all 6 worlds (60 missions / 3,600 changing epochs per engine). inZOR-100 ranked #1 overall (55.8% capture ≥90% safe optimum, lowest mean offline error 0.1258, 59/60 hazard-free missions; paired Wilcoxon p ≤ 0.041 vs all five baselines) and #1 on held-out worlds N1–N3 (61.8%). Limitations are reported openly: CMA-ES led on 8D Trap World (25.7% vs 19.3%), DynDE edged Wave Ocean 4D (97.7% vs 96.3%), and Jungle 10D remained unsolved by all engines (0.0%–3.3%). Test specification and verified results only; no source code or engine internals disclosed.",
+      "key_findings": [
+        "Overall #1 across 60 missions / 3,600 changing epochs: 55.8% capture ≥90% safe optimum vs DynDE 52.8%, CMA-ES 40.4%, MPPI 39.8%, mQSO (adaptive) 36.1%, mQSO (classic) 24.0%",
+        "Lowest overall mean offline error (0.1258) and lowest error on 4 of 6 worlds (Volcano, Ice Labyrinth, Wave Ocean, Banana Canyon)",
+        "Strong held-out generalization (N1–N3, zero retuning): 61.8% capture with 0 mission losses vs CMA-ES (22W/8T/0L), MPPI (20W/10T/0L), and classic mQSO (22W/8T/0L)",
+        "Statistically significant improvement over all 5 baselines on two-sided paired Wilcoxon signed-rank tests (n=60): p ≤ 0.041 on capture and p ≤ 0.026 on offline error",
+        "High reliability: 59/60 hazard-free missions (0.03% epoch violation rate across 3,600 epochs)",
+        "Honest limitations reported: CMA-ES led on 8D deceptive plateaus (Trap World 25.7% vs 19.3%) and Jungle 10D broke all six engines (0.0%–3.3%)"
+      ],
+      "metrics": {
+        "Overall Capture ≥90%": "55.8% (#1 of 6)",
+        "Held-Out N1–N3 Capture": "61.8% (#1 of 6)",
+        "Mean Offline Error": "0.1258 (lowest)",
+        "Safe Missions": "59 / 60 (0.03% viol.)",
+        "Total Epochs / Engine": "3,600 (60 missions)",
+        "Paired Wilcoxon vs All 5": "p ≤ 0.041 (capture), p ≤ 0.026 (err)"
+      },
+      "images": [
+        {
+          "url": "tests/inzor100_six_unknown_planets/figures/fig1_overall_ranking.png",
+          "caption": "Overall 6-world ranking (60 missions / 3,600 epochs) and Phase 1 vs strictly held-out Phase 2 split."
+        },
+        {
+          "url": "tests/inzor100_six_unknown_planets/figures/fig2_per_world_breakdown.png",
+          "caption": "Per-world capture rate (Mean ± SD across 10 seeds) across all 6 worlds (4D–10D)."
+        },
+        {
+          "url": "tests/inzor100_six_unknown_planets/figures/fig3_paired_stats_and_frontier.png",
+          "caption": "Matched-seed paired mission outcomes (two-sided Wilcoxon) and Capture vs. Offline Error frontier."
+        }
+      ],
+      "links": [
+        {
+          "label": "Full Web Report",
+          "url": "tests/inzor100_six_unknown_planets/index.html",
+          "primary": true
+        },
+        {
+          "label": "Markdown Paper (PAPER.md)",
+          "url": "tests/inzor100_six_unknown_planets/PAPER.md"
+        },
+        {
+          "label": "Complete Results JSON (360 missions)",
+          "url": "tests/inzor100_six_unknown_planets/summary.json"
+        }
+      ],
+      "doi": ""
+    },
     {
       "id": "co2-sorbent-dac-lofo",
       "name": "inZOR-ND: CO₂ Sorbent Selection @ Direct Air Capture — LOFO Engine Validation",
