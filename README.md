@@ -91,6 +91,14 @@ Dedicated repo: [inZOR-BAWS](https://github.com/dumitrunovic-svg/inZOR-BAWS)
 
 ---
 
+### Dynamic Black-Box Optimization (1 experiment)
+
+| Experiment | Key Result | Report |
+|---|---|---|
+| Six Unknown Planets (4D–10D, 60 missions / 3,600 epochs) | #1 overall (55.8% capture, 0.1258 error, 59/60 safe; held-out 61.8%; Wilcoxon p ≤ 0.041 vs 5 baselines) | [web report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/inzor100_six_unknown_planets/index.html) · [paper](tests/inzor100_six_unknown_planets/PAPER.md) · [JSON](tests/inzor100_six_unknown_planets/summary.json) |
+
+---
+
 ### Chaotic Systems (1 experiment)
 
 | Experiment | Key Result | Report |
