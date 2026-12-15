@@ -145,6 +145,7 @@
           <tr><td><strong>IBM hardware-native QEC</strong></td><td>7/7 runs IBM hardware gagnés, circuits plus courts que Steane sur Heron</td><td>Montre une découverte adaptée au hardware réel, pas seulement un succès en simulation</td></tr>
           <tr><td><strong>Loi de disruption fusion</strong></td><td>Loi cross-machine dérivée de la dynamique du courant plasma, validée sur MAST, C-Mod et HL-2A</td><td>Suggère une découverte de loi scientifique compacte et interprétable, pas seulement une prédiction boîte noire</td></tr>
           <tr><td><strong>Réseaux AC exacts (IEEE 30 &amp; 118-bus MINLP)</strong></td><td>556 exécutions isolées à budget égal (pannes N-1 + bruit capteurs) face à CMA-ESwM, SciPy DE, Dual Annealing et ablation cma_reeval</td><td>Montre honnêtement où l’hybride inZOR &rarr; CMA-ES surpasse les baselines (mixte discret+continu, record 748,07 EUR/h, 100% N-1) et ses limites d’échelle</td></tr>
+          <tr><td><strong>inZOR7PF (Flux AC 14&ndash;9 241 bus)</strong></td><td>1,37&times;&ndash;1,99&times; vs lightsim2grid v1.3.2 NR_KLU (3,39 ms sur 9 241 bus, 79&times; vs OpenLoadFlow) ; 2,45&times;&ndash;7,00&times; sur boucles industrielles (0/10 &rarr; 10/10 sur 9 241 bus)</td><td>Accélère et sécurise la convergence AC exacte sur grands réseaux européens (parité 0,00 A sur Grid2Op, 600/600 MIT PFDelta C2I)</td></tr>
         </tbody>
       </table>
     </div>
@@ -193,6 +194,7 @@
       <div class="chip"><strong>Loi de disruption</strong>Discovery cross-machine à partir de la seule dynamique du courant plasma</div>
       <div class="chip"><strong>IEEE 30 &amp; 118-bus MINLP AC-OPF</strong>556 runs audités à budget égal · record 748,07 EUR/h · 100% N-1 sous bruit</div>
       <div class="chip"><strong>Six Unknown Planets</strong>#1 sur 6 moteurs sur 60 missions / 3 600 époques dynamiques (p &le; 0,041)</div>
+      <div class="chip"><strong>inZOR7PF (14&ndash;9 241 bus)</strong>1,37&times;&ndash;1,99&times; vs lightsim2grid v1.3.2 · 2,45&times;&ndash;7,00&times; boucles industrielles · 25&times;&ndash;86&times; vs OpenLoadFlow</div>
     </div>
   </div>
   <div class="section" id="stage">

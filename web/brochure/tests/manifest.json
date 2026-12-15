@@ -3,6 +3,68 @@
   "updated_at": "2026-12-15",
   "tests": [
     {
+      "id": "inzor7pf-lightsim2grid",
+      "name": "inZOR7PF: Native C++ Adaptive AC Power Flow Router for lightsim2grid v1.3.2 (14–9,241 Buses)",
+      "category": "scientific",
+      "domain": "Power Systems",
+      "status": "finished",
+      "published": true,
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "short_description": "Native lightsim2grid v1.3.2 C++ adaptive AC power flow router evaluated across 8 benchmark & stress suites (14 to 9,241 buses): 1.37x–1.99x faster than NR_KLU (prev), 2.45x–7.00x faster on industrial outer loops (25x–86x vs OpenLoadFlow, fixing 9,241-bus from 0/10 to 10/10), 1.27x–1.34x on N-1, and -12% to -22% AC-PF time on Grid2Op.",
+      "description": "Comprehensive single-core C++ evaluation of inZOR7PF (native lightsim2grid v1.3.2 extension of upstream PR Grid2op/lightsim2grid#359) across 4 standard benchmark suites and 4 severe stress tests against lightsim2grid v1.3.2 baselines, inZOR6PF, and PowSyBl OpenLoadFlow (pypowsybl 1.17.1). Combines static-pivot KLU (NR_KLUStaticPivot), adaptive Jacobian refactorization (Chord / EveryN / AlwaysRefactor), V_nom-calibrated health bounds, error-aware fallback with damped Newton rescue, and industrial outer-loop routing (NROuterDist_KLUStaticPivot + OuterResumePoint + two-stage cold initialization). Achieves 1.37x–1.99x speedup on loop-free sequential AC-PF (3.39 ms on 9,241 buses, 79.4x vs OpenLoadFlow), 2.45x–7.00x on DistributedSlack + ReactiveLimits outer loops (25x–86x vs OpenLoadFlow) while rescuing case9241pegase from 0/10 to 10/10 and heavy-stress case1354pegase from 12/20 to 20/20 (6.44x), 1.27x–1.34x on N-1 security analysis, -12.2% to -21.8% AC-PF time on Grid2Op L2RPN (0.00 A parity), and 100% convergence (600/600, 2.78x faster than inZOR6PF) on MIT PFDelta C2I nose-curve instances. Verified benchmark metrics and figures only; no engine source disclosed.",
+      "key_findings": [
+        "Loop-free sequential AC-PF (118 to 9,241 buses, tol=1e-6 pu, 100% conv): 1.37x–1.99x faster than lightsim2grid v1.3.2 NR_KLU (prev) and 70x–135x faster than PowSyBl OpenLoadFlow (3.39 ms vs 269.1 ms on case9241pegase)",
+        "Industrial outer loops (DistributedSlack + ReactiveLimits, 118 to 9,241 buses): 2.45x–7.00x faster than v1.3.2 NROuter_KLU and 25x–86x faster than OpenLoadFlow, rescuing case9241pegase from FAIL (0/10) to 10/10 with 3.5e-6 pu bus-voltage parity vs OpenLoadFlow",
+        "Severe industrial stress (-8%..+12% load swings + N-1 outages): rescued case1354pegase from 12/20 to 20/20 at 6.44x speedup and case2869pegase from 10/16 to 15/16 at 1.76x speedup",
+        "N-1 Security Analysis (120 line outages): 1.27x–1.34x faster than NR_KLU and 3.21x–3.94x faster than OpenLoadFlow SecurityAnalysis",
+        "Grid2Op L2RPN (1,000 steps, tol=1e-8, seeded): -12.2% (14b), -20.5% (36b), -21.8% (118b) AC-PF solver time with exact current parity (0.00 A to 6.7e-13 A)",
+        "MIT PFDelta (NeurIPS 2025) C2I near-collapse nose-curve (600 instances): 600/600 (100%) in 0.227 ms (2.78x faster than inZOR6PF, 6 vs 391 fallbacks)"
+      ],
+      "metrics": {
+        "Loop-Free vs LS v1.3.2": "1.37x–1.99x (3.39 ms on 9,241b)",
+        "Loop-Free vs OpenLoadFlow": "70x–201x faster (100% conv)",
+        "Industrial Outer Loops": "2.45x–7.00x vs NROuter (25x–86x vs OLF)",
+        "9,241b Industrial Rescue": "0/10 -> 10/10 (28.9 ms, 3.5e-6 pu)",
+        "Industrial Stress Rescue": "12/20 -> 20/20 (6.44x) on 1,354b",
+        "N-1 / Grid2Op / PFDelta C2I": "1.34x N-1 · -21.8% G2O · 600/600 C2I"
+      },
+      "images": [
+        {
+          "url": "tests/inzor7pf_lightsim2grid/figures/fig1_loopfree_and_olf.png",
+          "caption": "Loop-free sequential AC-PF speedup vs lightsim2grid v1.3.2 NR_KLU (prev) and solve time vs PowSyBl OpenLoadFlow (14 to 9,241 buses)."
+        },
+        {
+          "url": "tests/inzor7pf_lightsim2grid/figures/fig2_industrial_outer_loops.png",
+          "caption": "Industrial outer loops (DistributedSlack + ReactiveLimits) speed & convergence rescue across 118 to 9,241 buses and extreme stress."
+        },
+        {
+          "url": "tests/inzor7pf_lightsim2grid/figures/fig3_n1_grid2op_stress.png",
+          "caption": "N-1 Security Analysis, Grid2Op L2RPN AC-PF reduction, MIT PFDelta C2I (600 nose-curve), and +/-15% load shocks."
+        }
+      ],
+      "links": [
+        {
+          "label": "Full Web Report",
+          "url": "tests/inzor7pf_lightsim2grid/index.html",
+          "primary": true
+        },
+        {
+          "label": "Verified Summary JSON",
+          "url": "tests/inzor7pf_lightsim2grid/summary.json"
+        },
+        {
+          "label": "Dedicated Repo (inZOR7PF)",
+          "url": "https://github.com/dumitrunovic-svg/inZOR7PF"
+        },
+        {
+          "label": "Upstream PR #359 (inZOR6PF)",
+          "url": "https://github.com/Grid2op/lightsim2grid/pull/359"
+        }
+      ],
+      "doi": ""
+    },
+    {
       "id": "inzor100-six-unknown-planets",
       "name": "inZOR-100: Six Unknown Planets — Dynamic Black-Box Benchmark (60 Missions, 3,600 Epochs)",
       "category": "Dynamic Optimization",
