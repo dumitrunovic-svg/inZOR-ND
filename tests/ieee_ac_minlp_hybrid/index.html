@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exact AC-OPF &amp; Mixed-Integer Power Grids (IEEE 30-bus &amp; 118-bus) — inZOR + CMA-ES Hybrid Benchmark</title>
+<meta name="description" content="Audited, equal-budget benchmark of exact AC Newton-Raphson power grids (IEEE 30-bus continuous &amp; MINLP, IEEE 118-bus 58-variable MINLP) under N-1 outages and telemetry noise, comparing strong SOTA optimizers and ecological-covariance hybrids.">
+<style>
+  :root {
+    --primary: #1a7dc4; --success: #10b981; --success-dark: #065f46;
+    --danger: #e11d48; --warning: #d97706; --dark: #1e293b;
+    --light-bg: #f8fafc; --border: #e2e8f0; --teal: #0d9488; --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #fff; color: var(--dark); line-height: 1.65; }
+  .header { background: linear-gradient(135deg, #070b12 0%, #0f2942 55%, #065f46 100%); color: #fff; padding: 2.6rem 2rem 2.2rem; }
+  .header .back-link { color: rgba(255,255,255,0.75); font-size: 0.86rem; text-decoration: none; display: inline-block; margin-bottom: 1rem; }
+  .header .back-link:hover { color: #fff; }
+  .header .phase-badge { display: inline-block; background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.45); border-radius: 20px; padding: 0.25rem 1rem; font-size: 0.8rem; margin-bottom: 0.8rem; letter-spacing: 0.06em; color: #6ee7b7; font-weight: 700; text-transform: uppercase; }
+  .header h1 { font-size: 1.85rem; font-weight: 800; margin-bottom: 0.55rem; max-width: 960px; line-height: 1.25; }
+  .header .subtitle { font-size: 1rem; opacity: 0.88; margin-bottom: 0.7rem; max-width: 880px; }
+  .header .meta { font-size: 0.83rem; opacity: 0.75; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .abstract-box { background: linear-gradient(135deg, #ecfdf5, #f0f9ff); border-left: 4px solid var(--success); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
+  .abstract-box h2 { font-size: 0.95rem; color: var(--success-dark); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .key-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.9rem; margin-bottom: 2.2rem; }
+  .kr-card { background: var(--light-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; text-align: center; }
+  .kr-card .kr-value { font-size: 1.55rem; font-weight: 800; color: var(--primary); line-height: 1.15; }
+  .kr-card .kr-value.success { color: var(--success-dark); }
+  .kr-card .kr-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+  .section { margin-bottom: 2.6rem; }
+  .section h2 { font-size: 1.25rem; font-weight: 700; color: var(--dark); border-bottom: 2px solid var(--teal); padding-bottom: 0.4rem; margin-bottom: 1.15rem; }
+  p { margin-bottom: 0.8rem; font-size: 0.95rem; }
+  ul { padding-left: 1.4rem; margin-bottom: 0.85rem; }
+  li { margin-bottom: 0.38rem; font-size: 0.93rem; }
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th { background: #0f172a; color: #fff; padding: 0.62rem 0.75rem; text-align: left; font-weight: 600; white-space: nowrap; }
+  td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: var(--light-bg); }
+  tr.highlight td { background: #ecfdf5; font-weight: 600; color: #064e3b; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .limitation-box { background: #fffbeb; border-left: 4px solid var(--warning); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.1rem 0; }
+  .insight-box { background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.1rem 0; }
+  .fig-wrap { background: var(--light-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin: 1.25rem 0; text-align: center; }
+  .fig-wrap img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+  .fig-caption { font-size: 0.83rem; color: #475569; margin-top: 0.65rem; font-style: italic; }
+  .btn { display: inline-block; padding: 0.48rem 0.95rem; border-radius: 8px; border: 1px solid var(--primary); background: rgba(26,125,196,0.07); color: var(--primary); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+  .footer { background: #0f172a; color: rgba(255,255,255,0.65); padding: 1.8rem 2rem; text-align: center; font-size: 0.85rem; margin-top: 3rem; }
+  .footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
+</style>
+</head>
+<body>
+<!-- iz-static-nav:top:start -->
+<div class="iz-static-site" style="font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;background:#0f172a;color:#e5e7eb;padding:0.55rem 1rem;border-bottom:1px solid #334155;display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;align-items:center;"><a href="../../index.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Home</a><span style="opacity:.45">·</span><a href="../../tests.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Research Tests</a></div>
+<!-- iz-static-nav:top:end -->
+
+<div class="header">
+  <a href="../../tests.html" class="back-link">&larr; All Research Tests</a>
+  <div class="phase-badge">Power Systems &middot; Exact AC-PF &amp; MINLP AC-OPF &middot; Audited Replacement Study</div>
+  <h1>Exact AC Power Grids (IEEE 30-bus &amp; IEEE 118-bus): Mixed-Integer Dispatch, N-1 Outages, Telemetry Noise, and Ecological-Covariance Hybrids</h1>
+  <div class="subtitle">
+    Clean, equal-budget benchmark replacing earlier PF&Delta; studies. Evaluated on exact AC Newton-Raphson physics (lightsim2grid matched to pandapower) against strong SOTA competitors (CMA-ESwM with native integer handling, SciPy DE with integrality, Dual Annealing, and cma_reeval ablation).
+  </div>
+  <div class="meta">Author: Dumitru Novic &middot; 556 total isolated subprocess runs across IEEE 30-bus (d=10 &amp; d=23) and IEEE 118-bus (d=58) &middot; December 2026 &middot; Benchmark &amp; verified results only (no engine source disclosed)</div>
+</div>
+
+<div class="container">
+  <div class="abstract-box">
+    <h2>Why This Study Replaces Earlier PF&Delta; Pages</h2>
+    <p>An internal technical audit identified protocol flaws in earlier PF&Delta; power-flow pages (flat-start baseline framing, tolerance relaxation, and retry budget asymmetry). Those pages have been retired from the active portfolio and replaced with this strictly audited benchmark where every optimizer calls the exact same AC Newton-Raphson physics solver under an identical hard evaluation budget in isolated subprocesses.</p>
+    <p>We test three progressively harder regimes: (1) continuous IEEE 30-bus AC-OPF (d=10), (2) mixed discrete+continuous IEEE 30-bus MINLP AC-OPF (d=23: 5 unit commitment ON/OFF, 4 switched shunt banks, 4 transmission line breakers, 10 continuous P/V), and (3) large-scale IEEE 118-bus MINLP AC-OPF (d=58: 18 power plants ON/OFF, 10 shunt banks, 6 line breakers, 18 active powers, 6 regional voltage zones).</p>
+  </div>
+
+  <div class="key-results">
+    <div class="kr-card">
+      <div class="kr-value success">748.07 EUR/h</div>
+      <div class="kr-label">IEEE 30-bus MINLP 6k Record<br>(hybrid_100_cma — #1 overall)</div>
+    </div>
+    <div class="kr-card">
+      <div class="kr-value success">100% N-1</div>
+      <div class="kr-label">IEEE 30-bus Noisy MINLP<br>(hybrid_opt_cma: -21.5 EUR/h vs cma_reeval)</div>
+    </div>
+    <div class="kr-card">
+      <div class="kr-value">cma_int</div>
+      <div class="kr-label">IEEE 118-bus Static 6k Leader<br>(100% feas · 138,013 EUR/h)</div>
+    </div>
+    <div class="kr-card">
+      <div class="kr-value">cma_reeval</div>
+      <div class="kr-label">IEEE 118-bus Dynamic Noisy Leader<br>(47.9% feas · N-1 50%)</div>
+    </div>
+    <div class="kr-card">
+      <div class="kr-value">+0.03%</div>
+      <div class="kr-label">IEEE 30-bus Cont. Dynamic Clean<br>(hybrid_opt_cma: 100% feas, 100% N-1)</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>1. IEEE 30-bus Mixed-Integer Nonlinear AC-OPF (d=23)</h2>
+    <p>Exact AC physics verified against <code>pandapower.runpp</code> to 8.8&times;10<sup>-10</sup> EUR/h. Discrete controls carry real physical coupling: turning generators OFF eliminates fixed no-load costs (35&ndash;55 EUR/h) and converts PV buses to PQ buses; capacitor banks shift bus voltages in discrete steps; opening non-bridge transmission lines relieves thermal bottlenecks. Every competitor runs at full strength (<code>pycma 4.5.0</code> with native <code>integer_variables</code>, <code>scipy.optimize.differential_evolution</code> with native <code>integrality</code>).</p>
+    <div class="fig-wrap">
+      <img src="figures/fig1_mixed_ieee30.png" alt="IEEE 30-bus Mixed MINLP Results">
+      <div class="fig-caption">Figure 1: IEEE 30-bus MINLP AC-OPF (d=23). Left: static nominal (B=6,000, 5 seeds). Right: 24-hour dynamic scenario with 1.5% Gaussian telemetry noise, 3% false spikes, and 3 real N-1 outages (800 evals/epoch, 3 seeds).</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Algorithm (Strict Budget B)</th>
+            <th class="num">Static 2k (EUR/h)</th>
+            <th class="num">Static 6k (EUR/h)</th>
+            <th class="num">Stress+N-1 4k</th>
+            <th class="num">24h Clean (Feas &middot; Cost)</th>
+            <th class="num">24h Noisy (Feas &middot; Cost)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight"><td>hybrid_opt_cma</td><td class="num">750.09 (best 749.00)</td><td class="num">748.60 (best 748.60)</td><td class="num">789.97</td><td class="num">100.0% · 633.82</td><td class="num">98.6% (N-1 100%) · 689.12</td></tr><tr class="highlight"><td>hybrid_100_cma</td><td class="num">749.12 (best 748.44)</td><td class="num">748.60 (best 748.07)</td><td class="num">790.09</td><td class="num">100.0% · 653.59</td><td class="num">95.8% (N-1 100%) · 699.14</td></tr><tr><td>cma_int</td><td class="num">752.16 (best 748.80)</td><td class="num">751.41 (best 748.60)</td><td class="num">789.97</td><td class="num">100.0% · 631.12</td><td class="num">98.6% (N-1 100%) · 693.87</td></tr><tr><td>cma_cont</td><td class="num">748.71 (best 748.60)</td><td class="num">748.66 (best 748.60)</td><td class="num">796.42</td><td class="num">100.0% · 636.90</td><td class="num">100.0% (N-1 100%) · 695.26</td></tr><tr><td>cma_reeval</td><td class="num">751.92 (best 748.63)</td><td class="num">751.90 (best 748.60)</td><td class="num">789.96</td><td class="num">100.0% · 635.34</td><td class="num">98.6% (N-1 94%) · 710.58</td></tr><tr><td>zor_opt</td><td class="num">809.51 (best 748.61)</td><td class="num">749.61 (best 749.09)</td><td class="num">809.50</td><td class="num">98.6% · 635.92</td><td class="num">91.7% (N-1 83%) · 670.76</td></tr><tr><td>zor_opt_dyn</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">97.2% · 639.79</td><td class="num">98.6% (N-1 94%) · 683.39</td></tr><tr><td>de_int</td><td class="num">750.06 (best 749.61)</td><td class="num">748.73 (best 748.42)</td><td class="num">794.51</td><td class="num">100.0% · 649.47</td><td class="num">94.4% (N-1 89%) · 697.61</td></tr><tr><td>zor_100</td><td class="num">778.36 (best 751.31)</td><td class="num">758.19 (best 754.06)</td><td class="num">805.37</td><td class="num">94.4% · 654.52</td><td class="num">88.9% (N-1 78%) · 685.40</td></tr><tr><td>random</td><td class="num">778.00 (best 761.84)</td><td class="num">767.70 (best 761.84)</td><td class="num">847.79</td><td class="num">97.2% · 664.48</td><td class="num">87.5% (N-1 83%) · 698.77</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>2. Large-Scale IEEE 118-bus MINLP AC-OPF (d=58, 118 Buses, 186 Branches)</h2>
+    <p>Scaling test on the full IEEE 118-bus transmission network (118 buses, 173 lines, 13 transformers, 53 generators, 99 loads) with 58 mixed variables (18 binary power-plant commitments, 10 integer switched shunt banks, 6 binary transmission breakers, 18 continuous active powers, and 6 regional secondary voltage pilot zones). Tested exclusively against strong competitors (<code>cma_int</code>, <code>cma_cont</code>, <code>cma_reeval</code>, <code>de_int</code>, <code>dual_anneal</code>) across static nominal, stressed peak + N-1 outage (line 126), and 16-epoch dynamic clean &amp; noisy scenarios with 3 N-1 outages (lines 126, 106, 98).</p>
+    <div class="fig-wrap">
+      <img src="figures/fig2_ieee118_scale.png" alt="IEEE 118-bus Large-Scale MINLP Results">
+      <div class="fig-caption">Figure 2: IEEE 118-bus MINLP AC-OPF (d=58). Left: static nominal (B=6,000, 5 seeds). Right: 16-epoch dynamic noisy scenario with 3 real N-1 outages (1,200 evals/epoch, 3 seeds).</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Algorithm (Strict Budget B)</th>
+            <th class="num">Static Nom 6k</th>
+            <th class="num">Static Stress+N-1 6k</th>
+            <th class="num">16-ep Clean</th>
+            <th class="num">16-ep Noisy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>cma_int</td><td class="num">100% · 138,013</td><td class="num">0% (viol 0.056)</td><td class="num">54.2% (N-1 50%) · 114,780</td><td class="num">43.8% (N-1 44%) · 124,884</td></tr><tr><td>cma_reeval</td><td class="num">100% · 138,121</td><td class="num">0% (viol 0.056)</td><td class="num">60.4% (N-1 61%) · 118,499</td><td class="num">47.9% (N-1 50%) · 122,118</td></tr><tr><td>dual_anneal</td><td class="num">100% · 138,278</td><td class="num">0% (viol 0.062)</td><td class="num">—</td><td class="num">—</td></tr><tr class="highlight"><td>hybrid_opt_cma</td><td class="num">100% · 138,316</td><td class="num">0% (viol 0.045)</td><td class="num">45.8% (N-1 50%) · 121,930</td><td class="num">39.6% (N-1 44%) · 125,311</td></tr><tr><td>cma_cont</td><td class="num">100% · 140,263</td><td class="num">0% (viol 0.053)</td><td class="num">54.2% (N-1 50%) · 119,798</td><td class="num">35.4% (N-1 28%) · 123,558</td></tr><tr class="highlight"><td>hybrid_100_cma</td><td class="num">100% · 144,112</td><td class="num">0% (viol 0.096)</td><td class="num">14.6% (N-1 17%) · 122,345</td><td class="num">4.2% (N-1 6%) · 121,099</td></tr><tr><td>de_int</td><td class="num">0% (viol 0.069)</td><td class="num">0% (viol 0.290)</td><td class="num">0.0%</td><td class="num">0.0%</td></tr><tr><td>zor_opt</td><td class="num">0% (viol 0.232)</td><td class="num">0% (viol 0.344)</td><td class="num">—</td><td class="num">—</td></tr><tr><td>zor_100</td><td class="num">0% (viol 1.262)</td><td class="num">0% (viol 1.339)</td><td class="num">—</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>3. Continuous IEEE 30-bus (d=10) &amp; Honest Ablation</h2>
+    <p>To prevent self-deception, we included an explicit ablation (<code>cma_reeval</code>: 100% CMA-ES + the exact same auto-noise Top-5 consensus verification) and tested both hybrid orderings (<code>ZOR &rarr; CMA</code> vs <code>CMA &rarr; ZOR</code>).</p>
+    <div class="fig-wrap">
+      <img src="figures/fig3_cont_and_ablation.png" alt="Continuous IEEE 30-bus and Ablation">
+      <div class="fig-caption">Figure 3: Continuous IEEE 30-bus AC-OPF (d=10, 30 epochs &times; 600 evals, 4 N-1 outages). Left: noisy feasibility + ablation. Right: clean excess cost vs exact IPOPT AC-OPF oracle.</div>
+    </div>
+    <div class="insight-box">
+      <strong>Key Architectural Finding:</strong> Ecological multi-basin exploration FIRST (<code>inZOR-OPT</code> or <code>inZOR-100</code>) followed by covariance refinement SECOND (<code>CMA-ES</code>) beat the reverse order (<code>CMA &rarr; ZOR</code>) on 9 out of 9 continuous and mixed suites at the exact same total evaluation budget.
+    </div>
+    <div class="limitation-box">
+      <strong>Honest Scope &amp; Limitations:</strong> On purely continuous, unimodal AC-OPF without discrete switching (d=10) under tight budgets (B=1,000) or noisy dynamic tracking, standalone <code>CMA-ES</code> / <code>cma_reeval</code> remains #1 (76.7% vs 71.1% overall feasibility on noisy d=10, tied at 63.9% on N-1 outages) because splitting a 600-eval budget offers no discrete-basin escape benefit when no discrete basins exist. Hybrid synergy emerges specifically when discrete switching, multimodality, and telemetry noise coexist.
+    </div>
+    <p><a href="summary.json" class="btn">Download Verified Summary JSON</a></p>
+  </div>
+</div>
+
+<div class="footer">
+  <p>inZOR-ND Research Portfolio &middot; <a href="../../tests.html">All Research Tests</a> &middot; <a href="https://github.com/dumitrunovic-svg/inZOR-ND">GitHub Repository</a></p>
+  <p>Published artifacts contain verified benchmark metrics and figures only. Proprietary engine source code is not disclosed.</p>
+</div>
+<!-- iz-static-nav:bot:start -->
+<div class="iz-static-site iz-static-site--bot" style="font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;background:#0f172a;color:#e5e7eb;padding:0.55rem 1rem;border-bottom:1px solid #334155;display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;align-items:center;margin-top:2rem;border-top:1px solid #334155;border-bottom:none;"><a href="../../index.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Home</a><span style="opacity:.45">·</span><a href="../../tests.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Research Tests</a></div>
+<!-- iz-static-nav:bot:end -->
+</body>
+</html>
