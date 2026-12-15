@@ -75,19 +75,14 @@ Dedicated repo: [inZOR-Fusion](https://github.com/dumitrunovic-svg/inZOR-Fusion)
 
 ---
 
-### BAWS + Power Systems (7 experiments)
+### Power Systems & BAWS-v4 (2 audited experiments)
 
 | Experiment | Key Result | Report |
 |---|---|---|
-| N-1 Grid Security (RE volatility) | 1.66× faster under renewable volatility | [report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/re_study/index.html) |
-| PFΔ Phase 6 — 1354-bus Pan-European | Capacity boundary discovery on case1354pegase | [report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/pfdelta_phase6_capacity/index.html) |
-| PFΔ Phase 5 — ENTSO-E Real Load | Romania, Germany, France 2024 real data | [report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/pfdelta_phase5_entsoe/index.html) |
-| PFΔ Phase 4 — Real Profiles + Blackouts | UA/DE/FR profiles + 3 historical blackouts | [report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/pfdelta_phase4_real/index.html) |
-| PFΔ Phase 3 — N-2 Contingency | +16pp, 2.8× faster recovery | [report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/pfdelta_phase3_n2/index.html) |
-| PFΔ Phase 2 — Real AC Power Flow | 118-bus + N-1 real AC | [report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/pfdelta_phase2_real/index.html) |
-| PFΔ Phase 1 — 118-bus + N-1 | Foundation benchmark | [report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/pfdelta_phase1_118/index.html) |
+| Exact AC Power Grids — IEEE 30-bus & 118-bus MINLP (d=10 / d=23 / d=58) | Audited equal-budget benchmark (556 runs, N-1 outages & telemetry noise) vs CMA-ESwM, SciPy DE integrality, Dual Annealing & `cma_reeval` ablation; `hybrid_100_cma` 748.07 EUR/h record on 30-bus MINLP 6k, `hybrid_opt_cma` 100% N-1 & −21.5 EUR/h vs `cma_reeval` on noisy 24h MINLP and #1 on 118-bus stress N-1 | [web report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/ieee_ac_minlp_hybrid/index.html) · [JSON](tests/ieee_ac_minlp_hybrid/summary.json) |
+| BAWS-v4: Memory-Safe Warm-Start Newton-Raphson | Residual-driven warm-start safety gate; case300 branch_outage 25.5% → 99.5% across 4 benchmark families | [report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/baws_v4_warm_start/index.html) |
 
-Dedicated repo: [inZOR-BAWS](https://github.com/dumitrunovic-svg/inZOR-BAWS)
+Dedicated repo: [inZOR-BAWS-v4](https://github.com/dumitrunovic-svg/inZOR-BAWS-v4)
 
 ---
 

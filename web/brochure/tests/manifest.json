@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-15",
   "tests": [
     {
       "id": "inzor100-six-unknown-planets",
@@ -56,6 +56,60 @@
         {
           "label": "Complete Results JSON (360 missions)",
           "url": "tests/inzor100_six_unknown_planets/summary.json"
+        }
+      ],
+      "doi": ""
+    },
+    {
+      "id": "ieee-ac-minlp-hybrid",
+      "name": "Exact AC Power Grids (IEEE 30-bus & 118-bus): Mixed-Integer Dispatch, N-1 Outages, Noise & Hybrids",
+      "category": "scientific",
+      "domain": "Power Systems",
+      "status": "finished",
+      "published": true,
+      "created_at": "2026-12-15",
+      "updated_at": "2026-12-15",
+      "short_description": "Audited, equal-budget replacement for earlier PFΔ pages on exact AC Newton-Raphson physics (IEEE 30-bus d=10 & d=23 MINLP, IEEE 118-bus d=58 MINLP) under N-1 outages and telemetry noise, pitted against SOTA optimizers (CMA-ESwM, SciPy DE integrality, Dual Annealing, cma_reeval ablation).",
+      "description": "Clean, strictly audited benchmark replacing earlier PFΔ power-flow studies across 556 isolated subprocess runs on exact AC Newton-Raphson physics (lightsim2grid matched to pandapower within 8.8e-10 EUR/h). Covers continuous IEEE 30-bus AC-OPF (d=10), mixed discrete+continuous IEEE 30-bus MINLP AC-OPF (d=23: 5 unit commitment ON/OFF, 4 switched shunts, 4 transmission line breakers, 10 continuous P/V), and large-scale IEEE 118-bus MINLP AC-OPF (d=58: 18 power plants ON/OFF, 10 shunts, 6 breakers, 18 active powers, 6 regional voltage zones). Evaluated under identical hard evaluation budgets against strong competitors (pycma with native integer_variables, SciPy DE with integrality, Dual Annealing, and cma_reeval ablation). Ecological-then-covariance hybrids (inZOR -> CMA-ES) set the overall IEEE 30-bus MINLP 6k record (748.07 EUR/h), achieved 100% N-1 feasibility with -21.5 EUR/h lower cost than cma_reeval under noisy 24h MINLP operation, and ranked #1 on stressed 118-bus N-1 peak while openly reporting scaling boundaries on tight-budget 58D dynamic epochs and purely continuous unimodal noisy cases. Verified benchmark results and JSON only; no engine source disclosed.",
+      "key_findings": [
+        "Replaces retired PFΔ Phase 1–6 / RE-study pages with strictly equal-budget exact AC Newton-Raphson physics (verified to 8.8e-10 EUR/h vs pandapower)",
+        "IEEE 30-bus MINLP (d=23) Static 6k: hybrid_100_cma achieved #1 record 748.07 EUR/h and 748.60 median (beating cma_int 751.41, cma_reeval 751.90, de_int 748.73, zor_opt 749.61)",
+        "IEEE 30-bus MINLP (d=23) 24h Noisy + 3 N-1: zor_opt_dyn led mean penalized cost (691.4 EUR/h); hybrid_opt_cma reached 100% N-1 feasibility and beat cma_int (-4.8 EUR/h) and cma_reeval (-21.5 EUR/h)",
+        "IEEE 118-bus MINLP (d=58): hybrid_opt_cma lifted standalone zor_opt from 0% to 100% static feasibility (138,316 EUR/h, beating cma_cont by -1,947 EUR/h and de_int 0%) and ranked #1 on stressed peak + N-1 outage",
+        "Architectural ordering verified: ecological multi-basin exploration FIRST then covariance refinement SECOND (ZOR -> CMA) beat the reverse order (CMA -> ZOR) on 9/9 suites",
+        "Honest limitations reported: on tight-budget 58D dynamic epochs (1,200 eval/ep) and purely continuous unimodal noisy d=10, cma_reeval led total feasibility (47.9% and 76.7%)"
+      ],
+      "metrics": {
+        "Total Isolated Runs": "556 (30-bus d=10/23 + 118-bus d=58)",
+        "IEEE 30 MINLP 6k Record": "748.07 EUR/h (hybrid_100_cma #1)",
+        "IEEE 30 Noisy MINLP N-1": "100% (hybrid_opt_cma, -21.5 vs cma_reeval)",
+        "IEEE 118 Static 6k": "100% feas (hybrid_opt_cma 138.3k, #1 on Stress N-1)",
+        "ZOR -> CMA vs CMA -> ZOR": "9 / 9 suites won",
+        "Physics Match vs pandapower": "8.8e-10 EUR/h"
+      },
+      "images": [
+        {
+          "url": "tests/ieee_ac_minlp_hybrid/figures/fig1_mixed_ieee30.png",
+          "caption": "IEEE 30-bus MINLP AC-OPF (d=23): Static B=6,000 and 24-hour Noisy + 3 N-1 Outages."
+        },
+        {
+          "url": "tests/ieee_ac_minlp_hybrid/figures/fig2_ieee118_scale.png",
+          "caption": "Large-Scale IEEE 118-bus MINLP AC-OPF (d=58): Static Nominal B=6,000 and 16-epoch Dynamic Noisy + 3 N-1."
+        },
+        {
+          "url": "tests/ieee_ac_minlp_hybrid/figures/fig3_cont_and_ablation.png",
+          "caption": "Continuous IEEE 30-bus (d=10): Dynamic Noisy + cma_reeval Ablation and Clean Excess Cost vs Exact IPOPT Oracle."
+        }
+      ],
+      "links": [
+        {
+          "label": "Full Web Report",
+          "url": "tests/ieee_ac_minlp_hybrid/index.html",
+          "primary": true
+        },
+        {
+          "label": "Verified Summary JSON",
+          "url": "tests/ieee_ac_minlp_hybrid/summary.json"
         }
       ],
       "doi": ""
@@ -1260,7 +1314,7 @@
       "name": "PFΔ Phase 3 — N-2 Contingency Robustness (IEEE 118-bus)",
       "category": "Power Systems / PFΔ",
       "status": "finished",
-      "published": true,
+      "published": false,
       "created_at": "2026-02-21",
       "updated_at": "2026-02-21",
       "description": "inZORi Frozen Elite with N-2 specialists: simultaneous outage of 2 lines. +16.14 pp vs Baseline A, 2.8× faster N-2 recovery. LUPA-refined genome (85.20%). 20 seeds × 50k steps, N-1+N-2 in S3.",
@@ -1900,7 +1954,7 @@
       "name": "PFΔ Phase 2 — Real AC Power Flow (118-bus + N-1)",
       "category": "Power Systems / PFΔ",
       "status": "finished",
-      "published": true,
+      "published": false,
       "updated_at": "2026-02-20",
       "description": "Full real AC Power Flow (pandapower) on IEEE 118-bus at 1.75× load (near-collapse). inZORi Frozen Elite achieves +16.8 pp convergence vs baselines and ~4× faster N-1 recovery. 20 seeds × 50k steps. Follows Phase 1 (surrogate), replacing it with real grid physics.",
       "key_findings": [
@@ -1989,7 +2043,7 @@
       "name": "PFΔ Phase 1 (118 + N-1)",
       "category": "Power Systems / PFΔ",
       "status": "finished",
-      "published": true,
+      "published": false,
       "updated_at": "2026-02-20",
       "description": "Streaming power flow robustness under multi-zone shocks and N-1 topology events. inZORi achieves 99.1% S3 convergence vs Baseline B 83.9% under severe_plus stress. Frozen-elites: 100% S3 conv with K=1. Topology recovery: inZORi 1.82 steps vs Baseline B 12.91 steps (7× faster). Phase 1 scope: 118-bus nonlinear surrogate. See Phase 2 for real AC PF results.",
       "key_findings": [
