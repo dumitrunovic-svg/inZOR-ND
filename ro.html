@@ -156,7 +156,7 @@
           <tr><td><strong>IBM hardware-native QEC</strong></td><td>7/7 rulari IBM hardware castigate, circuite mai putin adanci decat Steane pe Heron</td><td>Arata descoperire adaptata hardware-ului real, nu doar succes in simulare</td></tr>
           <tr><td><strong>Legea de disruption in plasma</strong></td><td>Lege cross-machine derivata din dinamica curentului de plasma, validata pe MAST, C-Mod si HL-2A</td><td>Sugereaza descoperire de legi stiintifice compacte si interpretabile, nu doar predictie black-box</td></tr>
           <tr><td><strong>Rețele AC exacte (IEEE 30 &amp; 118-bus MINLP)</strong></td><td>556 rulări izolate cu buget egal (avarii N-1 + zgomot) față de CMA-ESwM, SciPy DE, Dual Annealing și ablația cma_reeval</td><td>Arată onest unde hibridul inZOR &rarr; CMA-ES câștigă (decizii mixte discret+continuu, record 748,07 EUR/h, 100% N-1) și unde limitele de scalare apar</td></tr>
-          <tr><td><strong>inZOR7PF (AC Power Flow 14&ndash;9.241 noduri)</strong></td><td>1,37&times;&ndash;1,99&times; vs lightsim2grid v1.3.2 NR_KLU (3,39 ms pe 9.241 noduri, 79&times; vs OpenLoadFlow); 2,45&times;&ndash;7,00&times; pe bucle industriale (9.241 noduri 0/10 &rarr; 10/10); 600/600 MIT PFDelta C2I</td><td>Accelerează și salvează convergența pe rețele europene mari cu fizică AC exactă (KCL &le; 1e-4 MVA, 0,00 A diferență pe Grid2Op)</td></tr>
+          <tr><td><strong>inZOR7PF (AC Power Flow 14&ndash;70.000 noduri)</strong></td><td>1,37&times;&ndash;1,99&times; vs lightsim2grid v1.3.2 NR_KLU (49,3 ms pe 70.000 noduri ACTIVSg70k); 2,45&times;&ndash;7,00&times; bucle industriale (salvând RTE 6,4k/6,5k, 9,2k, 13,7k și 70k); 1,21&times;&ndash;1,93&times; N-1 multi-core zero-loss</td><td>Documentează exact viteza, convergența, cazurile limită (OLTC 16/40, 30k OPF 1/4) și pragul empiric CPU 14-core vs GPU Blackwell (N &ge; 1.500 &amp; B &ge; 64)</td></tr>
         </tbody>
       </table>
     </div>
@@ -208,7 +208,7 @@
       <div class="chip"><strong>Lege de disruption</strong>Descoperire cross-machine doar din dinamica curentului de plasma</div>
       <div class="chip"><strong>IEEE 30 &amp; 118-bus MINLP AC-OPF</strong>556 rulări auditate cu buget egal · record 748,07 EUR/h · 100% N-1 pe zgomot</div>
       <div class="chip"><strong>Six Unknown Planets</strong>#1 din 6 motoare pe 60 misiuni / 3.600 epoci dinamice (p &le; 0,041)</div>
-      <div class="chip"><strong>inZOR7PF (14&ndash;9.241 noduri)</strong>1,37&times;&ndash;1,99&times; vs lightsim2grid v1.3.2 · 2,45&times;&ndash;7,00&times; bucle industriale · 25&times;&ndash;86&times; vs OpenLoadFlow</div>
+      <div class="chip"><strong>inZOR7PF (14&ndash;70.000 noduri)</strong>49,3 ms @ 70k · 1,37&times;&ndash;1,99&times; NR_KLU · N-1 zero-loss · CPU 14c vs GPU</div>
     </div>
   </div>
 

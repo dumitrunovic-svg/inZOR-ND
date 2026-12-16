@@ -79,7 +79,7 @@ Dedicated repo: [inZOR-Fusion](https://github.com/dumitrunovic-svg/inZOR-Fusion)
 
 | Experiment | Key Result | Report |
 |---|---|---|
-| inZOR7PF — Native C++ AC Power Flow Router (`lightsim2grid v1.3.2`, 14–9,241 buses) | 1.37×–1.99× vs `v1.3.2 NR_KLU` (3.39 ms on 9,241b, 79× vs OpenLoadFlow); 2.45×–7.00× on industrial outer loops (25×–86× vs OpenLoadFlow, 9,241b `0/10 → 10/10`, heavy stress `12/20 → 20/20` at 6.44×); 1.27×–1.34× on N-1; −12% to −22% AC-PF time on Grid2Op (0.00 A parity); 600/600 on MIT PFDelta C2I | [web report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/inzor7pf_lightsim2grid/index.html) · [JSON](tests/inzor7pf_lightsim2grid/summary.json) · [PR #359](https://github.com/Grid2op/lightsim2grid/pull/359) |
+| inZOR7PF — Adaptive C++ AC Power Flow Router (`lightsim2grid v1.3.2`, 14–70,000 buses) | 1.37×–1.99× vs `v1.3.2 NR_KLU` (49.3 ms on 70,000b `ACTIVSg70k`); 2.45×–7.00× on industrial outer loops (rescuing RTE 6.4k/6.5k, 9.2k, 13.7k, 70k); 1.21×–1.93× multi-core zero-loss `N-1`; 14-core CPU vs Blackwell GPU crossover (`N ≥ 1,500 & B ≥ 64`) | [web report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/inzor7pf_lightsim2grid/index.html) · [JSON](tests/inzor7pf_lightsim2grid/summary.json) · [PR #359](https://github.com/Grid2op/lightsim2grid/pull/359) |
 | Exact AC Power Grids — IEEE 30-bus & 118-bus MINLP (d=10 / d=23 / d=58) | Audited equal-budget benchmark (556 runs, N-1 outages & telemetry noise) vs CMA-ESwM, SciPy DE integrality, Dual Annealing & `cma_reeval` ablation; `hybrid_100_cma` 748.07 EUR/h record on 30-bus MINLP 6k, `hybrid_opt_cma` 100% N-1 & −21.5 EUR/h vs `cma_reeval` on noisy 24h MINLP and #1 on 118-bus stress N-1 | [web report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/ieee_ac_minlp_hybrid/index.html) · [JSON](tests/ieee_ac_minlp_hybrid/summary.json) |
 | BAWS-v4: Memory-Safe Warm-Start Newton-Raphson | Residual-driven warm-start safety gate; case300 branch_outage 25.5% → 99.5% across 4 benchmark families | [report](https://dumitrunovic-svg.github.io/inZOR-ND/tests/baws_v4_warm_start/index.html) |
 
@@ -145,7 +145,7 @@ For methodology questions, contact the author via GitHub.
 | [inZOR-ActiveSpace](https://github.com/dumitrunovic-svg/inZOR-ActiveSpace) | Quantum Chemistry | 8 |
 | [inZOR-QEC](https://github.com/dumitrunovic-svg/inZOR-QEC) | Quantum Computing | 1 |
 | [inZOR-Fusion](https://github.com/dumitrunovic-svg/inZOR-Fusion) | Fusion / Plasma | 1 |
-| [inZOR7PF](https://github.com/dumitrunovic-svg/inZOR7PF) | Adaptive AC Power Flow (lightsim2grid v1.3.2) | 8 suites |
+| [inZOR7PF](https://github.com/dumitrunovic-svg/inZOR7PF) | Adaptive AC Power Flow (14–70,000 buses, CPU & GPU) | 12 grids + GPU matrix |
 | [inZOR-BAWS](https://github.com/dumitrunovic-svg/inZOR-BAWS) | BAWS + Power Systems | 8 |
 | [inZOR-Chaotic](https://github.com/dumitrunovic-svg/inZOR-Chaotic) | Chaotic Systems | 1 |
 
