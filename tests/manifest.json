@@ -52,9 +52,13 @@
       ],
       "links": [
         {
-          "label": "Full Web Report",
-          "url": "tests/inzor7pf_lightsim2grid/index.html",
+          "label": "Zenodo Preprint (DOI: 10.5281/zenodo.25305139)",
+          "url": "https://doi.org/10.5281/zenodo.25305139",
           "primary": true
+        },
+        {
+          "label": "Full Web Report",
+          "url": "tests/inzor7pf_lightsim2grid/index.html"
         },
         {
           "label": "Unified Verified JSON",
