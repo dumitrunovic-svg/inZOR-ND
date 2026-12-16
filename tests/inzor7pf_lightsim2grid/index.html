@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>inZOR7PF: Adaptive AC Power Flow Router for lightsim2grid v1.3.2 (14 to 9,241 Buses)</title>
-<meta name="description" content="Verified 8-suite benchmark and stress test of inZOR7PF (native C++ adaptive AC power flow router for lightsim2grid v1.3.2) against lightsim2grid v1.3.2 baselines, inZOR6PF (PR #359), and PowSyBl OpenLoadFlow across 14 to 9,241 buses, industrial outer loops, N-1 security analysis, Grid2Op L2RPN, and MIT PFDelta C2I.">
+<title>inZOR7PF: Adaptive C++ AC Power Flow Router Evaluation (14 to 70,000 Buses)</title>
+<meta name="description" content="Factual technical evaluation of inZOR7PF (native C++ adaptive AC power flow router for lightsim2grid v1.3.2) from 14 to 70,000 buses against lightsim2grid v1.3.2, PowSyBl OpenLoadFlow, and a Blackwell GPU mixed-precision solver.">
 <style>
   :root {
     --primary: #1a7dc4; --success: #10b981; --success-dark: #065f46;
@@ -17,34 +17,35 @@
   .header .back-link { color: rgba(255,255,255,0.75); font-size: 0.86rem; text-decoration: none; display: inline-block; margin-bottom: 1rem; }
   .header .back-link:hover { color: #fff; }
   .header .phase-badge { display: inline-block; background: rgba(16,185,129,0.18); border: 1px solid rgba(52,211,153,0.45); border-radius: 20px; padding: 0.25rem 1rem; font-size: 0.8rem; margin-bottom: 0.8rem; letter-spacing: 0.06em; color: #6ee7b7; font-weight: 700; text-transform: uppercase; }
-  .header h1 { font-size: 1.85rem; font-weight: 800; margin-bottom: 0.55rem; max-width: 960px; line-height: 1.25; }
-  .header .subtitle { font-size: 1rem; opacity: 0.88; margin-bottom: 0.7rem; max-width: 880px; }
-  .header .meta { font-size: 0.83rem; opacity: 0.75; }
-  .container { max-width: 1120px; margin: 0 auto; padding: 2rem 1.5rem; }
-  .abstract-box { background: linear-gradient(135deg, #ecfdf5, #f0f9ff); border-left: 4px solid var(--success); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; }
-  .abstract-box h2 { font-size: 0.95rem; color: var(--success-dark); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.06em; }
-  .key-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.9rem; margin-bottom: 2.2rem; }
-  .kr-card { background: var(--light-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; text-align: center; }
-  .kr-card .kr-value { font-size: 1.5rem; font-weight: 800; color: var(--primary); line-height: 1.15; }
+  .header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.55rem; max-width: 980px; line-height: 1.25; }
+  .header .subtitle { font-size: 0.98rem; opacity: 0.88; margin-bottom: 0.7rem; max-width: 920px; }
+  .header .meta { font-size: 0.83rem; opacity: 0.76; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .abstract-box { background: #f8fafc; border-left: 4px solid var(--primary); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 2rem; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .abstract-box h2 { font-size: 0.95rem; color: var(--dark); margin-bottom: 0.55rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .key-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.85rem; margin-bottom: 2.2rem; }
+  .kr-card { background: var(--light-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1.05rem; text-align: center; }
+  .kr-card .kr-value { font-size: 1.38rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
   .kr-card .kr-value.success { color: var(--success-dark); }
-  .kr-card .kr-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; }
+  .kr-card .kr-label { font-size: 0.79rem; color: var(--muted); margin-top: 0.3rem; }
   .section { margin-bottom: 2.6rem; }
-  .section h2 { font-size: 1.25rem; font-weight: 700; color: var(--dark); border-bottom: 2px solid var(--teal); padding-bottom: 0.4rem; margin-bottom: 1.15rem; }
-  p { margin-bottom: 0.8rem; font-size: 0.95rem; }
-  ul { padding-left: 1.4rem; margin-bottom: 0.85rem; }
-  li { margin-bottom: 0.38rem; font-size: 0.93rem; }
+  .section h2 { font-size: 1.22rem; font-weight: 700; color: var(--dark); border-bottom: 2px solid var(--teal); padding-bottom: 0.4rem; margin-bottom: 1.1rem; }
+  p { margin-bottom: 0.8rem; font-size: 0.94rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: 0.85rem; }
+  li { margin-bottom: 0.38rem; font-size: 0.92rem; }
+  code { background: #f1f5f9; padding: 0.1rem 0.32rem; border-radius: 4px; font-size: 0.85em; }
   .table-wrap { overflow-x: auto; margin: 1rem 0; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-  th { background: #0f172a; color: #fff; padding: 0.62rem 0.75rem; text-align: left; font-weight: 600; white-space: nowrap; }
-  td { padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th { background: #0f172a; color: #fff; padding: 0.6rem 0.7rem; text-align: left; font-weight: 600; white-space: nowrap; }
+  td { padding: 0.52rem 0.7rem; border-bottom: 1px solid var(--border); }
   tr:nth-child(even) td { background: var(--light-bg); }
   tr.highlight td { background: #ecfdf5; font-weight: 600; color: #064e3b; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .limitation-box { background: #fffbeb; border-left: 4px solid var(--warning); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.1rem 0; }
-  .insight-box { background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.1rem 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .limitation-box { background: #fffbeb; border-left: 4px solid var(--warning); border-radius: 8px; padding: 1.05rem 1.3rem; margin: 1.15rem 0; }
+  .protocol-box { background: #eff6ff; border-left: 4px solid var(--primary); border-radius: 8px; padding: 1.05rem 1.3rem; margin: 1.15rem 0; }
   .fig-wrap { background: var(--light-bg); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin: 1.25rem 0; text-align: center; }
   .fig-wrap img { max-width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
-  .fig-caption { font-size: 0.83rem; color: #475569; margin-top: 0.65rem; font-style: italic; }
+  .fig-caption { font-size: 0.82rem; color: #475569; margin-top: 0.65rem; font-style: italic; text-align: left; }
   .btn { display: inline-block; padding: 0.48rem 0.95rem; border-radius: 8px; border: 1px solid var(--primary); background: rgba(26,125,196,0.07); color: var(--primary); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-right: 0.6rem; margin-top: 0.4rem; }
   .footer { background: #0f172a; color: rgba(255,255,255,0.65); padding: 1.8rem 2rem; text-align: center; font-size: 0.85rem; margin-top: 3rem; }
   .footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
@@ -52,136 +53,235 @@
 </head>
 <body>
 <!-- iz-static-nav:top:start -->
-<div class="iz-static-site" style="font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;background:#0f172a;color:#e5e7eb;padding:0.55rem 1rem;border-bottom:1px solid #334155;display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;align-items:center;"><a href="../../index.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Home</a><span style="opacity:.45">·</span><a href="../../tests.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Research Tests</a></div>
+<div class="iz-static-site" style="font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;background:#0f172a;color:#e5e7eb;padding:0.55rem 1rem;border-bottom:1px solid #334155;display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;align-items:center;"><a href="../../index.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Home</a><span style="opacity:.45">&middot;</span><a href="../../tests.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Research Tests</a></div>
 <!-- iz-static-nav:top:end -->
 
 <div class="header">
   <a href="../../tests.html" class="back-link">&larr; All Research Tests</a>
-  <div class="phase-badge">Power Systems &middot; Exact AC Power Flow &middot; lightsim2grid v1.3.2 &amp; PowSyBl OpenLoadFlow</div>
-  <h1>inZOR7PF: Native C++ Adaptive AC Power Flow Router for lightsim2grid v1.3.2 (14 to 9,241 Buses)</h1>
+  <div class="phase-badge">Power Systems &middot; Exact AC Power Flow &middot; 14 to 70,000 Buses &middot; CPU &amp; CUDA Analysis</div>
+  <h1>inZOR7PF: Adaptive C++ AC Power Flow Router Evaluation for lightsim2grid v1.3.2 (14 to 70,000 Buses)</h1>
   <div class="subtitle">
-    Single-core C++ evaluation across 4 standard benchmark suites and 4 severe stress tests &mdash; loop-free sequential AC-PF, industrial outer loops (DistributedSlack + ReactiveLimits), N-1 security analysis, Grid2Op L2RPN, and MIT PFDelta (NeurIPS 2025) N-1 / N-2 / C2I nose-curve instances &mdash; with exact KCL and OpenLoadFlow voltage parity.
+    Empirical evaluation across sequential AC-PF, industrial outer loops (DistributedSlack, ReactiveLimits, discrete OLTC), real French RTE &amp; continental US/EU grids up to 70,000 buses, multi-core GIL-free N-1 screening, Grid2Op L2RPN, MIT PFDelta, and 14-core CPU vs Blackwell GPU crossover measurements.
   </div>
-  <div class="meta">Author: Dumitru Novic &middot; lightsim2grid v1.3.2 &amp; pypowsybl 1.17.1 (OpenLoadFlow) &middot; December 2026 &middot; Verified benchmark artifacts only</div>
+  <div class="meta">Author: Dumitru Novic &middot; lightsim2grid v1.3.2 &middot; pypowsybl 1.17.1 (OpenLoadFlow) &middot; PyTorch 2.11.0+cu130 &middot; December 16, 2026</div>
 </div>
 
 <div class="container">
   <div class="abstract-box">
-    <h2>Overview &amp; Engineering Progression (inZOR6PF &rarr; inZOR7PF)</h2>
-    <p><strong>inZOR6PF</strong> (submitted upstream in <a href="https://github.com/Grid2op/lightsim2grid/pull/359">Grid2op/lightsim2grid#359</a>) introduced a C++ adaptive warm-start and solver router for <code>lightsim2grid</code> and Grid2Op. <strong>inZOR7PF</strong> extends this architecture natively to <code>lightsim2grid v1.3.2</code>'s internal C++ solver levers: static-pivot KLU (<code>NR_KLUStaticPivot</code>), adaptive Jacobian refactorization (<code>RefactorPolicyType::Chord</code> / <code>EveryN</code> / <code>AlwaysRefactor</code>), <code>V_nom</code>-relative voltage health bounds for wide-tap European grids, error-aware fallback with damped Newton rescue (<code>MaxVoltageChange</code>), and full industrial outer-loop routing (<code>NROuterDist_KLUStaticPivot</code> + <code>OuterResumePoint</code> + two-stage cold initialization).</p>
-    <p>Every reported solve satisfies exact AC Kirchhoff's Current Law (<code>&le; 1e-4 MVA</code> at <code>1e-6 p.u.</code>, and <code>0.00 A</code> to <code>6.7e-13 A</code> parity against <code>LightSimBackend</code> on Grid2Op at <code>tol = 1e-8</code>).</p>
+    <h2>Technical Summary &amp; Experimental Protocol</h2>
+    <p><strong>inZOR7PF</strong> is a native C++ solver router extending <a href="https://github.com/Grid2op/lightsim2grid/pull/359">inZOR6PF (PR #359)</a> to <code>lightsim2grid v1.3.2</code> internal solvers (<code>NR_KLUStaticPivot</code>, <code>NROuterDist_KLUStaticPivot</code>, <code>NROuter_KLUStaticPivot</code>, <code>RefactorPolicyType</code>, <code>OuterResumePoint</code>, and damped <code>MaxVoltageChange</code>). This report documents exact measured runtimes, convergence rates, Kirchhoff's Current Law (KCL) residuals, and failure modes across 14 to 70,000 buses using frozen router parameters with zero per-grid retuning.</p>
+    <ul>
+      <li><strong>Hardware:</strong> Intel Core Ultra 7 255H (14 physical cores, C++ <code>-O3 -march=native</code>), 19 GiB RAM, NVIDIA RTX PRO 2000 Blackwell Generation Laptop GPU (8 GiB VRAM), Linux 6.18 x86_64.</li>
+      <li><strong>Tolerance &amp; Verification:</strong> <code>1e-6 p.u.</code> (<code>1e-4 MVA</code> on 100 MVA base) for all power flow suites; <code>1e-8 p.u.</code> on Grid2Op. Every reported solve is verified by independent KCL mismatch <code>||V &middot; conj(Y &middot; V) &minus; S||<sub>&infin;</sub></code>.</li>
+      <li><strong>Large-MATPOWER Preprocessing:</strong> On mega-grids (&ge;13,659 buses), out-of-service (<code>status == 0</code>) stub generators and branches were filtered identically prior to loading into both <code>pypowsybl</code> and <code>lightsim2grid</code> so all solvers solved identical active networks.</li>
+    </ul>
   </div>
 
   <div class="key-results">
     <div class="kr-card">
+      <div class="kr-value success">49.3 ms @ 70k</div>
+      <div class="kr-label">1-Core Loop-Free on ACTIVSg70k<br>(1.91&times; NR_KLU &middot; OLF 86.3 s fail)</div>
+    </div>
+    <div class="kr-card">
       <div class="kr-value success">1.37&times;&ndash;1.99&times;</div>
-      <div class="kr-label">Loop-Free vs v1.3.2 NR_KLU (prev)<br>(3.39 ms on 9,241b &middot; 79.4&times; vs OLF)</div>
+      <div class="kr-label">Loop-Free vs v1.3.2 NR_KLU<br>(118 to 70,000 buses, 0 FB)</div>
     </div>
     <div class="kr-card">
       <div class="kr-value success">2.45&times;&ndash;7.00&times;</div>
-      <div class="kr-label">Industrial Outer Loops vs NROuter_KLU<br>(25&times;&ndash;86&times; vs OpenLoadFlow)</div>
+      <div class="kr-label">Industrial Outer Loops vs NROuter<br>(Rescued 6.4k, 6.5k, 9.2k, 13.7k, 70k)</div>
     </div>
     <div class="kr-card">
-      <div class="kr-value success">0/10 &rarr; 10/10</div>
-      <div class="kr-label">9,241-Bus Industrial Convergence<br>(28.9 ms/step &middot; 3.5e-6 pu vs OLF)</div>
+      <div class="kr-value">1.21&times;&ndash;1.93&times;</div>
+      <div class="kr-label">Multi-Core Zero-Loss N-1<br>(1,354 to 70,000b, 0 lost outages)</div>
     </div>
     <div class="kr-card">
-      <div class="kr-value">1.27&times;&ndash;1.34&times;</div>
-      <div class="kr-label">N-1 Security Analysis vs NR_KLU<br>(3.2&times;&ndash;3.9&times; vs OpenLoadFlow SA)</div>
-    </div>
-    <div class="kr-card">
-      <div class="kr-value success">-12% to -22%</div>
-      <div class="kr-label">Grid2Op L2RPN AC-PF Time<br>(1,000 steps, tol=1e-8, 0.00 A diff)</div>
+      <div class="kr-value">N &ge; 1,500, B &ge; 64</div>
+      <div class="kr-label">Empirical GPU Crossover Boundary<br>(14c CPU wins &le;300b; GPU 1.62&times; @ 2.8k)</div>
     </div>
   </div>
 
   <div class="section">
-    <h2>1. Loop-Free Sequential AC Power Flow (14 to 9,241 Buses, tol = 1e-6 p.u.)</h2>
-    <p>All solvers run single-core on identical IIDM networks converted via <code>init_from_pypowsybl</code> with matched <code>1e-6 p.u.</code> tolerance (<code>1e-4 MVA</code> on 100 MVA base). Load updates are timed outside the solve loop.</p>
+    <h2>1. Routing Policies Implemented in inZOR7PF</h2>
+    <ol>
+      <li><strong>Sequential Loop-Free (<code>N &ge; 30</code>, <code>V_prev</code> available):</strong> <code>NR_KLUStaticPivot + RefactorPolicyType::Chord</code> with <code>V_nom</code>-relative health bounds (<code>[0.65, 1.35] &times; V_nom</code>). Numerical failures fall back to <code>AlwaysRefactor + MaxVoltageChange</code>; structural singularities/islands abort immediately. Chord is disabled below 30 buses.</li>
+      <li><strong>Cold IID Flat-Start (<code>V_cold</code> supplied):</strong> Bypasses frozen Chord from <code>V_flat</code> and selects <code>AlwaysRefactor</code> (<code>N &lt; 300</code>) or <code>EveryN(2)</code> (<code>N &ge; 300</code>).</li>
+      <li><strong>Industrial Outer Loops (<code>DistributedSlack</code> + <code>ReactiveLimits</code>):</strong> Routes to <code>NROuterDist_KLUStaticPivot</code> with <code>OuterResumePoint</code> and two-stage cold initialization. If coupled slack fails, a Tier-4 fallback invokes decoupled <code>NROuter_KLUStaticPivot</code> and permanently promotes it on success.</li>
+      <li><strong>Discrete Outer-Loop Auto-Detection:</strong> Detects active <code>TransformerVoltageControl</code> (OLTC), <code>ShuntVoltageControl</code>, or <code>PhaseControl</code>, disables Chord and <code>OuterResumePoint</code>, and runs <code>NROuterDist_KLUStaticPivot + AlwaysRefactor + MaxVoltageChange</code> directly.</li>
+      <li><strong>GIL-Free Multi-Core Zero-Loss <code>N-1</code> (<code>inZOR7PFContingencyAnalysis</code>):</strong> Pass 1 runs <code>ContingencyAnalysisCPP</code> (<code>NR_KLUStaticPivot + Chord</code>) on <code>T</code> threads; Pass 2 rescues only numerical failures via native C++ <code>std::thread</code> workers with <code>AlwaysRefactor</code>, guaranteeing convergence parity (<code>&ge; NR_KLU</code>, 0 lost contingencies).</li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2>2. Loop-Free Sequential AC Power Flow (14 to 70,000 Buses, Single-Core)</h2>
+    <p>All solvers execute single-core on identical active networks at <code>tol = 1e-6 p.u.</code> Load scaling is performed outside the timed solve call.</p>
     <div class="fig-wrap">
-      <img src="figures/fig1_loopfree_and_olf.png" alt="Loop-Free Sequential AC-PF Speedup and Solve Time">
-      <div class="fig-caption">Figure 1: Loop-free sequential AC-PF from IEEE 14-bus to PEGASE 9,241-bus. Left: speedup over lightsim2grid v1.3.2 NR_KLU (prev). Right: single-core solve time vs PowSyBl OpenLoadFlow (warm, PREVIOUS_VALUES).</div>
+      <img src="figures/fig1_loopfree_and_olf.png" alt="Loop-Free Sequential AC-PF 14 to 9,241 Buses">
+      <div class="fig-caption">Figure 1: Single-core loop-free sequential AC-PF from IEEE 14-bus to PEGASE 9,241-bus. Left: speedup relative to lightsim2grid v1.3.2 NR_KLU (prev). Right: solve time vs PowSyBl OpenLoadFlow (warm, PREVIOUS_VALUES).</div>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Network</th><th class="num">Buses</th><th class="num">OpenLoadFlow (warm)</th><th class="num">LS v1.3.2 NR_KLU (prev)</th><th class="num">inZOR6PF</th><th class="num">inZOR7PF</th><th class="num">7 / LS-prev</th><th class="num">7 / OLF</th><th class="num">Max KCL (MVA)</th><th class="num">Conv</th>
+            <th>Network</th><th class="num">Buses</th><th class="num">OpenLoadFlow (warm)</th><th class="num">LS v1.3.2 NR_KLU</th><th class="num">inZOR7PF</th><th class="num">7 / LS</th><th class="num">7 / OLF</th><th class="num">Max KCL</th><th class="num">Conv (7 / LS / OLF)</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>ieee14</td><td class="num">14</td><td class="num">1.013 ms</td><td class="num">0.005 ms</td><td class="num">0.005 ms</td><td class="num">0.005 ms</td><td class="num">0.92&times;</td><td class="num">200.6&times;</td><td class="num">9.9e-5</td><td class="num">100/100</td></tr>
-          <tr class="highlight"><td>ieee118</td><td class="num">118</td><td class="num">2.328 ms</td><td class="num">0.024 ms</td><td class="num">0.036 ms</td><td class="num">0.017 ms</td><td class="num">1.37&times;</td><td class="num">135.3&times;</td><td class="num">1.1e-5</td><td class="num">100/100</td></tr>
-          <tr class="highlight"><td>ieee300</td><td class="num">300</td><td class="num">4.637 ms</td><td class="num">0.077 ms</td><td class="num">0.125 ms</td><td class="num">0.051 ms</td><td class="num">1.50&times;</td><td class="num">90.2&times;</td><td class="num">9.7e-5</td><td class="num">60/60</td></tr>
-          <tr class="highlight"><td>case1354pegase</td><td class="num">1,354</td><td class="num">22.964 ms</td><td class="num">0.608 ms</td><td class="num">0.546 ms</td><td class="num">0.306 ms</td><td class="num">1.99&times;</td><td class="num">75.1&times;</td><td class="num">1.0e-4</td><td class="num">40/40</td></tr>
-          <tr class="highlight"><td>case2869pegase</td><td class="num">2,869</td><td class="num">63.579 ms</td><td class="num">1.382 ms</td><td class="num">1.637 ms</td><td class="num">0.874 ms</td><td class="num">1.58&times;</td><td class="num">72.8&times;</td><td class="num">9.8e-5</td><td class="num">25/25</td></tr>
-          <tr class="highlight"><td>case9241pegase</td><td class="num">9,241</td><td class="num">269.071 ms</td><td class="num">5.861 ms</td><td class="num">7.685 ms</td><td class="num">3.387 ms</td><td class="num">1.73&times;</td><td class="num">79.4&times;</td><td class="num">7.0e-5</td><td class="num">15/15</td></tr>
+          <tr><td>ieee14</td><td class="num">14</td><td class="num">1.013 ms</td><td class="num">0.0046 ms</td><td class="num">0.0051 ms</td><td class="num">0.92&times;</td><td class="num">200.6&times;</td><td class="num">9.9e-5 MVA</td><td class="num">100 / 100 / 100</td></tr>
+          <tr><td>ieee118</td><td class="num">118</td><td class="num">2.328 ms</td><td class="num">0.0235 ms</td><td class="num">0.0172 ms</td><td class="num">1.37&times;</td><td class="num">135.3&times;</td><td class="num">1.1e-5 MVA</td><td class="num">100 / 100 / 100</td></tr>
+          <tr><td>ieee300</td><td class="num">300</td><td class="num">4.637 ms</td><td class="num">0.0772 ms</td><td class="num">0.0514 ms</td><td class="num">1.50&times;</td><td class="num">90.2&times;</td><td class="num">9.7e-5 MVA</td><td class="num">60 / 60 / 60</td></tr>
+          <tr><td>case1354pegase</td><td class="num">1,354</td><td class="num">22.964 ms</td><td class="num">0.608 ms</td><td class="num">0.306 ms</td><td class="num">1.99&times;</td><td class="num">75.1&times;</td><td class="num">1.0e-4 MVA</td><td class="num">40 / 40 / 40</td></tr>
+          <tr><td>case2869pegase</td><td class="num">2,869</td><td class="num">63.579 ms</td><td class="num">1.382 ms</td><td class="num">0.874 ms</td><td class="num">1.58&times;</td><td class="num">72.8&times;</td><td class="num">9.8e-5 MVA</td><td class="num">25 / 25 / 25</td></tr>
+          <tr><td>case6470rte (French RTE)</td><td class="num">6,470</td><td class="num">197.103 ms</td><td class="num">3.460 ms</td><td class="num">2.282 ms</td><td class="num">1.52&times;</td><td class="num">86.4&times;</td><td class="num">&le; 1e-6 p.u.</td><td class="num">20 / 20 / 20</td></tr>
+          <tr><td>case6515rte (French RTE)</td><td class="num">6,515</td><td class="num">212.563 ms</td><td class="num">3.821 ms</td><td class="num">2.527 ms</td><td class="num">1.51&times;</td><td class="num">84.1&times;</td><td class="num">&le; 1e-6 p.u.</td><td class="num">20 / 20 / 20</td></tr>
+          <tr><td>case9241pegase</td><td class="num">9,241</td><td class="num">269.071 ms</td><td class="num">5.861 ms</td><td class="num">3.387 ms</td><td class="num">1.73&times;</td><td class="num">79.4&times;</td><td class="num">7.0e-5 MVA</td><td class="num">15 / 15 / 15</td></tr>
+          <tr class="highlight"><td>case13659pegase (EU)</td><td class="num">13,659</td><td class="num">592.375 ms</td><td class="num">8.987 ms</td><td class="num">5.330 ms</td><td class="num">1.69&times;</td><td class="num">111.1&times;</td><td class="num">7.7e-7 p.u.</td><td class="num">10 / 10 / 1</td></tr>
+          <tr class="highlight"><td>case_ACTIVSg25k (US-NE)</td><td class="num">25,000</td><td class="num">622.714 ms</td><td class="num">19.462 ms</td><td class="num">10.636 ms</td><td class="num">1.83&times;</td><td class="num">58.5&times;</td><td class="num">1.2e-6 p.u.</td><td class="num">6 / 6 / 6</td></tr>
+          <tr class="highlight"><td>pglib_opf_case30000_goc</td><td class="num">30,000</td><td class="num">1,238.696 ms</td><td class="num">27.790 ms</td><td class="num">14.977 ms</td><td class="num">1.86&times;</td><td class="num">82.7&times;</td><td class="num">3.5e-7 p.u.</td><td class="num">6 / 6 / 5</td></tr>
+          <tr class="highlight"><td>case_ACTIVSg70k (US-East)</td><td class="num">70,000</td><td class="num">86,294.41 ms</td><td class="num">94.088 ms</td><td class="num">49.324 ms</td><td class="num">1.91&times;</td><td class="num">1,749.5&times;</td><td class="num">4.3e-7 p.u.</td><td class="num">4 / 4 / 0</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <div class="section">
-    <h2>2. Industrial Outer Loops (DistributedSlack + ReactiveLimits) &amp; Heavy Stress Rescue</h2>
-    <p>Exact 1-to-1 industrial regime matching PowSyBl OpenLoadFlow (<code>distributed_slack=True</code>, <code>use_reactive_limits=True</code>, <code>newtonConvEpsPerEq=1e-6</code>). Independent +2% load parity verification confirmed bus voltage magnitude agreement with OpenLoadFlow of <code>8.14e-7 p.u.</code> (118b), <code>6.72e-6 p.u.</code> (1,354b), <code>6.20e-6 p.u.</code> (2,869b), and <code>3.50e-6 p.u.</code> (9,241b).</p>
+    <h2>3. Industrial Outer Loops (DistributedSlack + ReactiveLimits, 118 to 70,000 Buses)</h2>
+    <p>Evaluated with <code>distributed_slack=True</code>, <code>use_reactive_limits=True</code>, and <code>newtonConvEpsPerEq=1e-6</code>. Bus voltage magnitude parity against OpenLoadFlow at +2% load was verified at <code>8.14e-7 p.u.</code> (118b), <code>6.72e-6 p.u.</code> (1,354b), <code>6.20e-6 p.u.</code> (2,869b), and <code>3.50e-6 p.u.</code> (9,241b).</p>
     <div class="fig-wrap">
-      <img src="figures/fig2_industrial_outer_loops.png" alt="Industrial Outer Loops Speed and Convergence Rescue">
-      <div class="fig-caption">Figure 2: Industrial outer loops (DistributedSlack + ReactiveLimits). Left: standard sequential trajectory (118 to 9,241 buses). Right: Stress Test 4 with heavy -8%..+12% load swings combined with N-1 line outages.</div>
+      <img src="figures/fig2_industrial_outer_loops.png" alt="Industrial Outer Loops 118 to 9,241 Buses">
+      <div class="fig-caption">Figure 2: Industrial outer loops on 118 to 9,241 buses (left) and under heavy -8%..+12% load swings combined with N-1 outages (right).</div>
+    </div>
+    <div class="fig-wrap">
+      <img src="figures/fig4_mega_grids_70k.png" alt="Scaling from 14 to 70,000 Buses, Continental Industrial Outer Loops, and Multi-Core N-1">
+      <div class="fig-caption">Figure 3: Full scaling up to 70,000 buses. (A) Log-log loop-free solve time from 14 to 70,000 buses. (B) Industrial outer-loop convergence rate and mean solve time on 6,470 to 70,000 bus networks. (C) Multi-core zero-loss N-1 screening speedup over multi-core NR_KLU.</div>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Network</th><th class="num">Buses</th><th class="num">OpenLoadFlow (ind.)</th><th class="num">v1.3.2 NROuter_KLU</th><th class="num">inZOR7PF</th><th class="num">7 / NROuter</th><th class="num">7 / OLF</th><th class="num">Max KCL (MVA)</th><th class="num">FB</th>
+            <th>Network</th><th class="num">Buses</th><th class="num">OpenLoadFlow (ind.)</th><th class="num">LS v1.3.2 NROuter_KLU</th><th class="num">inZOR7PF</th><th class="num">7 / NROuter</th><th class="num">7 / OLF</th><th class="num">FB (7)</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="highlight"><td>ieee118</td><td class="num">118</td><td class="num">5.25 ms</td><td class="num">0.15 ms (40/40)</td><td class="num">0.061 ms (40/40)</td><td class="num">2.45&times;</td><td class="num">86.4&times;</td><td class="num">6.3e-5</td><td class="num">0</td></tr>
-          <tr class="highlight"><td>case1354pegase</td><td class="num">1,354</td><td class="num">44.42 ms</td><td class="num">5.27 ms (19/20)</td><td class="num">0.765 ms (20/20)</td><td class="num">6.89&times;</td><td class="num">58.0&times;</td><td class="num">6.4e-5</td><td class="num">0</td></tr>
-          <tr class="highlight"><td>case2869pegase</td><td class="num">2,869</td><td class="num">115.28 ms</td><td class="num">15.20 ms (15/15)</td><td class="num">2.170 ms (15/15)</td><td class="num">7.00&times;</td><td class="num">53.1&times;</td><td class="num">6.4e-6</td><td class="num">0</td></tr>
-          <tr class="highlight"><td>case9241pegase</td><td class="num">9,241</td><td class="num">721.65 ms</td><td class="num">FAIL (0/10)</td><td class="num">28.917 ms (10/10)</td><td class="num">FIXED</td><td class="num">25.0&times;</td><td class="num">3.4e-6</td><td class="num">0</td></tr>
+          <tr><td>ieee118</td><td class="num">118</td><td class="num">5.25 ms (40/40)</td><td class="num">0.15 ms (40/40)</td><td class="num">0.061 ms (40/40)</td><td class="num">2.45&times;</td><td class="num">86.4&times;</td><td class="num">0</td></tr>
+          <tr><td>case1354pegase</td><td class="num">1,354</td><td class="num">44.42 ms (20/20)</td><td class="num">5.27 ms (19/20)</td><td class="num">0.765 ms (20/20)</td><td class="num">6.89&times;</td><td class="num">58.0&times;</td><td class="num">0</td></tr>
+          <tr><td>case2869pegase</td><td class="num">2,869</td><td class="num">115.28 ms (15/15)</td><td class="num">15.20 ms (15/15)</td><td class="num">2.170 ms (15/15)</td><td class="num">7.00&times;</td><td class="num">53.1&times;</td><td class="num">0</td></tr>
+          <tr class="highlight"><td>case6470rte (French RTE)</td><td class="num">6,470</td><td class="num">&mdash;</td><td class="num">136.53 ms (0/12)</td><td class="num">5.93 ms (12/12)</td><td class="num">rescued</td><td class="num">&mdash;</td><td class="num">0</td></tr>
+          <tr class="highlight"><td>case6515rte (French RTE)</td><td class="num">6,515</td><td class="num">&mdash;</td><td class="num">159.30 ms (0/12)</td><td class="num">6.30 ms (12/12)</td><td class="num">rescued</td><td class="num">&mdash;</td><td class="num">0</td></tr>
+          <tr class="highlight"><td>case9241pegase</td><td class="num">9,241</td><td class="num">721.65 ms (10/10)</td><td class="num">FAIL (0/10)</td><td class="num">28.92 ms (10/10)</td><td class="num">rescued</td><td class="num">25.0&times;</td><td class="num">0</td></tr>
+          <tr class="highlight"><td>case13659pegase (EU)</td><td class="num">13,659</td><td class="num">574.44 ms (0/6)</td><td class="num">338.17 ms (0/6)</td><td class="num">110.89 ms (6/6)</td><td class="num">rescued</td><td class="num">rescued</td><td class="num">5</td></tr>
+          <tr><td>case_ACTIVSg25k (US-NE)</td><td class="num">25,000</td><td class="num">4,126.22 ms (2/4)</td><td class="num">1,090.95 ms (0/4)</td><td class="num">1,661.71 ms (2/4)</td><td class="num">rescued</td><td class="num">2.48&times;</td><td class="num">2</td></tr>
+          <tr><td>pglib_opf_case30000_goc</td><td class="num">30,000</td><td class="num">11,517.14 ms (0/4)</td><td class="num">1,755.18 ms (1/4)</td><td class="num">1/4 (Tier-4)</td><td class="num">parity</td><td class="num">rescued</td><td class="num">adaptive</td></tr>
+          <tr class="highlight"><td>case_ACTIVSg70k (US-East)</td><td class="num">70,000</td><td class="num">84,274.84 ms (0/2)</td><td class="num">4,902.69 ms (0/2)</td><td class="num">300.71 ms (2/2)</td><td class="num">rescued</td><td class="num">rescued</td><td class="num">0</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <div class="section">
-    <h2>3. N-1 Security Analysis, Grid2Op L2RPN &amp; Four-Part Stress Suite</h2>
+    <h2>4. High-R/X Distribution, UK Grid, Discrete OLTC, and Multi-Core Zero-Loss N-1</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Distribution / OLTC Test</th><th>Characteristics</th><th class="num">OpenLoadFlow</th><th class="num">LS v1.3.2 Baseline</th><th class="num">inZOR7PF</th><th class="num">Speedup</th><th>Convergence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>case33bw (33b)</td><td>12.66 kV radial, median R/X = 1.16</td><td class="num">&mdash;</td><td class="num">0.0076 ms</td><td class="num">0.0055 ms</td><td class="num">1.40&times;</td><td>80/80 (0 FB)</td></tr>
+          <tr><td>cigre_mv (15b)</td><td>20 kV MV, median R/X = 0.70</td><td class="num">&mdash;</td><td class="num">0.0051 ms</td><td class="num">0.0045 ms</td><td class="num">1.13&times;</td><td>80/80 (0 FB)</td></tr>
+          <tr><td>GBnetwork (2,224b)</td><td>Great Britain transmission network</td><td class="num">&mdash;</td><td class="num">1.1911 ms</td><td class="num">0.7386 ms</td><td class="num">1.61&times;</td><td>80/80 (0 FB)</td></tr>
+          <tr><td>ieee300 (48 OLTCs)</td><td>Discrete TransformerVoltageControl + DistSlack + QLim</td><td class="num">9.52 ms (21/40)</td><td class="num">7.26 ms (1/40)</td><td class="num">5.19 ms (16/40)</td><td class="num">1.40&times; LS &middot; 1.83&times; OLF</td><td>16/40 vs 21/40 OLF (see Sec. 7)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Multi-core <code>N-1</code> screening uses GIL-free C++ threads (<code>ContingencyAnalysisCPP</code> Pass 1 + native C++ <code>std::thread</code> numerical rescue Pass 2), preserving 100% feasible-set parity against <code>NR_KLU</code> across all tested thread counts:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Network</th><th class="num">Buses</th><th class="num">Outages</th><th class="num">Threads</th><th class="num">NR_KLU Time</th><th class="num">inZOR7PF Time</th><th class="num">Speedup</th><th class="num">Throughput</th><th class="num">Conv (Rescued)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>case1354pegase</td><td class="num">1,354</td><td class="num">400</td><td class="num">1 / 4 / 14</td><td class="num">170.1 / 44.1 / 19.0 ms</td><td class="num">83.4 / 25.2 / 15.6 ms</td><td class="num">2.04&times; / 1.75&times; / 1.21&times;</td><td class="num">25,589 N-1/s</td><td class="num">265/400 (0)</td></tr>
+          <tr><td>case2869pegase</td><td class="num">2,869</td><td class="num">400</td><td class="num">1 / 4 / 14</td><td class="num">582.9 / 151.1 / 74.6 ms</td><td class="num">363.8 / 92.6 / 40.5 ms</td><td class="num">1.60&times; / 1.63&times; / 1.84&times;</td><td class="num">9,886 N-1/s</td><td class="num">388/400 (5)</td></tr>
+          <tr><td>case13659pegase</td><td class="num">13,659</td><td class="num">100</td><td class="num">14</td><td class="num">188.09 ms</td><td class="num">140.08 ms</td><td class="num">1.34&times;</td><td class="num">714 N-1/s</td><td class="num">97/100 (1)</td></tr>
+          <tr><td>case_ACTIVSg25k</td><td class="num">25,000</td><td class="num">100</td><td class="num">14</td><td class="num">344.84 ms</td><td class="num">189.07 ms</td><td class="num">1.82&times;</td><td class="num">529 N-1/s</td><td class="num">73/100 (0)</td></tr>
+          <tr><td>pglib_opf_case30000_goc</td><td class="num">30,000</td><td class="num">100</td><td class="num">14</td><td class="num">335.43 ms</td><td class="num">173.98 ms</td><td class="num">1.93&times;</td><td class="num">575 N-1/s</td><td class="num">60/100 (0)</td></tr>
+          <tr class="highlight"><td>case_ACTIVSg70k</td><td class="num">70,000</td><td class="num">50</td><td class="num">8</td><td class="num">752.17 ms</td><td class="num">411.00 ms</td><td class="num">1.83&times;</td><td class="num">122 N-1/s</td><td class="num">42/50 (0), RSS 5.17 GB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>5. Grid2Op L2RPN, MIT PFDelta (NeurIPS 2025), and Perturbation Stress Tests</h2>
     <div class="fig-wrap">
       <img src="figures/fig3_n1_grid2op_stress.png" alt="N-1 Security Analysis, Grid2Op L2RPN, and Stress Tests">
-      <div class="fig-caption">Figure 3: (A) N-1 Security Analysis across 120 line outages. (B) Grid2Op L2RPN AC-PF solver time reduction (1,000 steps, tol=1e-8, seeded deterministic). (C) MIT PFDelta C2I (600 nose-curve instances) and large-grid &plusmn;15% load shocks + N-2 outages.</div>
+      <div class="fig-caption">Figure 4: Single-core N-1 Security Analysis (120 outages vs NR_KLU and OpenLoadFlow SA), Grid2Op L2RPN AC-PF time reduction (1,000 steps, tol = 1e-8), MIT PFDelta C2I near-collapse nose-curve (600 instances), and &plusmn;15% load shocks + N-2 outages.</div>
     </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Suite / Stress Test</th><th>Baseline</th><th>inZOR7PF Result</th><th class="num">Speedup / Delta</th><th>Physics &amp; Reliability</th>
+            <th>Suite / Stress Test</th><th>Baseline</th><th>inZOR7PF</th><th class="num">Speedup / Delta</th><th>Verification</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="highlight"><td>N-1 Security Analysis &mdash; ieee118 (120 outages)</td><td>NR_KLU 14.9 ms &middot; OLF-SA 46.4 ms</td><td>11.8 ms (117/120)</td><td class="num">1.27&times; LS &middot; 3.94&times; OLF</td><td>Exact feasible set match</td></tr>
-          <tr class="highlight"><td>N-1 Security Analysis &mdash; case1354pegase (120 outages)</td><td>NR_KLU 258.2 ms &middot; OLF-SA 617.6 ms</td><td>192.4 ms (82/120)</td><td class="num">1.34&times; LS &middot; 3.21&times; OLF</td><td>Instant structural-singularity abort</td></tr>
-          <tr class="highlight"><td>Grid2Op case14 / neurips 36b / wcci_2022 118b (1,000 steps)</td><td>LS(NR_KLU) 0.0119 / 0.0210 / 0.0522 ms</td><td>0.0104 / 0.0167 / 0.0408 ms</td><td class="num">-12.2% / -20.5% / -21.8%</td><td>max |&Delta;a_or| = 0.00 / 6.7e-13 / 0.00 A</td></tr>
-          <tr class="highlight"><td>Stress 1: Grid2Op Active Busbar Splits + Line Trips (500 steps)</td><td>LS(NR_KLU) 0.0361 / 0.0988 ms</td><td>0.0358 / 0.0920 ms</td><td class="num">-1.0% (36b) / -6.8% (118b)</td><td>Identical divs (3 &amp; 4), max |&Delta;a_or| &le; 3e-12 A</td></tr>
-          <tr class="highlight"><td>Stress 2: MIT PFDelta C2I Nose-Curve (600 instances)</td><td>NR_KLU 0.230 ms &middot; inZOR6PF 0.632 ms (391 FB)</td><td>0.227 ms (600/600, 6 FB)</td><td class="num">1.01&times; NR &middot; 2.78&times; inZOR6PF</td><td>100.0% conv, max KCL 1.3e-4 MVA</td></tr>
-          <tr class="highlight"><td>Stress 3: &plusmn;15% Load Shocks + N-2 (1,354 / 2,869 / 9,241b)</td><td>LS-prev 0.698 / 2.091 / 9.402 ms</td><td>0.592 / 1.624 / 7.081 ms</td><td class="num">1.18&times; / 1.29&times; / 1.33&times;</td><td>Exact conv parity, max KCL &le; 9.1e-5 MVA</td></tr>
-          <tr class="highlight"><td>Stress 4: Industrial Outer Loops + (-8%..+12%) + N-1 (1,354 / 2,869b)</td><td>NROuter_KLU 12/20 (11.0 ms) &middot; 10/16 (29.1 ms)</td><td>20/20 (1.71 ms) &middot; 15/16 (16.51 ms)</td><td class="num">6.44&times; &amp; 1.76&times;</td><td>+40pp &amp; +31pp convergence rescued</td></tr>
+          <tr><td>Single-core N-1 SA &mdash; ieee118 / case1354 (120 outages)</td><td>NR_KLU 14.9 / 258.2 ms &middot; OLF 46.4 / 617.6 ms</td><td>11.8 ms (117/120) &middot; 192.4 ms (82/120)</td><td class="num">1.27&times; / 1.34&times; LS &middot; 3.94&times; / 3.21&times; OLF</td><td>Exact feasible set</td></tr>
+          <tr><td>Grid2Op L2RPN 1,000 steps (case14 / neurips / wcci_2022)</td><td>LS 0.0119 / 0.0210 / 0.0522 ms</td><td>0.0104 / 0.0167 / 0.0408 ms</td><td class="num">&minus;12.2% / &minus;20.5% / &minus;21.8%</td><td>max |&Delta;a_or| &le; 6.7e-13 A</td></tr>
+          <tr><td>Grid2Op Active Busbar Splits + Trips (36b / 118b, 500 steps)</td><td>LS 0.1019 / 0.4207 ms</td><td>0.0366 / 0.0905 ms</td><td class="num">&minus;64.1% / &minus;78.5%</td><td>max |&Delta;a_or| &le; 3.04e-12 A</td></tr>
+          <tr><td>MIT PFDelta IEEE-118 IID N-1 / N-2 (300 cold flat-start each)</td><td>NR_KLU 0.156 / 0.154 ms</td><td>0.157 / 0.156 ms (300/300, 0 FB)</td><td class="num">0.99&times; / 0.99&times;</td><td>Exact parity</td></tr>
+          <tr><td>MIT PFDelta IEEE-118 C2I Nose-Curve (600 cold)</td><td>NR_KLU 0.229 ms &middot; inZOR6PF 0.713 ms</td><td>0.216 ms (600/600, 1 FB)</td><td class="num">1.06&times; NR &middot; 3.30&times; inZOR6PF</td><td>max KCL &le; 1.3e-4 MVA</td></tr>
+          <tr><td>Large-Grid &plusmn;15% Shocks + N-2 (1,354 / 2,869 / 9,241b)</td><td>LS-prev 0.722 / 1.987 / 9.210 ms</td><td>0.464 / 1.653 / 6.337 ms</td><td class="num">1.56&times; / 1.20&times; / 1.45&times;</td><td>29/30 &middot; 23/24 &middot; 17/18</td></tr>
+          <tr><td>Industrial Stress (&minus;8%..+12% + N-1, 1,354 / 2,869b)</td><td>NROuter 12/20 (16.3 ms) &middot; 10/16 (38.7 ms)</td><td>20/20 (1.48 ms) &middot; 15/16 (18.79 ms)</td><td class="num">11.01&times; / 2.06&times;</td><td>+40 pp / +31 pp rescued</td></tr>
         </tbody>
       </table>
     </div>
+  </div>
 
+  <div class="section">
+    <h2>6. 14-Core GIL-Free C++ CPU vs NVIDIA RTX PRO 2000 Blackwell GPU</h2>
+    <p>Exact <code>float64</code> batch evaluation (<code>tol = 1e-6 p.u.</code>, identical topology, &plusmn;5% load scenarios) comparing 14-core native C++ <code>std::thread</code> KLU (<code>solve_batch_scales_parallel_cpp</code>) against a Blackwell GPU mixed-precision iterative-refinement solver (<code>inZOR-GPU-MP</code>: exact <code>fp64</code> KCL residual + pre-inverted <code>fp32</code> GEMM <code>J<sub>0</sub><sup>&minus;1</sup></code>). Naive per-scenario GPU Newton-Raphson (<code>GPU NR</code>) on <code>case118</code> (<code>B = 1,024</code>) takes <code>153.91 ms</code>, trailing 14-core CPU by <code>45&times;</code>.</p>
+    <div class="fig-wrap">
+      <img src="figures/fig5_cpu14_vs_gpu_blackwell.png" alt="14-Core CPU vs Blackwell GPU Throughput and Speedup Matrix">
+      <div class="fig-caption">Figure 5: Left: exact float64 throughput (solves/sec) vs batch size B on IEEE 118 and PEGASE 2,869. Right: measured speedup ratio (GPU-MP / 14-core C++ CPU) across 118 to 2,869 buses and B = 1 to 4,096 (2,048 on 2,869b).</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Network (dim J)</th><th class="num">B = 1 (CPU 14c / GPU)</th><th class="num">B = 64 (CPU 14c / GPU)</th><th class="num">B = 256 (CPU 14c / GPU)</th><th class="num">B = 1,024 (CPU 14c / GPU)</th><th class="num">B = 4,096* (CPU 14c / GPU)</th><th class="num">Max GPU KCL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>case118 (181)</td><td class="num">0.017 / 2.433 ms (CPU 146&times;)</td><td class="num">0.910 / 2.602 ms (CPU 2.86&times;)</td><td class="num">1.612 / 3.292 ms (CPU 2.04&times;)</td><td class="num">3.359 / 5.796 ms (CPU 1.73&times;)</td><td class="num">9.237 / 18.374 ms (CPU 1.99&times;)</td><td class="num">1.18e-7 p.u.</td></tr>
+          <tr><td>case300 (530)</td><td class="num">0.365 / 2.209 ms (CPU 6.05&times;)</td><td class="num">3.080 / 5.931 ms (CPU 1.93&times;)</td><td class="num">9.010 / 14.270 ms (CPU 1.58&times;)</td><td class="num">36.362 / 47.177 ms (CPU 1.30&times;)</td><td class="num">104.14 / 141.16 ms (CPU 1.36&times;)</td><td class="num">2.88e-7 p.u.</td></tr>
+          <tr><td>case1354pegase (2,447)</td><td class="num">0.338 / 3.432 ms (CPU 10.2&times;)</td><td class="num">3.879 / 5.153 ms (CPU 1.33&times;)</td><td class="num">11.526 / 10.307 ms (GPU 1.12&times;)</td><td class="num">36.894 / 37.793 ms (CPU 1.02&times;)</td><td class="num">161.57 / 160.79 ms (parity)</td><td class="num">9.46e-8 p.u.</td></tr>
+          <tr class="highlight"><td>case2869pegase (5,227)</td><td class="num">1.223 / 5.393 ms (CPU 4.41&times;)</td><td class="num">11.461 / 7.737 ms (GPU 1.48&times;)</td><td class="num">34.325 / 21.674 ms (GPU 1.58&times;)</td><td class="num">150.13 / 92.59 ms (GPU 1.62&times;)</td><td class="num">308.44 / 203.04 ms (GPU 1.52&times;)</td><td class="num">6.15e-7 p.u.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="protocol-box">
+      <strong>Empirical Hardware Crossover:</strong> Multi-core C++ KLU on CPU outperforms GPU for all single-step solves (<code>B = 1</code>), all grids &le;300 buses at every batch size, all topology-changing <code>N-1</code>/<code>N-2</code> screening, and all outer-loop solves. <code>inZOR-GPU-MP</code> outperforms 14-core CPU only when <strong><code>N &ge; 1,500</code> buses AND <code>B &ge; 64</code> fixed-topology scenarios</strong> (<code>1.48&times;&ndash;1.62&times;</code> on 2,869 buses). Because dense <code>J<sub>0</sub><sup>&minus;1</sup></code> requires <code>O(N<sup>2</sup>)</code> memory (~109 MB at 2,869b, ~1.3 GB at 9,241b), scaling GPU batch refinement to &ge;13,659 buses requires sparse preconditioners rather than dense inversion.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>7. Limitations &amp; Honest Edge Cases</h2>
     <div class="limitation-box">
-      <strong>Honest Scope &amp; Limitations:</strong>
       <ul>
-        <li>On very small grids (<code>ieee14</code>, 14 buses, <code>0.005 ms/step</code>), raw <code>NR_KLU (prev)</code> and <code>inZOR7PF</code> are essentially tied (<code>0.92&times;</code>, &lt;1 &mu;s difference) because tiny matrix refactorizations cost less than extra Chord iterations; <code>inZOR7PF</code> therefore disables Chord below 30 buses.</li>
-        <li>On strictly independent, cold-started IID instances with no temporal continuity (MIT PFDelta <code>N-1</code> and <code>N-2</code> splits of 300 instances each), flat-start <code>NR_KLU</code> retains a small 4%&ndash;6% edge (<code>0.148 ms</code> vs <code>0.154 ms</code> on N-1, <code>0.153 ms</code> vs <code>0.163 ms</code> on N-2, both 100% converged), whereas on near-collapse <code>C2I</code> (600 instances) <code>inZOR7PF</code> matches/edges <code>NR_KLU</code> (<code>0.227 ms</code> vs <code>0.230 ms</code>) and beats <code>inZOR6PF</code> by <code>2.78&times;</code>.</li>
-        <li>On Grid2Op end-to-end wall-clock throughput (<code>it/s</code>), Python environment overhead dominates small grids, so <code>-21.8%</code> AC-PF solver reduction translates to <code>+0.8%</code>&ndash;<code>+5.9%</code> full-environment <code>it/s</code>; larger grids and batch/N-1 loops realize the full solver speedup directly.</li>
+        <li><strong>Very small networks (<code>ieee14</code>, 14 buses):</strong> Solve times are ~5 &mu;s; KLU refactorization costs less than extra Chord iterations, so Chord is disabled below 30 buses (<code>0.92&times;</code>, &lt;0.5 &mu;s difference).</li>
+        <li><strong>Cold IID flat-start instances (MIT PFDelta <code>N-1</code>/<code>N-2</code>):</strong> Without temporal continuity, <code>inZOR7PF</code> matches <code>NR_KLU</code> (<code>0.99&times;</code>, 0 fallbacks) rather than accelerating it.</li>
+        <li><strong>Discrete OLTC control (<code>ieee300</code>, 48 active tap changers):</strong> Discrete auto-detection improved <code>inZOR7PF</code> to <code>5.19 ms</code> (<code>16/40</code>, <code>1.40&times;</code> vs <code>NROuter_KLU 1/40</code>, <code>1.83&times;</code> vs OpenLoadFlow <code>9.52 ms</code>), but OpenLoadFlow converges <code>21/40</code> because <code>lightsim2grid v1.3.2</code> lacks <code>INCREMENTAL_VOLTAGE_CONTROL</code>.</li>
+        <li><strong>Extreme continental OPF snapshots (<code>pglib_opf_case30000_goc</code>, <code>case_ACTIVSg25k</code>):</strong> Under simultaneous <code>DistributedSlack</code> + <code>ReactiveLimits</code>, all evaluated solvers exhibit partial failure on <code>pglib_opf_case30000_goc</code> (OpenLoadFlow <code>0/4</code>, <code>NROuter_KLU 1/4</code>, <code>inZOR7PF 1/4</code> via Tier-4 fallback) and on <code>case_ACTIVSg25k</code> (OpenLoadFlow <code>2/4</code> in 4.13 s, <code>NROuter_KLU 0/4</code>, <code>inZOR7PF 2/4</code> in 1.66 s).</li>
+        <li><strong>Grid2Op wall-clock <code>it/s</code>:</strong> On small grids (14&ndash;118 buses), Python environment overhead dominates, so &minus;12% to &minus;22% AC-PF solver reduction produces +0.8% to +5.9% full-environment <code>it/s</code>.</li>
       </ul>
     </div>
 
     <p>
-      <a href="summary.json" class="btn">Download Verified Summary JSON</a>
-      <a href="https://github.com/dumitrunovic-svg/inZOR7PF" class="btn">Dedicated GitHub Repo (inZOR7PF)</a>
+      <a href="summary.json" class="btn">Download Unified Verified JSON</a>
+      <a href="https://github.com/dumitrunovic-svg/inZOR7PF" class="btn">GitHub Repo (inZOR7PF)</a>
       <a href="https://github.com/Grid2op/lightsim2grid/pull/359" class="btn">Upstream PR #359 (inZOR6PF)</a>
     </p>
   </div>
@@ -189,10 +289,10 @@
 
 <div class="footer">
   <p>inZOR-ND Research Portfolio &middot; <a href="../../tests.html">All Research Tests</a> &middot; <a href="https://github.com/dumitrunovic-svg/inZOR-ND">GitHub Repository</a></p>
-  <p>Published artifacts contain verified benchmark metrics and figures only. Proprietary engine source code is not disclosed.</p>
+  <p>Published artifacts contain verified benchmark measurements, figures, and technical documentation only. Proprietary engine source code is not included.</p>
 </div>
 <!-- iz-static-nav:bot:start -->
-<div class="iz-static-site iz-static-site--bot" style="font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;background:#0f172a;color:#e5e7eb;padding:0.55rem 1rem;border-bottom:1px solid #334155;display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;align-items:center;margin-top:2rem;border-top:1px solid #334155;border-bottom:none;"><a href="../../index.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Home</a><span style="opacity:.45">·</span><a href="../../tests.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Research Tests</a></div>
+<div class="iz-static-site iz-static-site--bot" style="font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;background:#0f172a;color:#e5e7eb;padding:0.55rem 1rem;border-bottom:1px solid #334155;display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;align-items:center;margin-top:2rem;border-top:1px solid #334155;border-bottom:none;"><a href="../../index.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Home</a><span style="opacity:.45">&middot;</span><a href="../../tests.html" style="color:#7dd3fc;font-weight:600;text-decoration:none;">Research Tests</a></div>
 <!-- iz-static-nav:bot:end -->
 </body>
 </html>
