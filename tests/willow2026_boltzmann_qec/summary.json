@@ -1,0 +1,183 @@
+{
+  "paper": "Spectator-Factorized Boltzmann Free-Energy Decoding on Google Willow 2026: Closing 55%-85% of the Classical-to-AlphaQubit 2 Gap with Zero Training",
+  "author": "Dumitru Novic",
+  "doi": "10.5281/zenodo.25427799",
+  "companion_willow2024_doi": "10.5281/zenodo.25427797",
+  "dataset": "Google Quantum AI Willow 2026 / AlphaQubit 2 dataset (zenodo.18896801, patches d5_0+0j and d7_0+0j)",
+  "results": {
+    "d5_r10_15k": {
+      "shots": 15000,
+      "goog_fc": 335,
+      "zdiff_T100": 322,
+      "zdiff_best": 321,
+      "aq2": 322,
+      "aq2_gap_closed_pct": 107.7
+    },
+    "d5_r30_10k_wide8": {
+      "shots": 10000,
+      "X": {
+        "goog_fc": 288,
+        "zdiff_T100": 282,
+        "zdiff_T120": 280,
+        "zdiff_T130": 278,
+        "aq2": 257,
+        "W_T130": 35,
+        "L_T130": 25,
+        "p_T130": 0.245
+      },
+      "Z": {
+        "goog_fc": 291,
+        "zdiff_T100": 271,
+        "zdiff_T120": 259,
+        "zdiff_T130": 258,
+        "aq2": 252,
+        "W_T130": 50,
+        "L_T130": 17,
+        "p_T130": 6.74e-05
+      },
+      "total": {
+        "goog_fc": 579,
+        "goog_fc_ler_e4": 20.47,
+        "zdiff_T100": 553,
+        "zdiff_T100_ler_e4": 19.497,
+        "zdiff_T130": 536,
+        "zdiff_T130_ler_e4": 18.865,
+        "aq2": 509,
+        "aq2_ler_e4": 17.862,
+        "W_T130": 85,
+        "L_T130": 42,
+        "p_T130": 0.00017,
+        "aq2_gap_closed_pct": 61.4
+      }
+    },
+    "d7_r10_20k": {
+      "shots": 20000,
+      "X": {
+        "goog_fc": 108,
+        "zdiff_T100": 104,
+        "zdiff_T130": 105,
+        "aq2": 92
+      },
+      "Z": {
+        "goog_fc": 68,
+        "zdiff_T100": 64,
+        "zdiff_T130": 65,
+        "aq2": 63
+      },
+      "total": {
+        "goog_fc": 176,
+        "goog_fc_ler_e4": 8.874,
+        "zdiff_T100": 168,
+        "zdiff_T100_ler_e4": 8.468,
+        "zdiff_T130": 170,
+        "aq2": 155,
+        "aq2_ler_e4": 7.807,
+        "W_T100": 21,
+        "L_T100": 13,
+        "p_T100": 0.229,
+        "aq2_gap_closed_pct_T100": 38.1
+      }
+    },
+    "d7_r30_10k": {
+      "shots": 10000,
+      "X": {
+        "goog_fc": 146,
+        "zdiff_T100": 134,
+        "zdiff_T120": 130,
+        "zdiff_T130": 131,
+        "aq2": 112,
+        "W_T120": 22,
+        "L_T120": 6,
+        "p_T120": 0.00372
+      },
+      "Z": {
+        "goog_fc": 117,
+        "zdiff_T100": 111,
+        "zdiff_T120": 110,
+        "zdiff_T130": 109,
+        "aq2": 100,
+        "W_T130": 16,
+        "L_T130": 8,
+        "p_T130": 0.152
+      },
+      "total": {
+        "goog_fc": 263,
+        "goog_fc_ler_e4": 9.001,
+        "zdiff_T100": 245,
+        "zdiff_T100_ler_e4": 8.368,
+        "zdiff_T120": 240,
+        "zdiff_T120_ler_e4": 8.193,
+        "zdiff_T130": 240,
+        "aq2": 212,
+        "aq2_ler_e4": 7.216,
+        "W_T120": 37,
+        "L_T120": 14,
+        "p_T120": 0.00177,
+        "W_T130": 39,
+        "L_T130": 16,
+        "p_T130": 0.00267,
+        "aq2_gap_closed_pct": 45.1
+      }
+    },
+    "combined_r30_d5_d7_20k": {
+      "goog_fc": 842,
+      "zdiff_T100": 798,
+      "zdiff_T130": 776,
+      "aq2": 721,
+      "T100_WL": [
+        92,
+        48
+      ],
+      "T100_p": 0.000251,
+      "T130_WL": [
+        124,
+        58
+      ],
+      "T130_p": 1.12e-06,
+      "aq2_gap_closed_pct": 54.5,
+      "lambda_5_to_7_r30": {
+        "goog_fc": 2.274,
+        "zdiff_T130": 2.303,
+        "aq2": 2.475
+      }
+    }
+  },
+  "out_of_sample_negative_controls_r30_10k": {
+    "baseline_goog_fc": 579,
+    "dw_cov_r50_x1.0": {
+      "errors": 593,
+      "delta": 14,
+      "p": 0.0704
+    },
+    "dw_cov_r50_x1.5": {
+      "errors": 599,
+      "delta": 20,
+      "p": 0.0446
+    },
+    "hyper_-0.30": {
+      "errors": 587,
+      "delta": 8,
+      "p": 0.3961
+    },
+    "hyper_-0.50": {
+      "errors": 595,
+      "delta": 16,
+      "p": 0.1486
+    },
+    "time_-0.25": {
+      "errors": 585,
+      "delta": 6,
+      "p": 0.4614
+    },
+    "AUG_C_dt1_same_basis": {
+      "errors": 588,
+      "delta": 9,
+      "p": 0.4394
+    },
+    "dw_cov_plus_hyper_plus_AUG_C": {
+      "errors": 598,
+      "delta": 19,
+      "p": 0.1454
+    }
+  }
+}
