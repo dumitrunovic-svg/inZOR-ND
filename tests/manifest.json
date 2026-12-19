@@ -53,7 +53,7 @@
           "url": "https://github.com/dumitrunovic-svg/willow2026-boltzmann-qec"
         },
         {
-          "label": "Preprint PDF (B&W)",
+          "label": "Preprint PDF",
           "url": "tests/willow2026_boltzmann_qec/Willow2026_Boltzmann_FreeEnergy_QEC_Novic_2026.pdf"
         },
         {
@@ -114,7 +114,7 @@
           "url": "https://github.com/dumitrunovic-svg/willow2024-5zone-qec"
         },
         {
-          "label": "Preprint PDF (B&W)",
+          "label": "Preprint PDF",
           "url": "tests/willow2024_5zone_qec/Willow2024_FiveZone_Unsupervised_QEC_Novic_2026.pdf"
         },
         {
