@@ -1,7 +1,77 @@
 {
   "version": "1",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "tests": [
+    {
+      "id": "inzor-opt-coco-bbob",
+      "name": "inZOR-OPT on Official COCO/BBOB, BBOB-Boxed & BBOB-Noisy (2D–40D, 7,020 Runs)",
+      "category": "scientific",
+      "domain": "Black-Box Continuous Optimization",
+      "status": "finished",
+      "published": true,
+      "created_at": "2026-12-20",
+      "updated_at": "2026-12-20",
+      "short_description": "Official 15-instance COCO/BBOB evaluation (budget 10,000·d, single invariant configuration, 7,020 runs): ranks #1 worldwide on bbob across 2D–40D (53.24% mean AOCC vs. 163 complete COCO archive algorithms) and 2D–20D (55.70% vs. 255 algorithms), retains 52.16% on bbob-boxed, and ranks #1 on every dimension 2D–40D on bbob-noisy (38.47% mean AOCC).",
+      "description": "Comprehensive benchmarking of inZOR-OPT under the official Comparing Continuous Optimizers (COCO) protocol (cocoex 2.8.2, cocopp 2.9.5) across three canonical continuous test suites: noiseless bbob (24 functions), box-constrained bbob-boxed (24 functions), and stochastic bbob-noisy (30 functions), spanning dimensions d in {2, 3, 5, 10, 20, 40}, 15 official instances per function, and a fixed budget of 10,000·d evaluations. Executed with a single invariant configuration without per-function, per-dimension, or per-suite tuning and without access to function IDs, instance metadata, or optimal values. All three raw COCO .tgz archives pass cocopp consistency_check() and full cocopp.main() post-processing and are permanently archived on Zenodo (DOI: 10.5281/zenodo.25450289) and submitted to the official COCO Data Archive (numbbo/data-archive#23).",
+      "key_findings": [
+        "bbob 2D–40D overall: #1 worldwide among all 163 complete COCO archive algorithms (53.24% mean AOCC vs. lq-CMA-ES 52.39% and SLSQP+lq-CMA-ES 52.08%)",
+        "bbob 2D–20D overall: #1 worldwide among all 255 COCO archive algorithms (55.70% mean AOCC vs. lq-CMA-ES 55.51% and HCMA 54.63%); 99.65% pairwise win rate (1,432W / 5L across 1,437 comparisons)",
+        "bbob 40D: #1 worldwide on both AOCC (40.96%) and final @10k target reach (73.73%); 100.0% target reach on separable f1–f5 across all dimensions 2D–40D",
+        "bbob-boxed (24f x 15i): 52.16% mean AOCC across 2D–40D (98.0% retention of noiseless AOCC, 40D: 40.33%)",
+        "bbob-noisy (30f x 15i): #1 across all six dimensions 2D–40D vs. official COCO bbob-noisy archive (38.47% mean AOCC, ahead of IPOPsaACM and BIPOP-CMA-ES on every dimension)",
+        "Single-threaded CPU timing on f8 Rosenbrock (Intel Core Ultra 7 255H, OMP/BLAS=1): 14.1 to 92.5 microseconds per evaluation"
+      ],
+      "metrics": {
+        "bbob Mean AOCC (2D–40D)": "53.24% (#1 / 163 worldwide)",
+        "bbob Mean AOCC (2D–20D)": "55.70% (#1 / 255 worldwide)",
+        "bbob 40D AOCC / @10k": "40.96% (#1) / 73.73% (#1)",
+        "bbob-boxed Mean AOCC": "52.16% (2D–40D)",
+        "bbob-noisy Archive Rank": "#1 on all 6 dims (38.47% mean)",
+        "Single-Thread CPU (f8)": "14.1–92.5 us / eval"
+      },
+      "images": [
+        {
+          "url": "tests/inzor_opt_coco/figures/fig1_bbob_ecdf_6dims.png",
+          "caption": "Official COCO bbob ECDF across 2D–40D (24 functions, 15 instances, 51 targets) vs. lq-CMA-ES, SLSQP+lq-CMA-ES, HCMA, BIPOP-saACM-k, BIPOP-aCMA-STEP, and BIPOP-CMA-ES."
+        },
+        {
+          "url": "tests/inzor_opt_coco/figures/fig2_bbob_groups.png",
+          "caption": "Per-function-group AOCC across all five canonical BBOB classes (Separable, Moderate, Ill-conditioned, Multimodal, Weak structure) at 5D, 10D, 20D, and 40D."
+        },
+        {
+          "url": "tests/inzor_opt_coco/figures/fig3_three_suites_ecdf.png",
+          "caption": "Complete dimension-wise ECDF profiles of inZOR-OPT across bbob, bbob-boxed, and bbob-noisy (2D–40D)."
+        },
+        {
+          "url": "tests/inzor_opt_coco/figures/fig4_timing_f08.png",
+          "caption": "Official COCO single-threaded CPU timing on f8 Rosenbrock (Intel Core Ultra 7 255H) vs. Random Search baseline."
+        }
+      ],
+      "links": [
+        {
+          "label": "Zenodo Report & .tgz Datasets (DOI: 10.5281/zenodo.25450289)",
+          "url": "https://doi.org/10.5281/zenodo.25450289",
+          "primary": true
+        },
+        {
+          "label": "COCO Archive Submission (numbbo/data-archive#23)",
+          "url": "https://github.com/numbbo/data-archive/issues/23"
+        },
+        {
+          "label": "GitHub Repo (inZOR-OPT-COCO)",
+          "url": "https://github.com/dumitrunovic-svg/inZOR-OPT-COCO"
+        },
+        {
+          "label": "Technical Report PDF",
+          "url": "tests/inzor_opt_coco/inZOR-OPT_COCO_BBOB_Benchmarking_2026_Novic.pdf"
+        },
+        {
+          "label": "Verified JSON Metrics",
+          "url": "tests/inzor_opt_coco/summary.json"
+        }
+      ],
+      "doi": "10.5281/zenodo.25450289"
+    },
     {
       "id": "willow2026-boltzmann-qec",
       "name": "Google Willow 2026: Spectator-Factorized Boltzmann Free-Energy Decoding vs. AlphaQubit 2 (55,000 Real Shots)",
