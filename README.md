@@ -91,7 +91,7 @@ Dedicated repos: [inZOR7PF](https://github.com/dumitrunovic-svg/inZOR7PF) · [in
 
 | Experiment | Key Result | Report |
 |---|---|---|
-| `inZOR-OPT` on COCO `bbob`, `bbob-boxed`, and `bbob-noisy` (2D–40D, 15 instances, `10,000·d`) | **#1 worldwide** on `bbob` 2D–40D (53.24% mean AOCC vs. 163 complete COCO archive algorithms) & 2D–20D (55.70% vs. 255); 40D #1 AOCC (40.96%) & #1 @10k (73.73%); `bbob-boxed` 52.16%; **#1 on all 6 dims** of `bbob-noisy` (38.47%); 14.1–92.5 μs/eval single-thread CPU (`f8`) | [Zenodo DOI](https://doi.org/10.5281/zenodo.25450289) · [PDF](tests/inzor_opt_coco/inZOR-OPT_COCO_BBOB_Benchmarking_2026_Novic.pdf) · [COCO #23](https://github.com/numbbo/data-archive/issues/23) · [JSON](tests/inzor_opt_coco/summary.json) |
+| `inZOR-OPT` on COCO `bbob`, `bbob-boxed`, and `bbob-noisy` (2D–40D, 15 instances, `10,000·d`) | **#1 worldwide** on `bbob` **every dimension 2D–40D** (`1,442/1,442` wins, 100%) — 56.49% mean AOCC across 2D–40D (`#1/164`) & 59.36% across 2D–20D (`#1/256`), #1 under every budget window; `bbob-boxed` 55.72% (98.6% retention); **#1 on all 6 dims** of `bbob-noisy` (39.33%, `241/241` wins); single-thread CPU (`f8`) 24.3–413.4 μs/eval in 5D–40D (13.9–15.6 ms/eval in 2D–3D) | [Zenodo DOI](https://doi.org/10.5281/zenodo.25632905) · [PDF](tests/inzor_opt_coco/inZOR-OPT_COCO_BBOB_Benchmarking_2026_Novic.pdf) · [COCO #23](https://github.com/numbbo/data-archive/issues/23) · [JSON](tests/inzor_opt_coco/summary.json) |
 
 Dedicated repo: [inZOR-OPT-COCO](https://github.com/dumitrunovic-svg/inZOR-OPT-COCO)
 

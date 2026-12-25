@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-25",
   "tests": [
     {
       "id": "inzor-opt-coco-bbob",
@@ -10,24 +10,24 @@
       "status": "finished",
       "published": true,
       "created_at": "2026-12-20",
-      "updated_at": "2026-12-20",
-      "short_description": "Official 15-instance COCO/BBOB evaluation (budget 10,000·d, single invariant configuration, 7,020 runs): ranks #1 worldwide on bbob across 2D–40D (53.24% mean AOCC vs. 163 complete COCO archive algorithms) and 2D–20D (55.70% vs. 255 algorithms), retains 52.16% on bbob-boxed, and ranks #1 on every dimension 2D–40D on bbob-noisy (38.47% mean AOCC).",
-      "description": "Comprehensive benchmarking of inZOR-OPT under the official Comparing Continuous Optimizers (COCO) protocol (cocoex 2.8.2, cocopp 2.9.5) across three canonical continuous test suites: noiseless bbob (24 functions), box-constrained bbob-boxed (24 functions), and stochastic bbob-noisy (30 functions), spanning dimensions d in {2, 3, 5, 10, 20, 40}, 15 official instances per function, and a fixed budget of 10,000·d evaluations. Executed with a single invariant configuration without per-function, per-dimension, or per-suite tuning and without access to function IDs, instance metadata, or optimal values. All three raw COCO .tgz archives pass cocopp consistency_check() and full cocopp.main() post-processing and are permanently archived on Zenodo (DOI: 10.5281/zenodo.25450289) and submitted to the official COCO Data Archive (numbbo/data-archive#23).",
+      "updated_at": "2026-12-25",
+      "short_description": "Official 15-instance COCO/BBOB evaluation (budget 10,000·d, single unified configuration, 7,020 runs): ranks #1 worldwide on every single dimension 2D–40D of bbob (56.49% mean AOCC across 2D–40D vs. 164 complete COCO archive algorithms; 59.36% across 2D–20D vs. 256; 1,442/1,442 pairwise wins, 100%), retains 55.72% on bbob-boxed (98.6%), and ranks #1 on every dimension 2D–40D on bbob-noisy (39.33% mean AOCC, 241/241 wins).",
+      "description": "Comprehensive benchmarking of inZOR-OPT under the official Comparing Continuous Optimizers (COCO) protocol (cocoex 2.8.2, cocopp 2.9.5) across three canonical continuous test suites: noiseless bbob (24 functions), box-constrained bbob-boxed (24 functions), and stochastic bbob-noisy (30 functions), spanning dimensions d in {2, 3, 5, 10, 20, 40}, 15 official instances per function, and a fixed budget of 10,000·d evaluations. Executed with a single unified configuration across all functions and suites (with dimension-dependent internal operator scheduling based solely on d), without per-function or per-suite tuning and without access to function IDs, instance metadata, or optimal values. All three raw COCO .tgz archives pass cocopp consistency_check() and full cocopp.main() post-processing and are permanently archived on Zenodo (v3.0 DOI: 10.5281/zenodo.25632905, Concept DOI: 10.5281/zenodo.25450288), served as a live cocopp remote archive, and submitted to the official COCO Data Archive (numbbo/data-archive#23).",
       "key_findings": [
-        "bbob 2D–40D overall: #1 worldwide among all 163 complete COCO archive algorithms (53.24% mean AOCC vs. lq-CMA-ES 52.39% and SLSQP+lq-CMA-ES 52.08%)",
-        "bbob 2D–20D overall: #1 worldwide among all 255 COCO archive algorithms (55.70% mean AOCC vs. lq-CMA-ES 55.51% and HCMA 54.63%); 99.65% pairwise win rate (1,432W / 5L across 1,437 comparisons)",
-        "bbob 40D: #1 worldwide on both AOCC (40.96%) and final @10k target reach (73.73%); 100.0% target reach on separable f1–f5 across all dimensions 2D–40D",
-        "bbob-boxed (24f x 15i): 52.16% mean AOCC across 2D–40D (98.0% retention of noiseless AOCC, 40D: 40.33%)",
-        "bbob-noisy (30f x 15i): #1 across all six dimensions 2D–40D vs. official COCO bbob-noisy archive (38.47% mean AOCC, ahead of IPOPsaACM and BIPOP-CMA-ES on every dimension)",
-        "Single-threaded CPU timing on f8 Rosenbrock (Intel Core Ultra 7 255H, OMP/BLAS=1): 14.1 to 92.5 microseconds per evaluation"
+        "bbob 2D–40D overall: #1 worldwide among all 164 complete COCO archive algorithms (56.49% mean AOCC vs. lq-CMA-ES 52.97% and SLSQP+lq-CMA-ES 52.67%)",
+        "bbob 2D–20D overall: #1 worldwide among all 256 complete COCO archive algorithms (59.36% mean AOCC vs. lq-CMA-ES 56.10% and HCMA 55.22%)",
+        "bbob per-dimension & budget-window sweep: #1 on every single dimension (2D 70.70%, 3D 64.38%, 5D 59.24%, 10D 53.64%, 20D 48.84%, 40D 42.12%; 1,442/1,442 pairwise wins, 100.0%) and #1 under every evaluated log-budget window",
+        "bbob-boxed (24f x 15i): 55.72% mean AOCC across 2D–40D (98.6% retention of noiseless AOCC, 40D: 41.37%)",
+        "bbob-noisy (30f x 15i): #1 across all six dimensions 2D–40D vs. official COCO bbob-noisy archive (39.33% mean AOCC across 2D–40D, 42.79% across 2D–20D; 241/241 pairwise wins, 100.0%)",
+        "Single-threaded CPU timing on f8 Rosenbrock (Intel Core Ultra 7 255H, OMP/BLAS=1): 24.3 to 413.4 us/eval in 5D–40D (13.9–15.6 ms/eval in 2D–3D with active low-dimensional local surrogate modeling)"
       ],
       "metrics": {
-        "bbob Mean AOCC (2D–40D)": "53.24% (#1 / 163 worldwide)",
-        "bbob Mean AOCC (2D–20D)": "55.70% (#1 / 255 worldwide)",
-        "bbob 40D AOCC / @10k": "40.96% (#1) / 73.73% (#1)",
-        "bbob-boxed Mean AOCC": "52.16% (2D–40D)",
-        "bbob-noisy Archive Rank": "#1 on all 6 dims (38.47% mean)",
-        "Single-Thread CPU (f8)": "14.1–92.5 us / eval"
+        "bbob Mean AOCC (2D–40D)": "56.49% (#1 / 164 worldwide)",
+        "bbob Mean AOCC (2D–20D)": "59.36% (#1 / 256 worldwide)",
+        "bbob Pairwise Wins": "1,442 / 1,442 (100%, #1 all dims)",
+        "bbob-boxed Mean AOCC": "55.72% (98.6% retention)",
+        "bbob-noisy Archive Rank": "#1 on all 6 dims (39.33% mean)",
+        "Single-Thread CPU (f8)": "24.3–413.4 us/eval (5D–40D)"
       },
       "images": [
         {
@@ -36,7 +36,7 @@
         },
         {
           "url": "tests/inzor_opt_coco/figures/fig2_bbob_groups.png",
-          "caption": "Per-function-group AOCC across all five canonical BBOB classes (Separable, Moderate, Ill-conditioned, Multimodal, Weak structure) at 5D, 10D, 20D, and 40D."
+          "caption": "Per-function-group AOCC across all five canonical BBOB classes (Separable, Moderate, Ill-conditioned, Multimodal, Weak structure) across all six dimensions (2D–40D)."
         },
         {
           "url": "tests/inzor_opt_coco/figures/fig3_three_suites_ecdf.png",
@@ -49,8 +49,8 @@
       ],
       "links": [
         {
-          "label": "Zenodo Report & .tgz Datasets (DOI: 10.5281/zenodo.25450289)",
-          "url": "https://doi.org/10.5281/zenodo.25450289",
+          "label": "Zenodo Report & .tgz Datasets (v3.0 DOI: 10.5281/zenodo.25632905)",
+          "url": "https://doi.org/10.5281/zenodo.25632905",
           "primary": true
         },
         {
@@ -70,7 +70,7 @@
           "url": "tests/inzor_opt_coco/summary.json"
         }
       ],
-      "doi": "10.5281/zenodo.25450289"
+      "doi": "10.5281/zenodo.25632905"
     },
     {
       "id": "willow2026-boltzmann-qec",
