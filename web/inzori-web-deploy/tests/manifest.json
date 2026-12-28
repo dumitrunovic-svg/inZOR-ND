@@ -1,7 +1,73 @@
 {
   "version": "1",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-28",
   "tests": [
+    {
+      "id": "inzor-mwis-48-graphs",
+      "name": "inZOR-MWIS on Large-Scale Maximum-Weight Independent Set Benchmarks (48 Graphs, 7 Domains)",
+      "category": "scientific",
+      "domain": "Combinatorial Optimization (MWIS)",
+      "status": "finished",
+      "published": true,
+      "created_at": "2026-12-28",
+      "updated_at": "2026-12-28",
+      "short_description": "Single-threaded evaluation of inZOR-MWIS across 48 public MWIS graphs (38 Amazon Vehicle Routing instances up to 383M edges, 6 real-world graphs from 5 domains at 360 s, and 4 held-out graphs at 60 s) against CHILS (-s 1, -s 10), EpicCO, and MMWIS (KaMIS): higher mean weight on 32/38 Amazon VR instances vs. CHILS (19/19 large, +0.193%) and 28/38 vs. EpicCO (19/19 large, +0.171%), 0 losses across all 10 non-Amazon graphs against all four baselines, and 2.0x–9.5x lower peak RSS. All 153 .sol certificates independently verified on 64-bit arithmetic.",
+      "description": "Controlled single-core empirical evaluation of inZOR-MWIS (one pinned P-core, OMP_NUM_THREADS=1, cold start, identical 360 s or 60 s wall-clock budgets, independent 64-bit streaming verification of every .sol file) across 48 public Maximum-Weight Independent Set graphs: all 38 Amazon Vehicle Routing conflict graphs (up to 383 million edges), six sparse real-world graphs from SuiteSparse/DIMACS10 and SNAP (3D FEM meshes, U.S. census adjacency, web graph, road network, internet AS topology; up to 1.70 million vertices), and four strictly held-out non-Amazon graphs (including a social network and 1.97M-vertex roadNet-CA). inZOR-MWIS pairs a guarded exact reduction front-end (dense skip, 15% yield and anti-fill-in guards) with a memory-compact population local search core. Complete report, raw .jsonl logs, standalone 64-bit verifier (verify_mwis.cpp), and 153 verified .sol solution certificates are archived on Zenodo (DOI: 10.5281/zenodo.25726240, Concept DOI: 10.5281/zenodo.25726239).",
+      "key_findings": [
+        "Amazon VR (38 instances, 360 s, 3 seeds): higher mean weight than CHILS -s 1 on 32/38 (3T, 3L; +0.1264%, Wilcoxon p = 5e-6), local EpicCO on 28/38 (4T, 6L; +0.1063%, p = 5e-6), and published EpicCO reference values on 28/38 (5T, 5L; +0.1118%, p = 5e-6)",
+        "Amazon VR large-scale (19 instances, 43.7M–383.1M edges): higher mean weight on all 19 instances vs. CHILS -s 1 (+0.1930%), local EpicCO (+0.1708%), and published EpicCO reference values (+0.1807%; exact p = 3.8e-6), using 1.14x–1.28x less peak RSS than EpicCO",
+        "Amazon VR non-regression guard (3 regimes, 360 s, 3 seeds): MW-D-01 +0.0155% via 22.4% exact kernelization (0.015 s); MR-D-FN -0.0031% (skip_y=1); CR-S-L-4 (383M edges) -0.0251% (skip_d=1, 0.0000 s overhead, 5,569 MB RSS)",
+        "Non-Amazon real-world graphs (6 at 360 s + 4 held-out at 60 s, 3 seeds): 0 losses across all pairwise comparisons against CHILS -s 1 (9W–1T–0L, p < 1e-4), CHILS -s 10 (9W–1T–0L, p < 1e-4), EpicCO (8W–2T–0L, p < 1e-4), and MMWIS (2W–8T–0L, +0.6918%, p = 0.0054, including +6.92% on fe_rotor)",
+        "Peak memory and speed on the 10 non-Amazon graphs: 2.00x–8.23x (median 3.1x) lower peak RSS than MMWIS and 2.83x–9.50x (median 7.0x) lower than CHILS/EpicCO; 0.50–3.60 s time-to-best on all 9 reducible graphs",
+        "Independent mathematical certificates: all 153 .sol files verified for 0 edge conflicts, 0 duplicates, and exact 64-bit integer weights via standalone verify_mwis.cpp"
+      ],
+      "metrics": {
+        "Amazon VR All 38 vs CHILS": "32W–3T–3L (+0.126%, p=5e-6)",
+        "Amazon VR All 38 vs EpicCO": "28W–4T–6L (+0.106%, p=5e-6)",
+        "Amazon VR Large 19 (up to 383M E)": "19W–0T–0L (+0.171% to +0.193%)",
+        "Non-Amazon 10 (6 + 4 held-out)": "0 losses vs CHILS, EpicCO, MMWIS",
+        "Peak RSS vs MMWIS / CHILS": "2.0x–8.2x / 2.8x–9.5x lower",
+        "Verified Certificates": "153 .sol files (0 conflicts)"
+      },
+      "images": [
+        {
+          "url": "tests/inzor_mwis/figures/fig1_amazon38_delta.png",
+          "caption": "Per-instance relative mean weight difference (%) of inZOR-MWIS relative to CHILS (-s 1) and locally executed EpicCO across all 38 Amazon Vehicle Routing conflict graphs (360 s, 3 seeds)."
+        },
+        {
+          "url": "tests/inzor_mwis/figures/fig2_non_amazon_cross_regime.png",
+          "caption": "Relative mean weight difference (%) of inZOR-MWIS across all 10 non-Amazon real-world graphs (6 at 360 s, 4 held-out at 60 s) against CHILS (-s 1), EpicCO, and MMWIS (KaMIS)."
+        },
+        {
+          "url": "tests/inzor_mwis/figures/fig3_memory_and_speed.png",
+          "caption": "Peak RSS memory (MB, log scale) across all 10 non-Amazon graphs (left) and time-to-best breakdown on the 9 reducible graphs (right)."
+        },
+        {
+          "url": "tests/inzor_mwis/figures/fig4_ablation_progression.png",
+          "caption": "Two-stage component ablation: search-core progression on Amazon VR (left) and guarded exact kernelizer progression on non-Amazon and Amazon guard graphs (right)."
+        }
+      ],
+      "links": [
+        {
+          "label": "Zenodo Report & 153 Verified .sol Certificates (DOI: 10.5281/zenodo.25726240)",
+          "url": "https://doi.org/10.5281/zenodo.25726240",
+          "primary": true
+        },
+        {
+          "label": "GitHub Repo (inZOR-MWIS-Benchmark)",
+          "url": "https://github.com/dumitrunovic-svg/inZOR-MWIS-Benchmark"
+        },
+        {
+          "label": "Technical Report PDF",
+          "url": "tests/inzor_mwis/inZOR-MWIS_Benchmarking_2026_Novic.pdf"
+        },
+        {
+          "label": "Verified JSON Metrics",
+          "url": "tests/inzor_mwis/summary.json"
+        }
+      ],
+      "doi": "10.5281/zenodo.25726240"
+    },
     {
       "id": "inzor-opt-coco-bbob",
       "name": "inZOR-OPT on Official COCO/BBOB, BBOB-Boxed & BBOB-Noisy (2D–40D, 7,020 Runs)",
