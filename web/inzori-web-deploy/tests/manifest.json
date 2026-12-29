@@ -54,7 +54,7 @@
           "primary": true
         },
         {
-          "label": "Interactive 6-Min Single-Core Trace on CR-S-L-4 (vs. Heidelberg BS)",
+          "label": "Interactive 4-Way 6-Min Trace & Memory on CR-S-L-4 (vs. EpicCO, CHILS, Heidelberg BS)",
           "url": "tests/inzor_mwis/cr_s_l_4_6min_race.html"
         },
         {
