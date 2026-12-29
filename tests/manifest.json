@@ -54,6 +54,10 @@
           "primary": true
         },
         {
+          "label": "Interactive 6-Min Single-Core Trace on CR-S-L-4 (vs. Heidelberg BS)",
+          "url": "tests/inzor_mwis/cr_s_l_4_6min_race.html"
+        },
+        {
           "label": "GitHub Repo (inZOR-MWIS-Benchmark)",
           "url": "https://github.com/dumitrunovic-svg/inZOR-MWIS-Benchmark"
         },

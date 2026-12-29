@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inZOR-MWIS vs. Heidelberg (Bregman-Sinkhorn): 6-Minute Single-Core Trace on CR-S-L-4</title>
+<style>
+:root{color-scheme:dark;--bg:#10151c;--card:#151c26;--ink:#f3f5f7;--sub:#a9b4c0;--line:#2b3541;--off:#35404d;--a:#35c9b4;--b:#f59a4c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 20px 40px}
+nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;margin-bottom:14px}
+nav a{color:var(--a);text-decoration:none}nav a:hover{text-decoration:underline}
+nav span{color:var(--sub)}
+h1{font-size:28px;line-height:1.22;margin:0 0 6px}
+h2{font-size:19px;margin:0}p{margin:0}
+.sub{color:var(--sub);font-size:14.5px}
+#say{font-size:18.5px;min-height:54px;margin:14px 0 6px;color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+button{font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer;min-width:104px}
+button.ghost{background:transparent;color:var(--sub);border:1px solid var(--line);min-width:auto;padding:6px 10px;font-size:13.5px;font-weight:500}
+button.ghost:hover,button.ghost.on{color:var(--ink);border-color:var(--a)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+input{flex:1;min-width:140px;accent-color:var(--a)}
+#clock{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;min-width:64px}
+.jumps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.two section{text-align:center;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px 16px}
+canvas{display:block;width:100%;max-width:280px;margin:6px auto}
+.st{color:var(--sub);font-size:14.5px;min-height:42px}
+.num{font-size:clamp(22px,5vw,38px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.a{color:var(--a)}.b{color:var(--b)}
+.chart-wrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 6px;margin-top:16px}
+svg{display:block;width:100%}svg text{fill:var(--sub);font-size:14.5px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:18px 0 18px}
+.cmp>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cmp h3{font-size:15px;margin:0 0 10px;color:var(--ink)}
+.row{display:grid;grid-template-columns:98px 1fr 78px;gap:8px;align-items:center;font-size:14.5px;margin:6px 0;font-variant-numeric:tabular-nums}
+.row span:last-child{text-align:right}
+.bar{height:13px;background:#1e2733;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;width:0;transition:width .06s linear}
+.big{font-size:17px;font-weight:700;margin-top:8px;min-height:24px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:14.5px;color:var(--sub)}
+.summary strong{color:var(--ink)}
+.summary ul{margin:6px 0 0 18px;padding:0}.summary li{margin:3px 0}
+.foot{color:var(--sub);font-size:13.5px;line-height:1.55}
+.foot a{color:var(--a);text-decoration:none}.foot a:hover{text-decoration:underline}
+@media(max-width:560px){h1{font-size:22px}.two{gap:12px}.two section{padding:10px 8px}.st{min-height:58px}svg text{font-size:20px}}
+</style></head><body><main>
+<nav>
+  <a href="../../tests.html">← All Benchmarks</a>
+  <span>·</span>
+  <a href="inZOR-MWIS_Benchmarking_2026_Novic.pdf">Technical Report (PDF)</a>
+  <span>·</span>
+  <a href="https://doi.org/10.5281/zenodo.25726240" target="_blank" rel="noopener">Zenodo DOI</a>
+  <span>·</span>
+  <a href="https://github.com/dumitrunovic-svg/inZOR-MWIS-Benchmark" target="_blank" rel="noopener">GitHub Archive</a>
+</nav>
+<h1>Same graph, same time budget: 6-minute single-core trace on <code>CR-S-L-4</code></h1>
+<p class="sub">Amazon Vehicle Routing MWIS conflict graph (881,910 vertices · 344,057,350 unique edges) · 1 pinned CPU core (<code>OMP_NUM_THREADS=1</code>) · Cold start · 360 s</p>
+
+<div class="ctl">
+  <button id="play">Play</button>
+  <span id="clock">0:00</span>
+  <input id="t" type="range" min="0" max="360" step="0.5" value="0" aria-label="Elapsed search time in seconds">
+  <div class="jumps" aria-label="Jump to key moments">
+    <button class="ghost" data-jump="5">0:05</button>
+    <button class="ghost" data-jump="195">3:15</button>
+    <button class="ghost" data-jump="360">6:00</button>
+    <button class="ghost on" data-spd="1">1×</button>
+    <button class="ghost" data-spd="2">2×</button>
+  </div>
+</div>
+<p id="say"></p>
+
+<div class="two">
+  <section><h2 class="a">inZOR-MWIS</h2><canvas id="ca" role="img"></canvas><p class="st" id="sa"></p><p class="num a" id="na"></p></section>
+  <section><h2 class="b">Heidelberg (BS)</h2><canvas id="cb" role="img"></canvas><p class="st" id="sb"></p><p class="num b" id="nb"></p></section>
+</div>
+
+<div class="chart-wrap">
+  <svg id="g" viewBox="0 0 960 325" role="img" aria-label="Verified solution weight over time in millions on CR-S-L-4. Final values at 6 minutes: inZOR-MWIS 5,791,296 vs. Heidelberg Bregman-Sinkhorn 5,688,582. inZOR-MWIS passes Heidelberg's 6-minute mark at 5 seconds."></svg>
+</div>
+
+<div class="cmp">
+  <div>
+    <h3>Remaining gap to LP upper bound</h3>
+    <div class="row"><span>inZOR-MWIS</span><div class="bar"><i id="g1" style="background:var(--a)"></i></div><span id="g1t"></span></div>
+    <div class="row"><span>Heidelberg</span><div class="bar"><i id="g2" style="background:var(--b)"></i></div><span id="g2t"></span></div>
+    <p class="big" id="gd" aria-live="off"></p>
+  </div>
+  <div>
+    <h3>Time to reach 5,688,582</h3>
+    <div class="row"><span>inZOR-MWIS</span><div class="bar"><i id="t1" style="background:var(--a)"></i></div><span id="t1t"></span></div>
+    <div class="row"><span>Heidelberg</span><div class="bar"><i id="t2" style="background:var(--b)"></i></div><span id="t2t"></span></div>
+    <p class="big" id="td"></p>
+  </div>
+  <div>
+    <h3>Peak memory (RSS)</h3>
+    <div class="row"><span>inZOR-MWIS</span><div class="bar"><i style="background:var(--a);width:72.5%"></i></div><span>5,569 MB</span></div>
+    <div class="row"><span>Heidelberg</span><div class="bar"><i style="background:var(--b);width:100%"></i></div><span>7,683 MB</span></div>
+    <p class="big">inZOR-MWIS uses 27.5% less RAM</p>
+  </div>
+</div>
+
+<div class="summary">
+  <strong>Context — Full 5-seed × 360 s controlled comparison on <code>CR-S-L-4</code> (same machine, alternating on the same pinned core):</strong>
+  <ul>
+    <li><strong>inZOR-MWIS</strong> (5 seeds): mean <strong>5,791,184.2</strong>, best <strong>5,794,309</strong>, peak RSS <strong>5,569 MB</strong>.</li>
+    <li><strong>Heidelberg Bregman-Sinkhorn</strong> (<code>vislearn/libmpopt@a0409ec</code>, Release + <code>libqpbo</code>, <code>-b 1000000000 --min-duality-gap 0.1</code>, 5 seeds): mean <strong>5,688,900.2</strong>, best <strong>5,691,343</strong>, peak RSS <strong>7,683 MB</strong>.</li>
+    <li><strong>Difference:</strong> <strong>+1.80%</strong> mean weight (25/25 pairwise wins, exact two-sided rank-permutation <code>p = 0.0079</code>); all solutions independently verified against all 383.4M lines of <code>conflict_graph.txt</code> with 0 conflicts.</li>
+  </ul>
+</div>
+
+<p class="foot">
+  <strong>Notes:</strong> All objective weights, timestamps, and peak RSS figures are directly measured on the same machine (Intel Core Ultra 7 255H, 1 pinned core). The 640-node circular network is illustrative only — the actual graph has 881,910 vertices and 344,057,350 unique edges. For <code>inZOR-MWIS</code>, highlighted nodes reflect the measured fraction of vertices in the active search window; for Heidelberg (BS), they reflect the measured fraction of coordinates remaining active after sparsity pruning. Graph loading (~37–38 s for both solvers on <code>CR-S-L-4</code>) is excluded from the 360 s search budget. The LP bound (5,869,439) is a linear-relaxation upper bound and is not guaranteed to be attainable by an integer solution. This single-graph trace illustrates behavior on the largest Amazon VR conflict graph and is not an aggregate across all 38 instances; see the full 48-graph report on <a href="https://doi.org/10.5281/zenodo.25726240" target="_blank" rel="noopener">Zenodo (DOI: 10.5281/zenodo.25726240)</a>.
+</p>
+</main><script>
+const BS=[[0.4,2383477,20.4],[2.5,2383477,8.3],[4.6,2383477,36.1],[6.7,2383477,39.4],[8.7,2383477,41.2],[10.9,2383477,42.6],[13.1,2383477,44.4],[15.4,2383477,45.9],[17.5,2383477,47.1],[19.6,2383477,48.1],[21.7,2383477,49.0],[23.8,2383477,49.8],[25.8,2383477,50.5],[28.1,2383477,51.2],[30.1,2383477,51.7],[32.2,2383477,52.2],[34.2,2383477,52.8],[36.5,2383477,53.5],[38.8,2383477,54.0],[41.0,2383477,54.6],[43.3,2383477,55.1],[45.4,2383477,55.7],[47.5,2383477,56.2],[49.6,2383477,56.9],[51.7,2383477,57.4],[53.8,2383477,58.0],[55.9,2383477,58.5],[58.1,2383477,58.9],[60.1,2383477,59.4],[62.2,2383477,59.9],[64.2,2383477,60.3],[66.3,2383477,60.7],[68.5,2383477,61.2],[70.7,2383477,61.6],[72.9,2383477,62.1],[75.1,2383477,62.5],[77.3,2383477,62.9],[79.4,2383477,63.3],[81.6,2383477,63.6],[83.7,2383477,64.0],[85.9,2383477,64.3],[88.0,2383477,64.7],[90.2,2383477,65.0],[92.3,2383477,65.3],[94.3,2383477,65.6],[96.3,2383477,65.8],[98.3,2383477,66.1],[100.4,2383477,66.3],[102.4,2383477,66.6],[104.5,2383477,66.8],[106.6,2383477,67.1],[108.6,2383477,67.3],[110.7,2383477,67.6],[112.9,2383477,67.8],[115.1,2383477,68.1],[117.3,2383477,68.3],[119.5,2383477,68.5],[121.7,2383477,68.8],[123.9,2383477,69.0],[126.1,2383477,69.2],[128.3,2383477,69.4],[130.5,2383477,69.6],[132.7,2383477,69.8],[134.8,2383477,70.0],[137.0,2383477,70.2],[139.1,2383477,70.4],[141.2,2383477,70.6],[143.2,2383477,70.8],[145.3,2383477,71.0],[147.3,2383477,71.2],[149.5,2383477,71.4],[151.6,2383477,71.6],[153.7,2383477,71.7],[155.7,2383477,71.9],[157.8,2383477,72.1],[159.8,2383477,72.3],[161.9,2383477,72.4],[164.1,2383477,72.6],[166.3,2383477,72.8],[168.4,2383477,73.0],[170.7,2383477,73.1],[172.9,2383477,73.3],[175.1,2383477,73.5],[177.3,2383477,73.7],[179.5,2383477,73.8],[181.5,2383477,73.9],[183.7,2383477,74.1],[185.9,2383477,74.3],[188.0,2383477,74.4],[190.1,2383477,74.6],[194.8,5502898,74.7],[197.5,5556653,74.7],[200.3,5580294,74.8],[203.0,5598201,74.8],[205.8,5611782,74.8],[208.5,5620578,74.8],[211.2,5626791,74.8],[213.8,5631037,74.8],[216.5,5636986,74.8],[219.2,5640689,74.9],[221.9,5644183,74.9],[224.6,5646972,74.9],[227.3,5649366,74.9],[230.1,5652109,74.9],[232.8,5654603,74.9],[235.4,5657753,74.9],[238.0,5660135,75.0],[240.6,5661020,75.0],[243.2,5661368,75.0],[246.0,5662018,75.0],[248.7,5664047,75.0],[251.4,5666357,75.0],[254.2,5667925,75.0],[256.9,5669446,75.1],[259.5,5670421,75.1],[262.1,5671105,75.1],[264.7,5672304,75.1],[267.4,5672891,75.1],[270.1,5674267,75.1],[272.8,5675000,75.1],[275.5,5676274,75.2],[278.3,5676541,75.2],[281.0,5677055,75.2],[283.7,5677512,75.2],[286.4,5677834,75.2],[289.0,5678203,75.2],[291.8,5678701,75.2],[294.5,5679096,75.3],[297.2,5680299,75.3],[300.0,5680945,75.3],[302.7,5681060,75.3],[305.4,5681520,75.3],[308.2,5681821,75.3],[310.9,5682763,75.3],[313.7,5682937,75.4],[316.5,5683233,75.4],[319.2,5683815,75.4],[322.0,5684336,75.4],[324.8,5685051,75.4],[327.5,5685423,75.4],[330.2,5685884,75.4],[332.9,5686199,75.4],[335.6,5686234,75.5],[338.4,5686776,75.5],[341.1,5687001,75.5],[343.9,5687425,75.5],[346.7,5687456,75.5],[349.4,5687690,75.5],[352.1,5688488,75.5],[354.8,5688582,75.5]],
+W=[{"n":91194,"s":19.2,"e":28.3},{"n":62472,"s":45.3,"e":54.1},{"n":50275,"s":71.0,"e":79.9},{"n":40491,"s":97.1,"e":105.9},{"n":36169,"s":123.2,"e":132.0},{"n":34094,"s":148.9,"e":157.7},{"n":33061,"s":174.7,"e":183.5},{"n":31920,"s":200.3,"e":209.1},{"n":29738,"s":225.9,"e":234.7},{"n":28437,"s":251.6,"e":260.4},{"n":28271,"s":277.3,"e":286.1},{"n":25627,"s":303.5,"e":312.2},{"n":26728,"s":329.0,"e":337.8},{"n":25095,"s":355.0,"e":360.0}],
+V=[[2.4,5673864],[3.3,5680047],[4.1,5686614],[5.0,5691736],[6.4,5697890],[7.3,5701298],[8.3,5703199],[9.2,5706610],[10.2,5709496],[11.1,5712373],[12.0,5714260],[13.4,5716945],[14.4,5718494],[15.4,5719820],[16.3,5720832],[17.2,5722497],[18.2,5723177],[28.3,5735542],[29.2,5736152],[30.2,5736360],[31.1,5736884],[32.1,5737332],[33.0,5737376],[34.4,5738257],[35.4,5738596],[36.3,5738909],[37.3,5739280],[38.2,5739452],[39.2,5739553],[40.1,5740136],[41.0,5740875],[42.4,5741426],[43.4,5742151],[44.3,5742433],[54.1,5751636],[55.1,5751770],[56.5,5751835],[57.4,5751930],[58.4,5752031],[59.3,5752193],[60.2,5752233],[61.2,5752351],[62.1,5752581],[63.1,5752599],[64.0,5752702],[65.4,5752877],[66.4,5752933],[67.3,5752955],[68.3,5752963],[69.2,5753045],[70.1,5753045],[79.9,5757506],[80.4,5757530],[81.4,5757839],[82.3,5757977],[83.2,5758097],[84.1,5758098],[85.0,5758221],[86.4,5758359],[87.4,5758359],[88.3,5758511],[89.2,5758636],[90.1,5758673],[91.1,5758673],[92.5,5758718],[93.4,5758870],[94.3,5758937],[95.2,5758998],[96.2,5759014],[105.9,5764401],[106.4,5764425],[107.3,5764586],[108.3,5764754],[109.2,5764985],[110.1,5764985],[111.1,5765018],[112.0,5765018],[113.4,5765027],[114.3,5765027],[115.3,5765109],[116.2,5765469],[117.1,5765544],[118.1,5765578],[119.4,5765652],[120.4,5765724],[121.3,5765895],[122.2,5765917],[132.0,5771891],[132.4,5771921],[133.3,5772137],[134.2,5772151],[135.1,5772244],[136.1,5772332],[137.4,5772526],[138.4,5772631],[139.3,5772631],[140.2,5772635],[141.1,5772788],[142.0,5772789],[143.4,5772807],[144.3,5772843],[145.2,5772851],[146.1,5772911],[147.0,5773024],[148.4,5774170],[157.7,5777540],[158.1,5777905],[159.4,5777921],[160.3,5777921],[161.2,5778239],[162.2,5778567],[163.1,5778817],[164.4,5778928],[165.3,5778956],[166.2,5779034],[167.1,5779096],[168.4,5779350],[169.3,5779590],[170.2,5779611],[171.1,5779751],[172.4,5779751],[173.3,5779793],[174.2,5779793],[183.5,5782466],[184.4,5782520],[185.2,5782560],[186.1,5782797],[187.0,5782797],[188.4,5782883],[189.3,5782887],[190.2,5783138],[191.1,5783151],[192.4,5783232],[193.3,5783232],[194.2,5783340],[195.1,5783367],[196.4,5783367],[197.3,5783374],[198.1,5783374],[199.0,5783475],[209.1,5786572],[210.4,5786573],[211.3,5786573],[212.1,5786595],[213.0,5786609],[214.3,5786609],[215.2,5786609],[216.0,5786609],[217.3,5786609],[218.2,5786609],[219.0,5786609],[220.3,5786609],[221.2,5786609],[222.1,5786609],[223.3,5786664],[224.2,5786664],[225.1,5786664],[234.7,5787823],[235.1,5787823],[236.4,5787851],[237.3,5787851],[238.1,5787851],[239.4,5787962],[240.3,5787962],[241.2,5787962],[242.0,5787962],[243.3,5787993],[244.2,5787993],[245.1,5787993],[246.4,5788179],[247.3,5788196],[248.1,5788196],[249.4,5788196],[250.3,5788196],[251.2,5788196],[260.4,5788678],[261.3,5788678],[262.1,5788678],[263.4,5788756],[264.2,5788756],[265.0,5788769],[266.3,5788814],[267.2,5788814],[268.0,5788814],[269.3,5788829],[270.2,5788829],[271.4,5788829],[272.3,5788829],[273.1,5788829],[274.4,5788829],[275.2,5788829],[276.0,5788891],[286.1,5789759],[287.3,5789759],[288.1,5789759],[289.4,5789759],[290.3,5789759],[291.1,5789795],[292.4,5789795],[293.2,5789795],[294.0,5789824],[295.4,5789824],[296.2,5789824],[297.0,5789824],[298.3,5789824],[299.1,5789824],[300.1,5789831],[301.3,5789857],[302.2,5789866],[312.2,5790440],[313.0,5790440],[314.3,5790440],[315.1,5790479],[316.4,5790479],[317.2,5790479],[318.1,5790479],[319.3,5790522],[320.1,5790522],[321.4,5790547],[322.2,5790547],[323.1,5790547],[324.4,5790572],[325.3,5790586],[326.1,5790586],[327.3,5790664],[328.2,5790703],[337.8,5790875],[338.2,5790875],[339.0,5790877],[340.3,5790877],[341.1,5790877],[342.3,5790894],[343.1,5790894],[344.4,5790894],[345.2,5790895],[346.1,5790895],[347.4,5790895],[348.2,5790895],[349.1,5790902],[350.4,5790902],[351.2,5790902],[352.4,5791112],[353.2,5791112],[354.2,5791128],[359.9,5791296],[360.0,5791296]],
+END=5791296,HB=5688582,TM=360,LP=5869439;
+const $=i=>document.getElementById(i),fmt=x=>Math.round(x).toLocaleString('en-US'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),pc=(x,d=2)=>x.toFixed(d)+'%';
+const X0=V.find(x=>x[1]>=HB)[0],HS=BS.find(x=>x[1]>3e6)[0];
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const D=640,P=Array.from({length:D},(_,i)=>{const r=Math.sqrt((i+.5)/D)*(.97+.05*rnd()),a=i*2.39996+rnd()*.35;return[r*Math.cos(a),r*Math.sin(a)]});
+const LK=[];P.forEach((p,i)=>{P.map((q,j)=>[j,Math.hypot(p[0]-q[0],p[1]-q[1])]).sort((x,y)=>x[1]-y[1]).slice(1,4).forEach(z=>{if(z[0]>i||rnd()<.3)LK.push([i,z[0]])})});
+const CC=[[-.45,-.35],[.5,-.2],[-.05,.55]];
+const O=P.map((p,i)=>[i,Math.min(...CC.map(c=>Math.hypot(p[0]-c[0],p[1]-c[1])))+rnd()*.05]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+const RK=[];O.forEach((v,k)=>RK[v]=k);
+function net(cv,on,col,spark){const w=cv.clientWidth,dp=devicePixelRatio||1;if(cv.height!==Math.round(w*dp)||cv.width!==cv.height){cv.width=cv.height=Math.round(w*dp);cv.style.height=w+'px'}
+const c=cv.getContext('2d'),m=w/2,s=m*.95;c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,w,w);const lit=i=>RK[i]<on;
+for(const f of[false,true]){c.beginPath();for(const[i,j]of LK)if((lit(i)&&lit(j))===f){c.moveTo(m+P[i][0]*s,m+P[i][1]*s);c.lineTo(m+P[j][0]*s,m+P[j][1]*s)}
+c.strokeStyle=f?col:css('--line');c.globalAlpha=f?.55:1;c.lineWidth=f?1.2:.8;c.stroke()}c.globalAlpha=1;
+P.forEach((p,i)=>{const l=lit(i),k=spark&&((i*7919+spark*104729)%97)<7;c.fillStyle=l||k?col:css('--off');c.beginPath();c.arc(m+p[0]*s,m+p[1]*s,l?3.4:k?3:1.8,0,7);c.fill()})}
+
+const X=t=>76+t/TM*858,Y=v=>276-(v-5.48e6)/(5.9e6-5.48e6)*234;
+const el=(t,a,x)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;$('g').appendChild(e);return e};
+el('text',{x:16,y:20,style:'font-size:13px'},'Weight (millions)');
+[5.5,5.6,5.7,5.8].forEach(v=>{el('line',{x1:76,x2:934,y1:Y(v*1e6),y2:Y(v*1e6),stroke:'var(--line)'});el('text',{x:66,y:Y(v*1e6)+5,'text-anchor':'end'},v.toFixed(1))});
+for(let m=0;m<=6;m++)el('text',{x:X(m*60),y:308,'text-anchor':'middle'},m?m+' min':'0');
+el('line',{x1:76,x2:934,y1:Y(LP),y2:Y(LP),stroke:'var(--sub)','stroke-dasharray':'6 5'});
+el('text',{x:934,y:Y(LP)-8,'text-anchor':'end'},'LP upper bound: 5.869M');
+
+const mk=(x,c)=>el('line',{x1:x,x2:x,y1:Y(LP)+4,y2:276,stroke:c,'stroke-width':1.8,'stroke-dasharray':'4 5'});
+const m1=[mk(X(X0),'var(--a)'),...['At 0:05, inZOR-MWIS passes','Heidelberg\u2019s 6-min final weight'].map((t,i)=>el('text',{x:X(X0)+10,y:Y(5.60e6)+16+i*19,style:'fill:var(--a);font-weight:600;font-size:14px'},t))];
+const hl=el('line',{x1:X(X0),x2:934,y1:Y(HB),y2:Y(HB),stroke:'var(--b)','stroke-dasharray':'3 6'});
+const m2=[mk(X(HS),'var(--b)'),...['At 3:15, Heidelberg','reaches 0.1% LP gap','and starts primal search'].map((t,i)=>el('text',{x:X(HS)+34,y:224+i*18,style:'fill:var(--b);font-weight:600;font-size:13.5px'},t))];
+
+const pl=c=>el('polyline',{fill:'none',stroke:c,'stroke-width':3.8,'stroke-linejoin':'round','stroke-linecap':'round'}),ci=c=>el('circle',{r:7.5,fill:c});
+const la=pl('var(--a)'),lb=pl('var(--b)'),pa=ci('var(--a)'),pb=ci('var(--b)');
+const show=(e,b)=>e.style.display=b?'':'none',at=(A,t)=>{let r=A[0];for(const x of A)if(x[0]<=t)r=x;return r};
+function trail(l,p,A,T){const q=A.filter(x=>x[1]>=5.48e6&&x[0]<=T);l.setAttribute('points',q.map(x=>X(x[0])+','+Y(x[1])).join(' ')+(q.length?' '+X(T)+','+Y(q[q.length-1][1]):''));show(p,q.length);if(q.length){p.setAttribute('cx',X(T));p.setAttribute('cy',Y(q[q.length-1][1]))}}
+
+let T=0,run=false,prev=0,spd=1;
+const put=(i,s)=>{if($(i).textContent!==s)$(i).textContent=s},wid=(i,x)=>$(i).style.width=x+'%';
+function draw(){
+  const done=T>=TM,b=at(BS,T),late=b[1]>3e6,has=T>=V[0][0],a=at(V,T);
+  put('clock',Math.floor(T/60)+':'+String(Math.floor(T%60)).padStart(2,'0'));$('t').value=T;
+  let w=null,act=false;for(const x of W)if(T>=x.s){w=x;act=T<x.e}
+  const n=w&&(done||act)?w.n:0;
+  net($('ca'),n?Math.max(8,Math.round(D*n/881910)):0,css('--a'),n?0:1+Math.floor(T/3));
+  net($('cb'),Math.round(D*(1-b[2]/100)),css('--b'),0);
+  put('sa',done?'Finished (360 s)':act?'Focusing on '+fmt(w.n)+' active vertices':'Searching across the full graph');
+  put('sb',done?'Finished (360 s)':late?'Improving integer solution (greedy + QPBO fusion)':'Dual phase (tightening LP relaxation to 0.1% gap)');
+  put('na',has?fmt(a[1]):'…');put('nb',fmt(b[1]));
+  $('ca').setAttribute('aria-label',n?'Active search window: '+fmt(n)+' vertices':'inZOR-MWIS searching full graph');
+  $('cb').setAttribute('aria-label','Heidelberg active coordinates: '+Math.round(100-b[2])+'%');
+  put('say',
+    done?'At 6:00: inZOR-MWIS reaches '+fmt(END)+' vs. '+fmt(HB)+' for Heidelberg (+'+fmt(END-HB)+', +'+pc((END/HB-1)*100,2)+').'
+    :T>=HS+10?'Heidelberg is now refining its integer solution, while inZOR-MWIS remains ahead.'
+    :late?'At 3:15, Heidelberg crosses the 0.1% relaxed LP gap and produces its first strong integer solution.'
+    :T>=X0?'At 0:05, inZOR-MWIS has already passed the weight Heidelberg reaches at the end of 6 minutes.'
+    :'Both solvers start cold on the same 881,910-vertex, 344M-edge conflict graph.');
+
+  m1.forEach(e=>show(e,T>=X0));show(hl,T>=X0);m2.forEach(e=>show(e,T>=HS));
+  trail(la,pa,V,T);trail(lb,pb,BS,T);
+
+  const ga=has?(1-a[1]/LP)*100:100,gb=(1-b[1]/LP)*100,sc=x=>Math.min(100,x/7*100);
+  wid('g1',sc(ga));wid('g2',sc(gb));put('g1t',has?pc(ga,2):'…');put('g2t',pc(gb,2));
+  put('gd',done?'inZOR-MWIS is '+(gb/ga).toFixed(1)+'× closer to the LP bound':'');
+
+  const x=Math.min(T,X0);wid('t1',x/TM*100);put('t1t',T>=X0?X0.toFixed(0)+' s':'…');
+  wid('t2',Math.min(T,355)/TM*100);put('t2t',T>=354.8?'355 s':'…');
+  put('td',T>=354.8?'inZOR-MWIS reached that level ~'+Math.floor(354.8/X0)+'× faster':'');
+}
+function tick(n){if(!run)return;T=Math.min(TM,T+Math.max(0,n-prev)/1000*9*spd);prev=n;if(T>=TM)stop();draw();if(run)requestAnimationFrame(tick)}
+function stop(){run=false;put('play',T>=TM?'Replay':'Play')}
+function start(){if(T>=TM)T=0;run=true;put('play','Pause');prev=performance.now();requestAnimationFrame(tick)}
+$('play').onclick=()=>run?stop():start();
+$('t').oninput=()=>{T=+$('t').value;stop();draw()};
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{T=+b.dataset.jump;stop();draw()});
+document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{spd=+b.dataset.spd;document.querySelectorAll('[data-spd]').forEach(x=>x.classList.toggle('on',x===b))});
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();run?stop():start()}});
+addEventListener('resize',draw);
+const h=location.hash.match(/t=(\d+)/);if(h)T=+h[1];draw();stop();
+if(!h&&!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+</script></body></html>
