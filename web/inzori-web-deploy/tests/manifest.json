@@ -46,6 +46,14 @@
           "url": "tests/inzor_mwis/edit_codes_e4_n3_10_race.html"
         },
         {
+          "label": "GitHub Repo (inZOR-NwinsPack-EditCodes)",
+          "url": "https://github.com/dumitrunovic-svg/inZOR-NwinsPack-EditCodes"
+        },
+        {
+          "label": "Paper PDF",
+          "url": "tests/inzor_mwis/edit_codes_e4_d3_2026_Novic.pdf"
+        },
+        {
           "label": "Table of Edit-Metric Code Bounds (Yeung)",
           "url": "https://abrahamyeung.com/edit-codes"
         }
