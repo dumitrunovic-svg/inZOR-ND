@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>inZOR-NwinsPack on Quaternary Edit-Distance Codes E₄(n, 3) (n = 3..10): Records, Runtime &amp; Peak RAM</title>
+<style>
+:root{color-scheme:dark;--bg:#10151c;--card:#151c26;--ink:#f3f5f7;--sub:#a9b4c0;--line:#2b3541;--track:#1e2733;--a:#35c9b4;--e:#5aa9ff;--c:#b88cff;--b:#f59a4c;--m:#e06c9f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 20px 44px}
+nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px;margin-bottom:14px}
+nav a{color:var(--a);text-decoration:none}nav a:hover{text-decoration:underline}
+nav span{color:var(--sub)}
+h1{font-size:27px;line-height:1.22;margin:0 0 6px}
+h2{font-size:19px;margin:0 0 6px}
+h3{font-size:15px;margin:0 0 8px}
+p{margin:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+.sub{color:var(--sub);font-size:14.5px}
+#say{font-size:17.5px;min-height:48px;margin:12px 0 8px;color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+button{font:inherit;font-size:14.5px;font-weight:600;padding:8px 14px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer;min-width:98px}
+button.ghost{background:transparent;color:var(--sub);border:1px solid var(--line);min-width:auto;padding:5px 10px;font-size:13px;font-weight:500}
+button.ghost:hover,button.ghost.on{color:var(--ink);border-color:var(--a);background:rgba(53,201,180,.08)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+input{flex:1;min-width:130px;accent-color:var(--a)}
+#clock{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;min-width:68px}
+.jumps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 16px}
+.sc{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+.sc.ca{border-top-color:var(--a)}.sc.ce{border-top-color:var(--e)}.sc.cc{border-top-color:var(--c)}.sc.cb{border-top-color:var(--b)}
+.sc .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:14px;font-weight:700}
+.sc .val{font-size:clamp(20px,2.8vw,27px);font-weight:700;line-height:1.2;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.sc .meta{font-size:12.5px;color:var(--sub);min-height:36px;line-height:1.35;font-variant-numeric:tabular-nums}
+.ta{color:var(--a)}.te{color:var(--e)}.tc{color:var(--c)}.tb{color:var(--b)}.tm{color:var(--m)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 12px;margin-top:16px}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.sw{display:flex;gap:6px}
+svg{display:block;width:100%}
+svg text{fill:var(--sub);font-size:13px}
+
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:16px 0}
+.cmp>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.row{display:grid;grid-template-columns:96px 1fr 118px;gap:8px;align-items:center;font-size:13.5px;margin:7px 0;font-variant-numeric:tabular-nums}
+.row.wide{grid-template-columns:108px 1fr 142px}
+.row span:last-child{text-align:right}
+.bar{height:12px;background:var(--track);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;width:0;transition:width .08s linear}
+.big{font-size:15px;font-weight:700;margin-top:10px;min-height:22px;color:var(--ink)}
+
+.mem-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.mem-box{background:#111720;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mem-box h3{font-size:14.5px;margin:0 0 4px}
+.mem-note{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.45}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(8),td:nth-child(8){text-align:left}
+th{color:var(--sub);font-weight:600;font-size:12px}
+tr.hi td{background:rgba(53,201,180,.07);font-weight:600}
+.pill{display:inline-block;padding:1px 6px;border-radius:5px;font-size:11.5px;font-weight:600;background:rgba(53,201,180,.14);color:var(--a)}
+.pill.eq{background:rgba(169,180,192,.14);color:var(--sub)}
+.tbl-wrap{overflow-x:auto}
+.foot{color:var(--sub);font-size:13px;line-height:1.58;margin-top:16px}
+.foot a{color:var(--a);text-decoration:none}.foot a:hover{text-decoration:underline}
+
+@media(max-width:860px){.cards4{grid-template-columns:1fr 1fr}.mem-grid{grid-template-columns:1fr}}
+@media(max-width:540px){h1{font-size:21px}.cards4{grid-template-columns:1fr 1fr;gap:8px}.sc{padding:9px 10px}svg text{font-size:15px}}
+</style></head><body><main>
+<nav>
+  <a href="../../tests.html">← All Benchmarks</a>
+  <span>·</span>
+  <a href="cr_s_l_4_6min_race.html">CR-S-L-4 6-Min Race</a>
+  <span>·</span>
+  <a href="https://abrahamyeung.com/edit-codes" target="_blank" rel="noopener">Live Leaderboard (Yeung)</a>
+  <span>·</span>
+  <a href="https://doi.org/10.5281/zenodo.25726240" target="_blank" rel="noopener">inZOR-MWIS Zenodo DOI</a>
+</nav>
+
+<h1><code>inZOR-NwinsPack</code> on Quaternary Edit-Distance Codes <code>E₄(n, 3)</code> (<code>n = 3..10</code>)</h1>
+<p class="sub">Four new constructive world records (<code>n = 7, 8, 9, 10</code>) · Exact optima reproduced on <code>n = 3..5</code> &amp; record matched on <code>n = 6</code> · 1 pinned CPU core · Cold start · Peak RSS down to <strong>710 MB</strong> at <code>n = 10</code> (1,048,576 words)</p>
+
+<div class="ctl">
+  <button id="play">Play</button>
+  <span id="clock">0:00</span>
+  <input id="t" type="range" min="0" max="600" step="1" value="0" aria-label="Elapsed single-core search time on n=10 in seconds">
+  <div class="jumps" aria-label="Jump to key moments and playback speed">
+    <button class="ghost" data-jump="60">1:00</button>
+    <button class="ghost" data-jump="120">2:00</button>
+    <button class="ghost" data-jump="180">3:00</button>
+    <button class="ghost" data-jump="365">6:05</button>
+    <button class="ghost" data-jump="550">9:10</button>
+    <button class="ghost" data-jump="600">10:00</button>
+    <button class="ghost on" data-spd="1">1×</button>
+    <button class="ghost" data-spd="2">2×</button>
+  </div>
+</div>
+<p id="say"></p>
+
+<div class="cards4">
+  <div class="sc ca">
+    <div class="lbl"><span class="ta">n10_C3xC2</span><span id="ga" class="sub">709.9 MB</span></div>
+    <div class="val ta" id="na">…</div>
+    <div class="meta" id="sa"></div>
+  </div>
+  <div class="sc ce">
+    <div class="lbl"><span class="te">n10_C4diag</span><span id="ge" class="sub">1,216.7 MB</span></div>
+    <div class="val te" id="ne">…</div>
+    <div class="meta" id="se"></div>
+  </div>
+  <div class="sc cc">
+    <div class="lbl"><span class="tc">n10_V4</span><span id="gc" class="sub">1,216.8 MB</span></div>
+    <div class="val tc" id="nc">…</div>
+    <div class="meta" id="sc"></div>
+  </div>
+  <div class="sc cb">
+    <div class="lbl"><span class="tb">Prior Record</span><span class="sub">≤ 24 h</span></div>
+    <div class="val tb">12,489</div>
+    <div class="meta">ReduMIS (Weindel &amp; Heckel 2025) · full graph · unpublished list</div>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="phead">
+    <div class="legend" aria-label="Symmetry group legend for n=10">
+      <span><i class="dot" style="background:var(--a)"></i>n10_C3xC2 (168.6k V · 47.6M E · 710 MB)</span>
+      <span><i class="dot" style="background:var(--e)"></i>n10_C4diag (262.1k V · 76.5M E · 1,217 MB)</span>
+      <span><i class="dot" style="background:var(--c)"></i>n10_V4 (262.1k V · 76.5M E · 1,217 MB)</span>
+      <span><i class="dot" style="background:var(--b)"></i>Prior 24 h Record: 12,489</span>
+    </div>
+    <div class="sw" aria-label="Y-axis scale mode">
+      <button class="ghost on" data-view="full">Full view (12,200–12,660)</button>
+      <button class="ghost" data-view="zoom">Zoom above record (12,460–12,645)</button>
+    </div>
+  </div>
+  <svg id="g" viewBox="0 0 980 355" role="img" aria-label="Verified codeword count over 10 minutes on E4(10,3) for three symmetry quotients: n10_C3xC2 reaches 12,625 in 710 MB RAM, n10_C4diag reaches 12,624, and n10_V4 reaches 12,556 — all surpassing the 24-hour 12,489 record in under 3 minutes."></svg>
+</section>
+
+<div class="cmp">
+  <div>
+    <h3>Codeword Gains over Live World Records (<code>n = 7..10</code>)</h3>
+    <div class="row"><span class="ta">E₄(10, 3)</span><div class="bar"><i id="bg_10" style="background:var(--a)"></i></div><span><strong>+136</strong> (12,625)</span></div>
+    <div class="row"><span class="te">E₄(9, 3)</span><div class="bar"><i id="bg_9" style="background:var(--e)"></i></div><span><strong>+26</strong> (3,786)</span></div>
+    <div class="row"><span class="tc">E₄(8, 3)</span><div class="bar"><i id="bg_8" style="background:var(--c)"></i></div><span><strong>+20</strong> (1,168)</span></div>
+    <div class="row"><span class="tb">E₄(7, 3)</span><div class="bar"><i id="bg_7" style="background:var(--b)"></i></div><span><strong>+3</strong> (367)</span></div>
+    <p class="big">4 new records + 3 exact optima (<code>n=3..5</code>) + 1 tie (<code>n=6: 120</code>)</p>
+  </div>
+  <div>
+    <h3>Single-Core Time to Best (<code>t_best</code>) &amp; Speed Advantage</h3>
+    <div class="row wide"><span class="tb">n = 3..6</span><div class="bar"><i id="tm_6" style="background:var(--b)"></i></div><span>0.00 s – 1.00 s</span></div>
+    <div class="row wide"><span class="tc">n = 7 (367)</span><div class="bar"><i id="tm_7" style="background:var(--c)"></i></div><span>16.7 s (7.6 MB)</span></div>
+    <div class="row wide"><span class="te">n = 8 (1,168)</span><div class="bar"><i id="tm_8" style="background:var(--e)"></i></div><span>75.5 s (57.2 MB)</span></div>
+    <div class="row wide"><span class="ta">n = 10 &gt; 12,489</span><div class="bar"><i id="tm_10p" style="background:var(--a)"></i></div><span>&lt; 120 s (&gt;100× faster)</span></div>
+    <p class="big">Passes 24 h ReduMIS mark (12,489) in &lt; 2 min on 1 CPU core</p>
+  </div>
+</div>
+
+<section class="panel" id="memory">
+  <div class="phead">
+    <div>
+      <h2>Peak Memory Footprint (<code>Peak RSS</code>) &amp; Runtime Scaling (<code>n = 3..10</code>)</h2>
+      <p class="sub">Exact kernel peak resident set size (<code>/usr/bin/time -v</code>) and single-core runtime across all 8 lengths + all 6 independent <code>n = 10</code> runs.</p>
+    </div>
+  </div>
+  <div class="mem-grid">
+    <div class="mem-box">
+      <h3>A. Measured Peak RSS across <code>n = 3..10</code></h3>
+      <p class="sub" style="font-size:12.5px;margin-bottom:6px">Every record runs comfortably on a standard laptop (0 swap)</p>
+      <svg id="mem_all" viewBox="0 0 490 250" role="img" aria-label="Measured Peak RSS from 5.7 MB at n=3 to 709.9 MB at n=10 C3xC2 and 1,216.7 MB at n=10 C4diag."></svg>
+      <p class="mem-note"><code>n = 3..7</code> stay under <strong>8 MB RAM</strong>; <code>n = 8</code> uses <strong>57.2 MB</strong>; <code>n = 9</code> reaches 3,784 in <strong>300.6 MB</strong> (and breaks symmetry to 3,786 in <strong>1,057 MB</strong> in 33 s); <code>n = 10</code> (1,048,576 words) sets the <strong>12,625</strong> record in just <strong>709.9 MB</strong>.</p>
+    </div>
+    <div class="mem-box">
+      <h3>B. <code>n = 10</code> Multi-Seed Reproducibility (6/6 Runs &gt; 12,489)</h3>
+      <p class="sub" style="font-size:12.5px;margin-bottom:6px">Every independent cold-start run beats the 24 h record (12,489)</p>
+      <svg id="n10_runs" viewBox="0 0 525 250" role="img" aria-label="All 6 independent runs on n=10 beat 12,489: 12,625, 12,624, 12,616, 12,616, 12,556, and 12,544."></svg>
+      <p class="mem-note">Mean across 3 seeds on <code>n10_C3xC2</code>: <strong>12,595.0</strong> (<strong>+106.0</strong> over 12,489, 710 MB RAM). Mean across 2 seeds on <code>n10_C4diag</code>: <strong>12,620.0</strong> (<strong>+131.0</strong> over 12,489, 1,217 MB RAM).</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Complete Triple-Verified Results Table for <code>E₄(n, 3)</code> (<code>n = 3..10</code>)</h2>
+  <p class="sub">All 8 codeword lists are independently verified by <code>verify_graph_and_sol</code> (0 conflicts), <code>verify_code</code> (<code>BALL1+EXACT_DP</code>), and Yeung's MIT verifier <code>verify_editq.py</code> (<code>valid: True</code>).</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>n</th>
+        <th>4ⁿ Space</th>
+        <th>ReduMIS (≤24h)</th>
+        <th>Live Record</th>
+        <th>inZOR-NwinsPack</th>
+        <th>Delta</th>
+        <th>t_best (1 core)</th>
+        <th>Peak RSS</th>
+        <th>Winning Graph</th>
+        <th>SHA-256 (prefix)</th>
+        <th>Verified</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>3</td><td>64</td><td>—</td><td>4 (exact)</td><td><strong>4</strong></td><td><span class="pill eq">= opt</span></td><td>0.00 s</td><td>5.7 MB</td><td><code>n3_full</code></td><td><code>0eb3f9094808</code></td><td>3/3 ✓</td>
+      </tr>
+      <tr>
+        <td>4</td><td>256</td><td>—</td><td>16 (exact)</td><td><strong>16</strong></td><td><span class="pill eq">= opt</span></td><td>0.02 s</td><td>5.6 MB</td><td><code>n4_full</code></td><td><code>c8418512b1b8</code></td><td>3/3 ✓</td>
+      </tr>
+      <tr>
+        <td>5</td><td>1,024</td><td>—</td><td>44 (exact)</td><td><strong>44</strong></td><td><span class="pill eq">= opt</span></td><td>0.07 s</td><td>6.2 MB</td><td><code>n5_full</code></td><td><code>92460f4da6d9</code></td><td>3/3 ✓</td>
+      </tr>
+      <tr>
+        <td>6</td><td>4,096</td><td>113</td><td>120</td><td><strong>120</strong></td><td><span class="pill eq">= tie</span></td><td>1.00 s</td><td>6.3 MB</td><td><code>n6_C4diag / V4</code></td><td><code>922f49a3f7e1</code></td><td>3/3 ✓</td>
+      </tr>
+      <tr class="hi">
+        <td>7</td><td>16,384</td><td>352</td><td>364</td><td class="ta"><strong>367</strong></td><td><span class="pill">+3</span></td><td>16.7 s</td><td>7.6 MB</td><td><code>n7_C3xC2</code></td><td><code>c82f76f2e7ce</code></td><td>3/3 ✓</td>
+      </tr>
+      <tr class="hi">
+        <td>8</td><td>65,536</td><td>1,130</td><td>1,148</td><td class="ta"><strong>1,168</strong></td><td><span class="pill">+20</span></td><td>75.5 s</td><td>57.2 MB</td><td><code>n8_C4diag</code></td><td><code>8e55e2f07fdb</code></td><td>3/3 ✓</td>
+      </tr>
+      <tr class="hi">
+        <td>9</td><td>262,144</td><td>3,717</td><td>3,760</td><td class="ta"><strong>3,786</strong></td><td><span class="pill">+26</span></td><td>~6 min + 33 s</td><td>301 / 1,057 MB</td><td><code>n9_C4diag → n9_full</code></td><td><code>2d0bda42bc84</code></td><td>3/3 ✓</td>
+      </tr>
+      <tr class="hi">
+        <td>10</td><td>1,048,576</td><td>12,489</td><td>12,489</td><td class="ta"><strong>12,625</strong></td><td><span class="pill">+136</span></td><td><strong>549.9 s</strong></td><td><strong>709.9 MB</strong></td><td><code>n10_C3xC2</code></td><td><code>8e667147686d</code></td><td>3/3 ✓</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<p class="foot">
+  <strong>Methodological notes &amp; credits:</strong> All runs use the single frozen binary <code>inZOR-NwinsPack</code> pinned to one CPU core (cold start on every symmetry quotient; warm-start symmetry breaking from our own verified 3,784 code in <code>n9_full</code> for the +2 step to 3,786). Symmetry orbit reduction follows Kramer &amp; Mesner (1976) as applied to edit-metric codes by Abraham Yeung (<a href="https://abrahamyeung.com/edit-codes" target="_blank" rel="noopener">abrahamyeung.com/edit-codes</a>, <code>arXiv:2609.39081</code>); prior full-graph <code>ReduMIS</code> bounds are from Weindel &amp; Heckel (TU Munich, <code>arXiv:2504.00613</code>, up to 24 h on different hardware). Live leaderboard values were verified on 2026-12-30 (page updated 2026-12-05). <strong>Proprietary software disclosure:</strong> <code>inZOR-NwinsPack</code> is proprietary software and its source code is not included; all 8 sorted codeword lists (<code>n = 3..10</code>), SHA-256 checksums, and verification logs are openly published for independent checking.
+</p>
+</main><script>
+// Exact measured 60-second TRACE checkpoints + exact t_best endpoints on n=10 (Wave 1, seed 70101, 1 pinned core)
+const C3=[[0,11800],[61.1,12463],[120.7,12547],[180.3,12580],[240.4,12607],[301.4,12607],[361.0,12619],[420.4,12619],[482.0,12619],[541.7,12619],[549.9,12625],[600.0,12625]];
+const C4=[[0,11800],[61.1,12376],[120.3,12588],[180.8,12616],[241.4,12616],[300.4,12616],[360.3,12616],[365.0,12624],[420.5,12624],[481.8,12624],[541.1,12624],[600.0,12624]];
+const V4=[[0,11800],[60.2,12276],[122.0,12420],[180.0,12520],[241.1,12540],[277.6,12556],[301.0,12556],[361.2,12556],[421.5,12556],[481.4,12556],[541.3,12556],[600.0,12556]];
+
+const TM=600, REC=12489, END_C3=12625, END_C4=12624, END_V4=12556;
+const X_PASS_C4=120.3, X_PASS_V4=180.0, X_BEST_C4=365.0, X_BEST_C3=549.9;
+
+const $=i=>document.getElementById(i),fmt=x=>Math.round(x).toLocaleString('en-US');
+const at=(A,t)=>{let r=null;for(const x of A)if(x[0]<=t)r=x;return r};
+const put=(i,s)=>{if($(i).textContent!==s)$(i).textContent=s},wid=(i,x)=>$(i).style.width=Math.max(0,Math.min(100,x))+'%';
+function mkSvg(parent,t,a,x){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(x!==undefined)e.textContent=x;parent.appendChild(e);return e}
+
+let view='full',T=0,run=false,prev=0,spd=1;
+const G=$('g');
+let la,le,lc,pa,pe,pcDot,mPass,mC4,mC3,endLbls=[];
+
+function yRange(){return view==='zoom'?[12460,12645]:[12200,12660]}
+const X=t=>76+t/TM*780;
+function Y(v){const [lo,hi]=yRange();return 302-(v-lo)/(hi-lo)*260}
+
+function buildMainChart(){
+  G.innerHTML='';
+  mkSvg(G,'text',{x:14,y:22,style:'font-size:12.5px'},'Codewords (E₄(10,3))');
+  const ticks=view==='zoom'?[12480,12520,12560,12600,12640]:[12250,12350,12450,12550,12650];
+  ticks.forEach(v=>{
+    const y=Y(v);
+    mkSvg(G,'line',{x1:76,x2:856,y1:y,y2:y,stroke:'var(--line)'});
+    mkSvg(G,'text',{x:66,y:y+4,'text-anchor':'end'},fmt(v));
+  });
+  for(let m=0;m<=10;m+=2){
+    const x=X(m*60);
+    mkSvg(G,'line',{x1:x,x2:x,y1:38,y2:302,stroke:'var(--line)','stroke-opacity':'.35'});
+    mkSvg(G,'text',{x,y:332,'text-anchor':'middle'},m?m+' min':'0');
+  }
+  // Prior 24-hour world record line (12,489)
+  mkSvg(G,'line',{x1:76,x2:856,y1:Y(REC),y2:Y(REC),stroke:'var(--b)','stroke-width':2,'stroke-dasharray':'6 5'});
+  mkSvg(G,'text',{x:856,y:Y(REC)-7,'text-anchor':'end',style:'fill:var(--b);font-weight:600;font-size:12.5px'},'Prior 24 h record (ReduMIS): 12,489');
+
+  const vline=(x,col)=>mkSvg(G,'line',{x1:x,x2:x,y1:42,y2:302,stroke:col,'stroke-width':1.5,'stroke-dasharray':'4 5','stroke-opacity':'.85'});
+  mPass=[
+    vline(X(X_PASS_C4),'var(--a)'),
+    mkSvg(G,'text',{x:X(X_PASS_C4)+8,y:76,style:'fill:var(--a);font-weight:600;font-size:12.5px'},'2:00 — C4diag (12,588) & C3xC2 (12,547)'),
+    mkSvg(G,'text',{x:X(X_PASS_C4)+8,y:93,style:'fill:var(--a);font-weight:600;font-size:12.5px'},'both beat the 24 h record (+58 to +99)')
+  ];
+  mC4=[
+    vline(X(X_BEST_C4),'var(--e)'),
+    mkSvg(G,'text',{x:X(X_BEST_C4)-8,y:122,'text-anchor':'end',style:'fill:var(--e);font-weight:600;font-size:12.5px'},'6:05 — C4diag hits 12,624 (+135)')
+  ];
+  mC3=[
+    vline(X(X_BEST_C3),'var(--a)'),
+    mkSvg(G,'text',{x:X(X_BEST_C3)-8,y:56,'text-anchor':'end',style:'fill:var(--a);font-weight:600;font-size:12.5px'},'9:10 — C3xC2 hits 12,625 (+136 · 710 MB)')
+  ];
+
+  const pl=(c,w)=>mkSvg(G,'polyline',{fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'});
+  const ci=(c,r)=>mkSvg(G,'circle',{r,fill:c});
+  lc=pl('var(--c)',2.8); le=pl('var(--e)',3.2); la=pl('var(--a)',3.8);
+  pcDot=ci('var(--c)',5.5); pe=ci('var(--e)',6); pa=ci('var(--a)',7);
+
+  endLbls=[
+    mkSvg(G,'text',{x:866,y:Y(END_C3)-2,style:'fill:var(--a);font-weight:700;font-size:13px'},'12,625 (C3xC2)'),
+    mkSvg(G,'text',{x:866,y:Y(END_C4)+14,style:'fill:var(--e);font-weight:600;font-size:12.5px'},'12,624 (C4diag)'),
+    mkSvg(G,'text',{x:866,y:Y(END_V4)+4,style:'fill:var(--c);font-weight:600;font-size:12.5px'},'12,556 (V4)')
+  ];
+}
+
+function show(e,b){e.style.display=b?'':'none'}
+function trail(l,p,A,T){
+  const [lo]=yRange();
+  const q=A.filter(x=>x[1]>=lo&&x[0]<=T);
+  if(!q.length){l.setAttribute('points','');show(p,false);return}
+  const pts=q.map(x=>X(x[0]).toFixed(1)+','+Y(x[1]).toFixed(1));
+  const lastY=Y(q[q.length-1][1]).toFixed(1);
+  pts.push(X(T).toFixed(1)+','+lastY);
+  l.setAttribute('points',pts.join(' '));
+  show(p,true);
+  p.setAttribute('cx',X(T).toFixed(1));
+  p.setAttribute('cy',lastY);
+}
+
+function draw(){
+  const done=T>=TM;
+  put('clock',Math.floor(T/60)+':'+String(Math.floor(T%60)).padStart(2,'0'));
+  $('t').value=T;
+
+  const a=at(C3,T),e=at(C4,T),c=at(V4,T);
+  const wa=a&&T>=60?a[1]:null, we=e&&T>=60?e[1]:null, wc=c&&T>=60?c[1]:null;
+
+  put('na',wa?fmt(wa):'…');
+  put('ne',we?fmt(we):'…');
+  put('nc',wc?fmt(wc):'…');
+
+  const dTxt=(w,rss,tb)=>{
+    if(!w)return 'Initializing cold search ('+rss+')…';
+    const d=w-REC;
+    const s=(d>=0?'+':'−')+fmt(Math.abs(d))+' vs. 12,489';
+    return done?s+' · t_best '+tb:s+' · '+rss;
+  };
+  put('sa',dTxt(wa,'710 MB','549.9 s'));
+  put('se',dTxt(we,'1,217 MB','365.0 s'));
+  put('sc',dTxt(wc,'1,217 MB','277.6 s'));
+
+  put('say',
+    done?'At 10:00: All three symmetry groups crush the 24-hour 12,489 record — n10_C3xC2 leads at 12,625 (+136) using only 709.9 MB Peak RAM, followed by n10_C4diag at 12,624 (+135) and n10_V4 at 12,556 (+67).'
+    :T>=X_BEST_C3?'At 9:10, n10_C3xC2 climbs to 12,625 (+136 over the 24 h record) in just 709.9 MB RAM.'
+    :T>=X_BEST_C4?'At 6:05, n10_C4diag hits 12,624 (+135 over the 24 h record); n10_C3xC2 is right behind at 12,619.'
+    :T>=X_PASS_V4?'At 3:00, all three groups are above the 24 h record (C4diag 12,616 · C3xC2 12,580 · V4 12,520).'
+    :T>=X_PASS_C4?'At 2:00, both n10_C4diag (12,588, +99) and n10_C3xC2 (12,547, +58) have already surpassed the 24-hour ReduMIS record of 12,489.'
+    :T>=60?'At 1:00, cold search reaches 12,463 on n10_C3xC2 — within 26 words of the 24-hour record after only 60 seconds.'
+    :'All three n = 10 symmetry quotients start cold on 1 pinned CPU core (seed 70101).');
+
+  mPass.forEach(x=>show(x,T>=X_PASS_C4));
+  mC4.forEach(x=>show(x,T>=X_BEST_C4));
+  mC3.forEach(x=>show(x,T>=X_BEST_C3));
+  endLbls.forEach(x=>show(x,T>=585));
+
+  trail(lc,pcDot,V4,T); trail(le,pe,C4,T); trail(la,pa,C3,T);
+
+  // Static comparison bars
+  wid('bg_10',100); wid('bg_9',26/136*100); wid('bg_8',20/136*100); wid('bg_7',Math.max(4,3/136*100));
+  wid('tm_6',2); wid('tm_7',16.7/600*100); wid('tm_8',75.5/600*100); wid('tm_10p',120/600*100);
+}
+
+function drawStaticCharts(){
+  // Chart A: Peak RSS across n = 3..10
+  const S1=$('mem_all'); S1.innerHTML='';
+  const mems=[
+    {l:'n=3..6',v:6.3,col:'var(--sub)',t:'5.6–6.3 MB · ≤1 s'},
+    {l:'n=7 C3xC2',v:7.6,col:'var(--b)',t:'7.6 MB · 16.7 s (+3)'},
+    {l:'n=8 C4diag',v:57.2,col:'var(--c)',t:'57.2 MB · 75.5 s (+20)'},
+    {l:'n=9 C4diag',v:300.6,col:'var(--e)',t:'300.6 MB · ~6m (+24)'},
+    {l:'n=9 full',v:1057.0,col:'var(--e)',t:'1,057 MB · +33s (+26)'},
+    {l:'n=10 C3xC2',v:709.9,col:'var(--a)',t:'709.9 MB · 9.2m (+136)'},
+    {l:'n=10 C4diag',v:1216.7,col:'var(--m)',t:'1,217 MB · 6.1m (+135)'}
+  ];
+  const maxM=1300, x0=96, bw=210;
+  mems.forEach((r,i)=>{
+    const y=12+i*33;
+    mkSvg(S1,'text',{x:x0-8,y:y+15,'text-anchor':'end',style:'fill:var(--ink);font-size:12px;font-weight:'+(r.l.includes('n=10 C3')?'700':'500')},r.l);
+    mkSvg(S1,'rect',{x:x0,y:y+3,width:bw,height:16,rx:4,fill:'var(--track)'});
+    mkSvg(S1,'rect',{x:x0,y:y+3,width:Math.max(4,r.v/maxM*bw).toFixed(1),height:16,rx:4,fill:r.col});
+    mkSvg(S1,'text',{x:x0+bw+8,y:y+15,style:'fill:var(--ink);font-size:11.5px;font-weight:'+(r.l.includes('n=10 C3')?'700':'500')},r.t);
+  });
+
+  // Chart B: All 6 independent n=10 runs vs 12,489 record
+  const S2=$('n10_runs'); S2.innerHTML='';
+  const runs=[
+    {l:'C3xC2 s70101',w:12625,col:'var(--a)',meta:'10m · 710 MB'},
+    {l:'C4diag s70101',w:12624,col:'var(--e)',meta:'10m · 1,217 MB'},
+    {l:'C3xC2 s70201',w:12616,col:'var(--a)',meta:'15m · 710 MB'},
+    {l:'C4diag s70202',w:12616,col:'var(--e)',meta:'15m · 1,217 MB'},
+    {l:'V4 s70101',w:12556,col:'var(--c)',meta:'10m · 1,217 MB'},
+    {l:'C3xC2 s70202',w:12544,col:'var(--a)',meta:'15m · 710 MB'}
+  ];
+  const loW=12460, hiW=12645, rx0=102, rbw=200;
+  const xW=w=>rx0+(w-loW)/(hiW-loW)*rbw;
+  // Record vertical dashed line
+  const xr=xW(REC);
+  mkSvg(S2,'line',{x1:xr,x2:xr,y1:18,y2:228,stroke:'var(--b)','stroke-width':2,'stroke-dasharray':'4 3'});
+  mkSvg(S2,'text',{x:xr,y:12,'text-anchor':'middle',style:'fill:var(--b);font-size:11px;font-weight:700'},'12,489 (24h rec)');
+
+  runs.forEach((r,i)=>{
+    const y=26+i*33;
+    mkSvg(S2,'text',{x:rx0-8,y:y+15,'text-anchor':'end',style:'fill:var(--ink);font-size:11.5px;font-weight:'+(i===0?'700':'500')},r.l);
+    mkSvg(S2,'rect',{x:rx0,y:y+3,width:rbw,height:16,rx:4,fill:'var(--track)'});
+    mkSvg(S2,'rect',{x:rx0,y:y+3,width:Math.max(4,xW(r.w)-rx0).toFixed(1),height:16,rx:4,fill:r.col});
+    mkSvg(S2,'text',{x:rx0+rbw+8,y:y+15,style:'fill:var(--ink);font-size:11.5px;font-weight:'+(i<2?'700':'500')},fmt(r.w)+' (+'+(r.w-REC)+') · '+r.meta);
+  });
+}
+
+function tick(n){if(!run)return;T=Math.min(TM,T+Math.max(0,n-prev)/1000*18*spd);prev=n;if(T>=TM)stop();draw();if(run)requestAnimationFrame(tick)}
+function stop(){run=false;put('play',T>=TM?'Replay':'Play')}
+function start(){if(T>=TM)T=0;run=true;put('play','Pause');prev=performance.now();requestAnimationFrame(tick)}
+$('play').onclick=()=>run?stop():start();
+$('t').oninput=()=>{T=+$('t').value;stop();draw()};
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{T=+b.dataset.jump;stop();draw()});
+document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{spd=+b.dataset.spd;document.querySelectorAll('[data-spd]').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===b));buildMainChart();draw()});
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();run?stop():start()}});
+
+buildMainChart();
+drawStaticCharts();
+const h=location.hash.match(/t=(\d+)/);if(h)T=+h[1];
+draw();stop();
+if(!h&&!matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+</script></body></html>
