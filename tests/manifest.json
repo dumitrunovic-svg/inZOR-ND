@@ -1,7 +1,57 @@
 {
   "version": "1",
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-30",
   "tests": [
+    {
+      "id": "inzor-nwinspack-edit-codes-e4-d3",
+      "name": "inZOR-NwinsPack: Lower Bounds for Quaternary Edit-Distance Codes E_4(n, 3) (n = 7..10)",
+      "category": "scientific",
+      "domain": "Coding Theory / Combinatorial Optimization",
+      "status": "finished",
+      "published": true,
+      "created_at": "2026-12-30",
+      "updated_at": "2026-12-30",
+      "short_description": "Explicit quaternary codes with minimum Levenshtein distance 3 showing E_4(7,3) >= 370 (previous 364), E_4(8,3) >= 1,168 (previous 1,148), E_4(9,3) >= 3,786 (previous 3,760), and E_4(10,3) >= 12,625 (previous 12,489), plus known values for n = 3..6 (4, 16, 44, 120). All nine codeword lists, a standalone Python standard-library verifier, 186 search runs, and 24 KaMIS (ReduMIS/OnlineMIS) baseline runs on the same orbit graphs are archived on Zenodo.",
+      "description": "Computer search for independent sets in edit-distance conflict graphs reduced by prescribed symmetry groups of order 4 or 6 (V_4, C_4, C_3 x C_2), followed at n = 9 by an unconstrained search on the full graph starting from the 3,784-word symmetric code. No optimality is claimed: known upper bounds are 614, 2,340, 9,360 and 30,417. Every code list passes the standalone radius-1 ball verifier (verify_codes.py) and the independent public checker check.py from abrahamyeung.com/edit-codes. Archived on Zenodo (DOI: 10.5281/zenodo.25793483, Concept DOI: 10.5281/zenodo.25793482).",
+      "key_findings": [
+        "E_4(7, 3) >= 370 (+6 over 364; C_3 x C_2 orbit graph; 2.5 s, 7.7 MiB peak RSS; 1 of 15 runs)",
+        "E_4(8, 3) >= 1,168 (+20 over 1,148; C_4 orbit graph; 75.5 s, 57.3 MiB peak RSS; 1 of 6 runs)",
+        "E_4(9, 3) >= 3,786 (+26 over 3,760; 3,784 on C_4 in 211.0 s / 269.8 MiB, extended on the full graph in 33.0 s / 570.1 MiB)",
+        "E_4(10, 3) >= 12,625 (+136 over 12,489; C_3 x C_2 orbit graph; 549.9 s, 709.9 MiB peak RSS; all 6 runs between 12,544 and 12,625)",
+        "Same-graph KaMIS comparison (1 core, same machine): higher mean size and lower peak RSS than ReduMIS at n = 8 (1,156.7 vs 1,137.6 on C_4; 57 vs 815 MiB) and n = 9 (3,752.5 vs 3,742.4 on C_4; 270 vs 3,941 MiB), and than OnlineMIS at n = 10 (12,620.0 vs 12,312.0 on C_4; 1,217 vs 4,693 MiB)",
+        "Independent verification: all 9 sorted codeword lists pass verify_codes.py and Yeung's independent check.py"
+      ],
+      "metrics": {
+        "E_4(7, 3)": ">= 370 (prev. 364)",
+        "E_4(8, 3)": ">= 1,168 (prev. 1,148)",
+        "E_4(9, 3)": ">= 3,786 (prev. 3,760)",
+        "E_4(10, 3)": ">= 12,625 (prev. 12,489)",
+        "Peak RSS at n = 10": "709.9 MiB (C_3 x C_2)",
+        "Verified Lists": "9 files (n = 3..10)"
+      },
+      "images": [
+        {
+          "url": "tests/inzor_mwis/figures/n10_progress.png",
+          "caption": "Best code size over time across the six runs at n = 10 (C_3 x C_2, C_4, V_4; 1 CPU core per run). Horizontal line marks the previous lower bound of 12,489."
+        }
+      ],
+      "links": [
+        {
+          "label": "Zenodo Paper & Verified Codewords (DOI: 10.5281/zenodo.25793483)",
+          "url": "https://doi.org/10.5281/zenodo.25793483",
+          "primary": true
+        },
+        {
+          "label": "Interactive Trace & Memory Page (E_4(n, 3), n = 3..10)",
+          "url": "tests/inzor_mwis/edit_codes_e4_n3_10_race.html"
+        },
+        {
+          "label": "Table of Edit-Metric Code Bounds (Yeung)",
+          "url": "https://abrahamyeung.com/edit-codes"
+        }
+      ],
+      "doi": "10.5281/zenodo.25793483"
+    },
     {
       "id": "inzor-mwis-48-graphs",
       "name": "inZOR-MWIS on Large-Scale Maximum-Weight Independent Set Benchmarks (48 Graphs, 7 Domains)",
